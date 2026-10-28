@@ -1,0 +1,8 @@
+Total questions compared: 200
+Gating differences (decision/zone/target_store/tier): 0
+Prompt token differences: 0
+Gating token differences: 0
+Prediction text differences: 157 / 200 (78.5%)
+Verdict differences (is_correct): 24 / 200 (12.0%)
+  C6=True, C5=False (b): 16
+  C5=True, C6=False (c): 8

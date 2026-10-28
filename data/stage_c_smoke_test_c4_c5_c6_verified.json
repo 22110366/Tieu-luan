@@ -1,0 +1,195 @@
+{
+  "c4_results": [
+    {
+      "uid": "conv-41_qa_0000_cat2",
+      "benchmark": "locomo",
+      "s_1": 0.5318,
+      "decision": "RETRIEVE",
+      "episodes": 5,
+      "tokens_prompt": 451,
+      "tokens_completion": 9,
+      "latency_ms": 2708.3,
+      "has_eos": true,
+      "response_preview": "This information is not mentioned."
+    },
+    {
+      "uid": "conv-41_qa_0001_cat2",
+      "benchmark": "locomo",
+      "s_1": 0.5525,
+      "decision": "RETRIEVE",
+      "episodes": 5,
+      "tokens_prompt": 419,
+      "tokens_completion": 8,
+      "latency_ms": 2457.1,
+      "has_eos": true,
+      "response_preview": "This is not mentioned."
+    },
+    {
+      "uid": "conv-41_qa_0002_cat1",
+      "benchmark": "locomo",
+      "s_1": 0.3761,
+      "decision": "SKIP",
+      "episodes": 0,
+      "tokens_prompt": 88,
+      "tokens_completion": 8,
+      "latency_ms": 2574.6,
+      "has_eos": true,
+      "response_preview": "This is not mentioned."
+    },
+    {
+      "uid": "conv-41_qa_0004_cat2",
+      "benchmark": "locomo",
+      "s_1": 0.4653,
+      "decision": "SKIP",
+      "episodes": 0,
+      "tokens_prompt": 90,
+      "tokens_completion": 9,
+      "latency_ms": 2512.0,
+      "has_eos": true,
+      "response_preview": "This information is not mentioned."
+    },
+    {
+      "uid": "longmem_6ade9755",
+      "benchmark": "longmemeval",
+      "s_1": 0.7043,
+      "decision": "RETRIEVE",
+      "episodes": 5,
+      "tokens_prompt": 1396,
+      "tokens_completion": 12,
+      "latency_ms": 3499.9,
+      "has_eos": true,
+      "response_preview": "This information is not mentioned in the context."
+    }
+  ],
+  "c5_results": [
+    {
+      "uid": "conv-41_qa_0000_cat2",
+      "zone": "HIGH_CONFIDENCE",
+      "tier": 1,
+      "decision": "RETRIEVE",
+      "tokens_gating_in": 0,
+      "tokens_gating_out": 0,
+      "latency_gating_ms": 12.3,
+      "total_latency_ms": 2955.2
+    },
+    {
+      "uid": "conv-41_qa_0001_cat2",
+      "zone": "HIGH_CONFIDENCE",
+      "tier": 1,
+      "decision": "RETRIEVE",
+      "tokens_gating_in": 0,
+      "tokens_gating_out": 0,
+      "latency_gating_ms": 17.7,
+      "total_latency_ms": 2530.5
+    },
+    {
+      "uid": "conv-41_qa_0004_cat2",
+      "zone": "AMBIGUOUS_FALLBACK",
+      "tier": 2,
+      "decision": "SKIP",
+      "tokens_gating_in": 464,
+      "tokens_gating_out": 0,
+      "latency_gating_ms": 4257.5,
+      "total_latency_ms": 6833.0
+    },
+    {
+      "uid": "conv-41_qa_0009_cat1",
+      "zone": "MIRAGE_DOWNGRADE",
+      "tier": 2,
+      "decision": "SKIP",
+      "tokens_gating_in": 475,
+      "tokens_gating_out": 0,
+      "latency_gating_ms": 2880.1,
+      "total_latency_ms": 5400.7
+    },
+    {
+      "uid": "conv-41_qa_0002_cat1",
+      "zone": "LOW_CONFIDENCE",
+      "tier": 1,
+      "decision": "SKIP",
+      "tokens_gating_in": 0,
+      "tokens_gating_out": 0,
+      "latency_gating_ms": 8.4,
+      "total_latency_ms": 2487.5
+    },
+    {
+      "uid": "conv-41_qa_macro_test",
+      "zone": "LOW_CONFIDENCE",
+      "tier": 1,
+      "decision": "SKIP",
+      "tokens_gating_in": 0,
+      "tokens_gating_out": 0,
+      "latency_gating_ms": 10.8,
+      "total_latency_ms": 3469.4
+    }
+  ],
+  "c6_results": [
+    {
+      "uid": "conv-41_qa_0000_cat2",
+      "zone": "HIGH_CONFIDENCE",
+      "target_store": "EPISODIC",
+      "tier": 1,
+      "decision": "RETRIEVE",
+      "tokens_gating_in": 0,
+      "tokens_gating_out": 0,
+      "latency_gating_ms": 8.7,
+      "total_latency_ms": 2543.4
+    },
+    {
+      "uid": "conv-41_qa_0001_cat2",
+      "zone": "HIGH_CONFIDENCE",
+      "target_store": "EPISODIC",
+      "tier": 1,
+      "decision": "RETRIEVE",
+      "tokens_gating_in": 0,
+      "tokens_gating_out": 0,
+      "latency_gating_ms": 11.9,
+      "total_latency_ms": 2503.8
+    },
+    {
+      "uid": "conv-41_qa_0004_cat2",
+      "zone": "AMBIGUOUS_FALLBACK",
+      "target_store": "NONE",
+      "tier": 2,
+      "decision": "SKIP",
+      "tokens_gating_in": 464,
+      "tokens_gating_out": 0,
+      "latency_gating_ms": 3703.3,
+      "total_latency_ms": 6239.3
+    },
+    {
+      "uid": "conv-41_qa_0009_cat1",
+      "zone": "MIRAGE_DOWNGRADE",
+      "target_store": "NONE",
+      "tier": 2,
+      "decision": "SKIP",
+      "tokens_gating_in": 475,
+      "tokens_gating_out": 0,
+      "latency_gating_ms": 2464.5,
+      "total_latency_ms": 4974.7
+    },
+    {
+      "uid": "conv-41_qa_0002_cat1",
+      "zone": "LOW_CONFIDENCE",
+      "target_store": "NONE",
+      "tier": 1,
+      "decision": "SKIP",
+      "tokens_gating_in": 0,
+      "tokens_gating_out": 0,
+      "latency_gating_ms": 11.0,
+      "total_latency_ms": 2461.6
+    },
+    {
+      "uid": "conv-41_qa_macro_test",
+      "zone": "LOW_CONFIDENCE",
+      "target_store": "SEMANTIC",
+      "tier": 1,
+      "decision": "RETRIEVE",
+      "tokens_gating_in": 0,
+      "tokens_gating_out": 0,
+      "latency_gating_ms": 12.3,
+      "total_latency_ms": 3478.3
+    }
+  ],
+  "all_passed": true
+}

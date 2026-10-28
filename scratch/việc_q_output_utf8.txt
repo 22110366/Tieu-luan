@@ -1,0 +1,150 @@
+================================================================================
+BẢNG ĐỐI CHIẾU THẨM ĐỊNH THỦ CÔNG 20 CÂU MẪU (VIỆC Q)
+Tổng số mẫu: 20 câu | Phân tầng theo Category & Configuration
+================================================================================
+
+--- [MẪU 01/20] ID: conv-47_qa_0003_cat1 | Cấu hình: C3_ALWAYS_RETRIEVE_SCORE_CUTOFF | Cat 1 ---
+  Câu hỏi: Do both James and John have pets?
+  Ground Truth: No
+  Dự đoán Agent: Dựa trên các đoạn ký ức được cung cấp, không có thông tin nào nhắc đến việc John có thú cưng hay không (chỉ có em họ của John có một chú chó). Vì vậy, thông tin này không được đề cập trong ngữ cảnh.
+  Lẫn lộn ngôn ngữ: CÓ (Câu hỏi Anh, trả lời Việt)
+  LLM Judge: YES
+
+--- [MẪU 02/20] ID: conv-47_qa_0049_cat1 | Cấu hình: C5_PROPOSED_V1_STRICT | Cat 1 ---
+  Câu hỏi: What gaming equipments did John buy or refurbish?
+  Ground Truth: Sennheiser headphones, Logitech mouse, gaming desk
+  Dự đoán Agent: John bought new gaming equipment, specifically new headphones.
+  Lẫn lộn ngôn ngữ: KHÔNG (Tiếng Anh đồng nhất)
+  LLM Judge: NO
+
+--- [MẪU 03/20] ID: conv-50_qa_0182_cat5 | Cấu hình: C3_ALWAYS_RETRIEVE_SCORE_CUTOFF | Cat 5 ---
+  Câu hỏi: What car did Calvin work on in the junkyard?
+  Ground Truth: None / The event never occurred / Not mentioned in the conversation.
+  Dự đoán Agent: Thông tin này không được đề cập trong các đoạn ký ức.
+  Lẫn lộn ngôn ngữ: CÓ (Câu hỏi Anh, trả lời Việt)
+  LLM Judge: YES
+
+--- [MẪU 04/20] ID: conv-50_qa_0037_cat3 | Cấu hình: C3_ALWAYS_RETRIEVE_SCORE_CUTOFF | Cat 3 ---
+  Câu hỏi: Does Calvin love music tours?
+  Ground Truth: yes
+  Dự đoán Agent: Dựa trên các ký ức được cung cấp, Calvin rất yêu thích các buổi hòa nhạc (concerts) và chia sẻ rằng đó là điều anh ấy sống vì nó ("Concerts are what I live for"). Tuy nhiên, cụ thể về "music tours" (tour diễn âm nhạc) thì không được nhắc đến trong ngữ cảnh.
+  Lẫn lộn ngôn ngữ: CÓ (Câu hỏi Anh, trả lời Việt)
+  LLM Judge: NO
+
+--- [MẪU 05/20] ID: conv-49_qa_0051_cat3 | Cấu hình: C4_SINGLE_THRESHOLD | Cat 3 ---
+  Câu hỏi: What challenges does Sam face in his quest for a healthier lifestyle, and how does he address them?
+  Ground Truth: Sam faces challenges like maintaining motivation and making dietary changes. He addresses them by enrolling in cooking classes and seeking support from friends like Evan.
+  Dự đoán Agent: Dựa trên các đoạn ký ức được cung cấp, các chi tiết cụ thể về những thử thách mà Sam phải đối mặt và cách anh ấy giải quyết chúng không được nhắc đến. (Tuy nhiên, Sam có chia sẻ một lời khuyên để vượt qua nỗi sợ và tiến về phía trước: *"Don't fear it, just take the first step. It's been helping me move forward to healthier habits!"*).
+  Lẫn lộn ngôn ngữ: CÓ (Câu hỏi Anh, trả lời Việt)
+  LLM Judge: NO
+
+--- [MẪU 06/20] ID: conv-49_qa_0136_cat4 | Cấu hình: C1_FULL_CONTEXT | Cat 4 ---
+  Câu hỏi: According to Evan, what is important for Sam to believe in concerning his weight?
+  Ground Truth: Your worth is not defined by your weight
+  Dự đoán Agent: Based on the provided conversation context, there is no mention of Evan telling Sam what to believe concerning his weight.
+  Lẫn lộn ngôn ngữ: KHÔNG (Tiếng Anh đồng nhất)
+  LLM Judge: NO
+
+--- [MẪU 07/20] ID: conv-48_qa_0079_cat1 | Cấu hình: C5_PROPOSED_V1_STRICT | Cat 1 ---
+  Câu hỏi: Has Deborah tried surfing?
+  Ground Truth: yes
+  Dự đoán Agent: Dựa trên các đoạn ký ức được cung cấp, không có thông tin nào nhắc đến việc Deborah đã từng thử lướt sóng hay chưa.
+  Lẫn lộn ngôn ngữ: CÓ (Câu hỏi Anh, trả lời Việt)
+  LLM Judge: NO
+
+--- [MẪU 08/20] ID: conv-48_qa_0051_cat2 | Cấu hình: C3_ALWAYS_RETRIEVE_SCORE_CUTOFF | Cat 2 ---
+  Câu hỏi: When did Jolene buy a new aquarium for Seraphim?
+  Ground Truth: 24 June, 2023
+  Dự đoán Agent: Dựa trên ngữ cảnh, Jolene đã mua bể cá mới cho Seraphim vào ngày 2023-06-24 (hai ngày trước ngày 26/06/2023).
+  Lẫn lộn ngôn ngữ: CÓ (Câu hỏi Anh, trả lời Việt)
+  LLM Judge: YES
+
+--- [MẪU 09/20] ID: conv-48_qa_0183_cat4 | Cấu hình: C3_ALWAYS_RETRIEVE_SCORE_CUTOFF | Cat 4 ---
+  Câu hỏi: How does Jolene describe their home room?
+  Ground Truth: little haven for peace and rest
+  Dự đoán Agent: Dựa trên đoạn ký ức được cung cấp, không có thông tin nào đề cập đến việc Jolene miêu tả căn phòng trong nhà của họ như thế nào. Thông tin duy nhất là cô ấy thường ngồi đọc sách ở đó mỗi tối và đó là một trong những nơi yêu thích của cô ấy trong nhà.
+  Lẫn lộn ngôn ngữ: CÓ (Câu hỏi Anh, trả lời Việt)
+  LLM Judge: NO
+
+--- [MẪU 10/20] ID: conv-50_qa_0038_cat2 | Cấu hình: C2_ALWAYS_RETRIEVE_TOP_K | Cat 2 ---
+  Câu hỏi: When did Dave have a great jam session with his band?
+  Ground Truth: September 14, 2023
+  Dự đoán Agent: Based on the provided context, it is not mentioned that Dave had a great jam session with his band. The context mentions Calvin talking about jamming with Frank Ocean and jam sessions with Dave, but does not state that Dave had a great jam session with his band.
+  Lẫn lộn ngôn ngữ: KHÔNG (Tiếng Anh đồng nhất)
+  LLM Judge: NO
+
+--- [MẪU 11/20] ID: conv-49_qa_0044_cat1 | Cấu hình: C6_PROPOSED_V2_MACRO | Cat 1 ---
+  Câu hỏi: What kind of subjects does Evan enjoy painting?
+  Ground Truth: nature landscapes, portraits, abstract minimalism
+  Dự đoán Agent: Dựa trên các đoạn ký ức được cung cấp, không có thông tin nào nhắc đến việc Evan thích vẽ những chủ đề gì.
+  Lẫn lộn ngôn ngữ: CÓ (Câu hỏi Anh, trả lời Việt)
+  LLM Judge: NO
+
+--- [MẪU 12/20] ID: conv-48_qa_0162_cat4 | Cấu hình: C3_ALWAYS_RETRIEVE_SCORE_CUTOFF | Cat 4 ---
+  Câu hỏi: What type of projects is Jolene interested in getting involved in the future?
+  Ground Truth: Sustainable initiatives and developing innovative solutions for environmental issues
+  Dự đoán Agent: Based on the provided context, the specific types of projects Jolene is interested in are not mentioned.
+  Lẫn lộn ngôn ngữ: KHÔNG (Tiếng Anh đồng nhất)
+  LLM Judge: NO
+
+--- [MẪU 13/20] ID: conv-49_qa_0018_cat1 | Cấu hình: C1_FULL_CONTEXT | Cat 1 ---
+  Câu hỏi: What kind of healthy food suggestions has Evan given to Sam?
+  Ground Truth: flavored seltzer water, dark chocolate with high cocoa content, air-popped popcorn and fruit, veggies, healthy sandwich snacks, energy balls, grilled chicken salad with avocado
+  Dự đoán Agent: Based on the conversation context, Evan suggested trying energy balls as a healthy snack idea.
+  Lẫn lộn ngôn ngữ: KHÔNG (Tiếng Anh đồng nhất)
+  LLM Judge: NO
+
+--- [MẪU 14/20] ID: conv-48_qa_0111_cat4 | Cấu hình: C6_PROPOSED_V2_MACRO | Cat 4 ---
+  Câu hỏi: How does Jolene plan to involve local engineers in her idea of teaching STEM to underprivileged kids?
+  Ground Truth: As guest speakers for workshops
+  Dự đoán Agent: Based on the provided context, it is not mentioned specifically *how* Jolene plans to involve local engineers; it only mentions her idea of creating a volunteer program where engineers teach STEM to underprivileged kids.
+  Lẫn lộn ngôn ngữ: KHÔNG (Tiếng Anh đồng nhất)
+  LLM Judge: NO
+
+--- [MẪU 15/20] ID: conv-48_qa_0146_cat4 | Cấu hình: C4_SINGLE_THRESHOLD | Cat 4 ---
+  Câu hỏi: What kind of yoga routine does Deborah recommend to Jolene?
+  Ground Truth: A gentle flow routine focused on breathing and grounding
+  Dự đoán Agent: Dựa trên các đoạn ký ức được cung cấp, không có thông tin nào đề cập đến loại bài tập yoga cụ thể mà Deborah giới thiệu cho Jolene.
+  Lẫn lộn ngôn ngữ: CÓ (Câu hỏi Anh, trả lời Việt)
+  LLM Judge: YES
+
+--- [MẪU 16/20] ID: conv-49_qa_0046_cat3 | Cấu hình: C5_PROPOSED_V1_STRICT | Cat 3 ---
+  Câu hỏi: How do Evan and Sam use creative outlets to cope with life's challenges?
+  Ground Truth: Evan and Sam use creative activities, like painting and writing, as therapeutic tools to express themselves and cope with stress.
+  Dự đoán Agent: Based on the provided context, it is not mentioned how Evan and Sam use creative outlets to cope with life's challenges.
+  Lẫn lộn ngôn ngữ: KHÔNG (Tiếng Anh đồng nhất)
+  LLM Judge: NO
+
+--- [MẪU 17/20] ID: conv-50_qa_0131_cat4 | Cấu hình: C3_ALWAYS_RETRIEVE_SCORE_CUTOFF | Cat 4 ---
+  Câu hỏi: What inspired Calvin's recent music?
+  Ground Truth: Struggles that people go through
+  Dự đoán Agent: Calvin's recent music was inspired by the struggles that people go through, which made him want to dig deeper to capture those feelings.
+  Lẫn lộn ngôn ngữ: KHÔNG (Tiếng Anh đồng nhất)
+  LLM Judge: YES
+
+--- [MẪU 18/20] ID: conv-48_qa_0036_cat3 | Cấu hình: C1_FULL_CONTEXT | Cat 3 ---
+  Câu hỏi: How old is Jolene?
+  Ground Truth: likely no more than 30; since she's in school
+  Dự đoán Agent: It is not mentioned in the provided context how old Jolene is.
+  Lẫn lộn ngôn ngữ: KHÔNG (Tiếng Anh đồng nhất)
+  LLM Judge: NO
+
+--- [MẪU 19/20] ID: conv-48_qa_0232_cat5 | Cấu hình: C4_SINGLE_THRESHOLD | Cat 5 ---
+  Câu hỏi: Where did Deborah and her partner travel for a few weeks in September 2023?
+  Ground Truth: None / The event never occurred / Not mentioned in the conversation.
+  Dự đoán Agent: Dựa trên các đoạn ký ức được cung cấp, thông tin về việc Deborah và đối tác đi du lịch đâu trong vài tuần vào tháng 9 năm 2023 không được đề cập.
+  Lẫn lộn ngôn ngữ: CÓ (Câu hỏi Anh, trả lời Việt)
+  LLM Judge: YES
+
+--- [MẪU 20/20] ID: conv-49_qa_0025_cat2 | Cấu hình: C1_FULL_CONTEXT | Cat 2 ---
+  Câu hỏi: Which year did Evan start taking care of his health seriously?
+  Ground Truth: 2021
+  Dự đoán Agent: Based on the provided conversation context, the specific year Evan started taking care of his health seriously is not mentioned.
+  Lẫn lộn ngôn ngữ: KHÔNG (Tiếng Anh đồng nhất)
+  LLM Judge: NO
+
+================================================================================
+TỔNG KẾT TIÊU CHÍ LẪN LỘN NGÔN NGỮ:
+  - Số câu bị lẫn lộn ngôn ngữ: 10 / 20 (50.0%)
+  - Các mẫu bị lẫn lộn ngôn ngữ (Mẫu số): [1, 3, 4, 5, 7, 8, 9, 11, 15, 19]
+================================================================================

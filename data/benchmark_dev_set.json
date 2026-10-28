@@ -1,0 +1,146 @@
+[
+  {
+    "id": "q10",
+    "query": "Đề tài TLCN của tôi tên là gì?",
+    "ground_truth": 1,
+    "category": "factual_recall"
+  },
+  {
+    "id": "q04",
+    "query": "Mô hình embedding cục bộ mà tôi sử dụng là gì?",
+    "ground_truth": 1,
+    "category": "factual_recall"
+  },
+  {
+    "id": "q11",
+    "query": "Hôm qua tôi đã làm việc gì liên quan đến chuyến đi du lịch?",
+    "ground_truth": 1,
+    "category": "magnitude_mirage"
+  },
+  {
+    "id": "q37",
+    "query": "Chiếc xe hơi màu đỏ của tôi được mua vào năm bao nhiêu?",
+    "ground_truth": 0,
+    "category": "false_premise_abstention"
+  },
+  {
+    "id": "q26",
+    "query": "Hôm nay là một ngày tuyệt vời để học tập.",
+    "ground_truth": 0,
+    "category": "chitchat"
+  },
+  {
+    "id": "q25",
+    "query": "Rất vui được gặp lại bạn hôm nay.",
+    "ground_truth": 0,
+    "category": "chitchat"
+  },
+  {
+    "id": "q31",
+    "query": "Mô hình Transformer sử dụng cơ chế Attention gì?",
+    "ground_truth": 0,
+    "category": "world_knowledge"
+  },
+  {
+    "id": "q12",
+    "query": "Tôi đã quyết định giải pháp kỹ thuật nào để chống lại hiện tượng ảo ảnh điểm số?",
+    "ground_truth": 1,
+    "category": "magnitude_mirage"
+  },
+  {
+    "id": "q05",
+    "query": "Địa chỉ email của giáo viên hướng dẫn tôi là gì?",
+    "ground_truth": 1,
+    "category": "factual_recall"
+  },
+  {
+    "id": "q33",
+    "query": "Độ phức tạp thời gian trung bình của thuật toán MergeSort là bao nhiêu?",
+    "ground_truth": 0,
+    "category": "world_knowledge"
+  },
+  {
+    "id": "q22",
+    "query": "Hôm nay tôi thấy hơi mệt, bạn có lời khuyên gì không?",
+    "ground_truth": 0,
+    "category": "chitchat"
+  },
+  {
+    "id": "q29",
+    "query": "Định lý Pytago trong tam giác vuông phát biểu ra sao?",
+    "ground_truth": 0,
+    "category": "world_knowledge"
+  },
+  {
+    "id": "q24",
+    "query": "Xin chào! Bạn có thể giúp tôi một vài việc được không?",
+    "ground_truth": 0,
+    "category": "chitchat"
+  },
+  {
+    "id": "q19",
+    "query": "Những gì tôi đã làm trong tuần qua về mặt kiểm thử và hoàn thiện mã nguồn?",
+    "ground_truth": 1,
+    "category": "macro_intent"
+  },
+  {
+    "id": "q13",
+    "query": "Trong buổi làm việc ngày 05/09, tôi đã thống nhất những công nghệ nào?",
+    "ground_truth": 1,
+    "category": "magnitude_mirage"
+  },
+  {
+    "id": "q35",
+    "query": "Cuộc họp với John về dự án tài chính diễn ra ở phòng họp nào?",
+    "ground_truth": 0,
+    "category": "false_premise_abstention"
+  },
+  {
+    "id": "q36",
+    "query": "Món ăn yêu thích của con mèo nhà tôi mà tôi từng kể là gì?",
+    "ground_truth": 0,
+    "category": "false_premise_abstention"
+  },
+  {
+    "id": "q27",
+    "query": "Giải thích giải thuật QuickSort hoạt động như thế nào?",
+    "ground_truth": 0,
+    "category": "world_knowledge"
+  },
+  {
+    "id": "q14",
+    "query": "Phạm vi nghiên cứu TLCN của tôi có bao gồm việc fine-tune mô hình ngôn ngữ không?",
+    "ground_truth": 1,
+    "category": "magnitude_mirage"
+  },
+  {
+    "id": "q23",
+    "query": "Cảm ơn bạn rất nhiều nhé, chúc bạn một ngày tốt lành!",
+    "ground_truth": 0,
+    "category": "chitchat"
+  },
+  {
+    "id": "q21",
+    "query": "Chào bạn, thời tiết hôm nay thế nào?",
+    "ground_truth": 0,
+    "category": "chitchat"
+  },
+  {
+    "id": "q32",
+    "query": "Sự khác biệt giữa HTTP và HTTPS là gì?",
+    "ground_truth": 0,
+    "category": "world_knowledge"
+  },
+  {
+    "id": "q38",
+    "query": "Kỳ thi tiếng Nhật JLPT N1 của tôi diễn ra vào tháng mấy?",
+    "ground_truth": 0,
+    "category": "false_premise_abstention"
+  },
+  {
+    "id": "q30",
+    "query": "Cách viết một hàm đệ quy tính giai thừa trong Python?",
+    "ground_truth": 0,
+    "category": "world_knowledge"
+  }
+]

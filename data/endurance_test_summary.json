@@ -1,0 +1,61 @@
+{
+  "model": "gemma2:9b",
+  "duration_minutes": 20,
+  "total_calls": 357,
+  "total_time_seconds": 1200.4076603999993,
+  "has_thermal_throttling": false,
+  "max_speed_drop_pct": -1.1577691003225594,
+  "windows": [
+    {
+      "window": 1,
+      "label": "W1 (0-5m)",
+      "num_calls": 94,
+      "tokens_per_sec_mean": 30.596914893617022,
+      "tokens_per_sec_std": 1.3945030537336836,
+      "eval_duration_mean_s": 0.8515755319148937,
+      "eval_duration_std_s": 0.04015979556498702,
+      "prompt_eval_duration_mean_s": 0.2595585106382979,
+      "pct_change_vs_w1": 0.0
+    },
+    {
+      "window": 2,
+      "label": "W2 (5-10m)",
+      "num_calls": 61,
+      "tokens_per_sec_mean": 30.329508196721314,
+      "tokens_per_sec_std": 1.5151000255533273,
+      "eval_duration_mean_s": 0.7104377049180328,
+      "eval_duration_std_s": 0.12860424197764553,
+      "prompt_eval_duration_mean_s": 0.2827327868852459,
+      "pct_change_vs_w1": -0.8739662081143141
+    },
+    {
+      "window": 3,
+      "label": "W3 (10-15m)",
+      "num_calls": 101,
+      "tokens_per_sec_mean": 30.242673267326733,
+      "tokens_per_sec_std": 1.4287518266578758,
+      "eval_duration_mean_s": 0.5964841584158416,
+      "eval_duration_std_s": 0.027793832886715233,
+      "prompt_eval_duration_mean_s": 0.25166435643564355,
+      "pct_change_vs_w1": -1.1577691003225594
+    },
+    {
+      "window": 4,
+      "label": "W4 (15-20m)",
+      "num_calls": 101,
+      "tokens_per_sec_mean": 30.256534653465348,
+      "tokens_per_sec_std": 1.3063149969617316,
+      "eval_duration_mean_s": 0.5959891089108911,
+      "eval_duration_std_s": 0.025141173007598907,
+      "prompt_eval_duration_mean_s": 0.2509,
+      "pct_change_vs_w1": -1.112465885319316
+    }
+  ],
+  "gpu_telemetry": {
+    "mean_temp": 46.9375,
+    "max_temp": 62.0,
+    "mean_sm_clock": 2290.875,
+    "mean_vram_mib": 7818.4375,
+    "mean_gpu_util": 34.829166666666666
+  }
+}

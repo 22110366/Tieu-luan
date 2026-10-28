@@ -1,0 +1,45 @@
+{
+  "calibration_date": "2026-10-16",
+  "dataset": "LoCoMo Dev Set (182 questions, Seed 42, Conv-0 & Conv-1)",
+  "purpose": "Hiệu chuẩn công bằng các Baseline đối chứng (C2, C3, C4) trên CÙNG một tập Dev để bảo đảm tính khách quan học thuật theo Mục 4 QUY_TAC_NGHIEN_CUU_AGENT.md.",
+  "c4_single_threshold_gating": {
+    "optimal_theta_balanced": 0.48,
+    "optimal_theta_max_f1": 0.37,
+    "selected_theta": 0.48,
+    "metrics_at_selected_theta": {
+      "f1_score": 0.7942,
+      "precision": 0.7586,
+      "recall_retrieve": 0.8333,
+      "recall_cat3_skip": 0.5000,
+      "harmonic_mean": 0.6250
+    },
+    "notes": "Tại theta=0.48, C4 đạt cân bằng giữa Recall(RETRIEVE)=83.33% và Recall(Cat3)=50.00%. Nếu hạ theta xuống 0.37 thì F1 đạt 0.8479 nhưng biến thành Always-Retrieve (Cat3 Recall = 0%). So với C6 Proposed (F2: Recall 96.69%, F1 0.8515), C4 bộc lộ giới hạn không thể dung hòa giữa việc giữ tin và từ chối."
+  },
+  "c3_smartsearch_score_cutoff": {
+    "optimal_alpha": 0.85,
+    "sweep_range": "alpha in [0.50, 0.95] step 0.05 on 182 Dev queries",
+    "sweep_curve": {
+      "alpha_0.50": {"avg_chunks": 4.98, "token_savings_pct": 0.4},
+      "alpha_0.55": {"avg_chunks": 4.97, "token_savings_pct": 0.7},
+      "alpha_0.60": {"avg_chunks": 4.95, "token_savings_pct": 1.1},
+      "alpha_0.65": {"avg_chunks": 4.89, "token_savings_pct": 2.2},
+      "alpha_0.70": {"avg_chunks": 4.84, "token_savings_pct": 3.2},
+      "alpha_0.75": {"avg_chunks": 4.66, "token_savings_pct": 6.7},
+      "alpha_0.80": {"avg_chunks": 4.44, "token_savings_pct": 11.2},
+      "alpha_0.85": {"avg_chunks": 3.96, "token_savings_pct": 20.8},
+      "alpha_0.90": {"avg_chunks": 2.97, "token_savings_pct": 40.7},
+      "alpha_0.95": {"avg_chunks": 1.82, "token_savings_pct": 63.6}
+    },
+    "selected_alpha": 0.85,
+    "rationale": "alpha=0.85 là điểm khuỷu tay (elbow point) tối ưu trên đường cong hiệu chuẩn: cắt giảm 20.8% chunks nhiễu trên Dev (còn 3.96/5 chunks) và 27.8% chunks trên tập ngoài mẫu 453 câu (còn 3.61/5 chunks) mà vẫn giữ trọn các đoạn có độ tương đồng mạnh. Nếu tăng lên 0.90-0.95 thì số chunk bị ép xuống dưới 2.0-3.0 làm mất ngữ cảnh suy luận đa chặng.",
+    "cutoff_rule": "Retain chunk d_i if score(d_i) >= alpha * max_sim (s1)"
+  },
+  "c2_always_retrieve_top_k": {
+    "top_k": 5,
+    "notes": "Luôn luôn truy xuất Top-5 đoạn từ Episodic Memory mà không áp dụng bất kỳ cơ chế lọc hay Gating nào (mô phỏng kiến trúc RAG truyền thống / HEMA 2025)."
+  },
+  "common_prompt_budget": {
+    "max_prompt_budget_tokens": 3500,
+    "notes": "Áp dụng giới hạn cứng 3,500 tokens nhất quán cho toàn bộ C1-C7 để bảo đảm so sánh công bằng hiệu năng QA và chi phí token theo B4 KIEN_TRUC_V3."
+  }
+}

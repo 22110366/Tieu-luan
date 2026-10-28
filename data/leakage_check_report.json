@@ -1,0 +1,73 @@
+{
+  "check_date": "2026-10-16",
+  "status": "PASSED_ZERO_LEAKAGE",
+  "mapping_index_to_sample_id": {
+    "0": "conv-26",
+    "1": "conv-30",
+    "2": "conv-41",
+    "3": "conv-42",
+    "4": "conv-43",
+    "5": "conv-44",
+    "6": "conv-47",
+    "7": "conv-48",
+    "8": "conv-49",
+    "9": "conv-50"
+  },
+  "datasets": {
+    "dev_set": {
+      "size": 182,
+      "sample_ids": [
+        "conv-26",
+        "conv-30"
+      ],
+      "sample_uid_examples": [
+        "conv-26_qa_073",
+        "conv-30_qa_091",
+        "conv-26_qa_001",
+        "conv-26_qa_156",
+        "conv-26_qa_148"
+      ]
+    },
+    "out_of_sample_set": {
+      "size": 853,
+      "sample_ids": [
+        "conv-41",
+        "conv-42",
+        "conv-43",
+        "conv-44"
+      ],
+      "sample_uid_examples": [
+        "conv-41_qa_055",
+        "conv-41_qa_184",
+        "conv-41_qa_099",
+        "conv-43_qa_144",
+        "conv-42_qa_011"
+      ]
+    },
+    "official_test_source_set": {
+      "size": 829,
+      "sample_ids": [
+        "conv-47",
+        "conv-48",
+        "conv-49",
+        "conv-50"
+      ],
+      "sample_uid_examples": [
+        "conv-49_qa_026",
+        "conv-50_qa_117",
+        "conv-47_qa_053",
+        "conv-48_qa_235",
+        "conv-49_qa_195"
+      ]
+    }
+  },
+  "intersection_results": {
+    "uid_inter_dev_vs_out": 0,
+    "uid_inter_dev_vs_test": 0,
+    "uid_inter_out_vs_test": 0,
+    "text_inter_dev_vs_out": [],
+    "text_inter_dev_vs_test": [],
+    "text_inter_out_vs_test": []
+  },
+  "verification_statement": "Toàn bộ câu hỏi dự kiến dùng cho Test set chính thức (conv-47, conv-48, conv-49, conv-50) là 100% độc lập, không có bất kỳ câu hỏi nào giao nhau về cả UID lẫn text nguyên văn với tập Dev (conv-26, conv-30) hay tập ngoài mẫu (conv-41, conv-42, conv-43, conv-44)."
+}

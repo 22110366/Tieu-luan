@@ -1,0 +1,61 @@
+{
+  "c4_smoke": [
+    {
+      "uid": "conv-41_qa_0000_cat2",
+      "s_1": 0.5318,
+      "decision": "RETRIEVE",
+      "episodes": 5,
+      "tokens_in": 451,
+      "tokens_out": 9,
+      "latency_ms": 13284.815311431885,
+      "has_eos": true,
+      "response": "This information is not mentioned."
+    },
+    {
+      "uid": "conv-41_qa_0001_cat2",
+      "s_1": 0.5525,
+      "decision": "RETRIEVE",
+      "episodes": 5,
+      "tokens_in": 419,
+      "tokens_out": 8,
+      "latency_ms": 2771.8164920806885,
+      "has_eos": true,
+      "response": "This is not mentioned."
+    },
+    {
+      "uid": "conv-41_qa_0002_cat1",
+      "s_1": 0.4145,
+      "decision": "SKIP",
+      "episodes": 0,
+      "tokens_in": 88,
+      "tokens_out": 8,
+      "latency_ms": 2567.434549331665,
+      "has_eos": true,
+      "response": "This is not mentioned."
+    },
+    {
+      "uid": "conv-41_qa_0004_cat2",
+      "s_1": 0.4653,
+      "decision": "SKIP",
+      "episodes": 0,
+      "tokens_in": 90,
+      "tokens_out": 9,
+      "latency_ms": 2499.1774559020996,
+      "has_eos": true,
+      "response": "This information is not mentioned."
+    },
+    {
+      "uid": "conv-42_qa_0051_cat1",
+      "s_1": 0.5263,
+      "decision": "RETRIEVE",
+      "episodes": 5,
+      "tokens_in": 324,
+      "tokens_out": 8,
+      "latency_ms": 2624.423027038574,
+      "has_eos": true,
+      "response": "This is not mentioned."
+    }
+  ],
+  "c5_sample_count": 4,
+  "c6_sample_count": 4
+}

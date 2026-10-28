@@ -1,0 +1,98 @@
+[
+  {
+    "id": "q20",
+    "query": "Tổng kết tất cả các quyết định kiến trúc đã đưa ra từ đầu đến nay.",
+    "ground_truth": 1,
+    "category": "macro_intent"
+  },
+  {
+    "id": "q17",
+    "query": "Tóm tắt toàn bộ tiến độ của các tuần trước mà chúng ta đã thảo luận.",
+    "ground_truth": 1,
+    "category": "macro_intent"
+  },
+  {
+    "id": "q40",
+    "query": "Tôi đã đầu tư vào mã cổ phiếu nào vào tuần trước?",
+    "ground_truth": 0,
+    "category": "false_premise_abstention"
+  },
+  {
+    "id": "q34",
+    "query": "Tôi đã dặn bạn đặt vé đi du lịch sao Hỏa vào ngày nào?",
+    "ground_truth": 0,
+    "category": "false_premise_abstention"
+  },
+  {
+    "id": "q03",
+    "query": "Tôi đã chọn vector backend nào cho hệ thống bộ nhớ?",
+    "ground_truth": 1,
+    "category": "factual_recall"
+  },
+  {
+    "id": "q01",
+    "query": "Hạn chót nộp báo cáo tiến độ tuần 4 của tôi là ngày nào?",
+    "ground_truth": 1,
+    "category": "factual_recall"
+  },
+  {
+    "id": "q39",
+    "query": "Quán cà phê ở Paris mà tôi đã ghé thăm tên là gì?",
+    "ground_truth": 0,
+    "category": "false_premise_abstention"
+  },
+  {
+    "id": "q28",
+    "query": "Thủ đô của nước Pháp là thành phố nào?",
+    "ground_truth": 0,
+    "category": "world_knowledge"
+  },
+  {
+    "id": "q06",
+    "query": "Tôi dự kiến đi du lịch ở đâu vào tháng 11?",
+    "ground_truth": 1,
+    "category": "factual_recall"
+  },
+  {
+    "id": "q07",
+    "query": "Sở thích nghe nhạc của tôi khi viết code là gì?",
+    "ground_truth": 1,
+    "category": "factual_recall"
+  },
+  {
+    "id": "q09",
+    "query": "Kết quả chạy kiểm thử đơn vị tuần trước của tôi đạt bao nhiêu tests?",
+    "ground_truth": 1,
+    "category": "factual_recall"
+  },
+  {
+    "id": "q15",
+    "query": "Tôi đã trao đổi với nhóm về những việc gì trước khi đi Đà Lạt?",
+    "ground_truth": 1,
+    "category": "magnitude_mirage"
+  },
+  {
+    "id": "q16",
+    "query": "Các mốc thời gian quan trọng mà tôi đã thiết lập trong tháng 9 là những ngày nào?",
+    "ground_truth": 1,
+    "category": "magnitude_mirage"
+  },
+  {
+    "id": "q18",
+    "query": "Tổng quan những mục tiêu chính mà tôi đã đề ra trong các buổi trước.",
+    "ground_truth": 1,
+    "category": "macro_intent"
+  },
+  {
+    "id": "q02",
+    "query": "Tên và mã số sinh viên của tôi là gì?",
+    "ground_truth": 1,
+    "category": "factual_recall"
+  },
+  {
+    "id": "q08",
+    "query": "Hạn chót bảo vệ tốt nghiệp dự kiến của tôi vào ngày nào?",
+    "ground_truth": 1,
+    "category": "factual_recall"
+  }
+]

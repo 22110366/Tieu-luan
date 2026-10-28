@@ -1,0 +1,82 @@
+[
+  {
+    "uid": "conv-41_qa_0002_cat1",
+    "question": "What martial arts has John done?",
+    "ground_truth": "Kickboxing, Taekwondo",
+    "category": 1,
+    "benchmark": "locomo",
+    "sample_id": "conv-41"
+  },
+  {
+    "uid": "conv-41_qa_0003_cat1",
+    "question": "What type of volunteering have John and Maria both done?",
+    "ground_truth": "Volunteering at a homeless shelter",
+    "category": 1,
+    "benchmark": "locomo",
+    "sample_id": "conv-41"
+  },
+  {
+    "uid": "conv-41_qa_0000_cat2",
+    "question": "Who did Maria have dinner with on May 3, 2023?",
+    "ground_truth": "her mother",
+    "category": 2,
+    "benchmark": "locomo",
+    "sample_id": "conv-41"
+  },
+  {
+    "uid": "conv-41_qa_0001_cat2",
+    "question": "When did Maria donate her car?",
+    "ground_truth": "21 December 2022",
+    "category": 2,
+    "benchmark": "locomo",
+    "sample_id": "conv-41"
+  },
+  {
+    "uid": "conv-41_qa_0065_cat4",
+    "question": "What is John's main focus in local politics?",
+    "ground_truth": "Improving education and infrastructure",
+    "category": 4,
+    "benchmark": "locomo",
+    "sample_id": "conv-41"
+  },
+  {
+    "uid": "conv-41_qa_0066_cat4",
+    "question": "What sparked John's interest in improving education and infrastructure in the community?",
+    "ground_truth": "Seeing how lack of education and crumbling infrastructure affected his neighborhood while growing up.",
+    "category": 4,
+    "benchmark": "locomo",
+    "sample_id": "conv-41"
+  },
+  {
+    "uid": "conv-41_qa_0008_cat3",
+    "question": "What might John's financial status be?",
+    "ground_truth": "Middle-class or wealthy",
+    "category": 3,
+    "benchmark": "locomo",
+    "sample_id": "conv-41"
+  },
+  {
+    "uid": "conv-41_qa_0152_cat5",
+    "question": "What is John's main focus in international politics?",
+    "ground_truth": "None / The event never occurred / Not mentioned in the conversation.",
+    "category": 5,
+    "benchmark": "locomo",
+    "sample_id": "conv-41"
+  },
+  {
+    "uid": "conv-41_qa_0153_cat5",
+    "question": "What did Maria donate to a luxury store in December 2023?",
+    "ground_truth": "None / The event never occurred / Not mentioned in the conversation.",
+    "category": 5,
+    "benchmark": "locomo",
+    "sample_id": "conv-41"
+  },
+  {
+    "uid": "longmem_0862e8bf_abs",
+    "question": "What is the name of my hamster?",
+    "ground_truth": "You did not mention this information. You mentioned your cat Luna but not your hamster.",
+    "category": "abstention",
+    "benchmark": "longmemeval",
+    "sample_id": "longmemeval"
+  }
+]

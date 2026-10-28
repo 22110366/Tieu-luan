@@ -1,0 +1,502 @@
+============================================================
+INSPECTING: Self-RAG (Asai et al., ICLR 2024).pdf
+Total pages: 30
+--- PAGE 1 ---
+Preprint.
+SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND
+CRITIQUE THROUGH SELF-REFLECTION
+Akari Asai†
+, Zeqiu Wu†
+, Yizhong Wang†§, Avirup Sil‡
+, Hannaneh Hajishirzi†§
+†University of Washington §Allen Institute for AI ‡
+IBM Research AI
+{akari,zeqiuwu,yizhongw,hannaneh}@cs.washington.edu, avi@us.ibm.com
+ABSTRACT
+Despite their remarkable capabilities, large language models (LLMs) often produce
+responses containing factual inaccuracies due to their sole reliance on the paramet￾ric knowledge they encapsulate. Retrieval-Augmented Generation (RAG), an ad
+hoc approach that augments LMs with retrieval of relevant knowledge, decreases
+such issues. However, indiscriminately retrieving and incorporating a fixed number
+of retrieved passages, regardless of whether retrieval is necessary, or passages are
+relevant, diminishes LM versatility or can lead to unhelpful response generation.
+We introduce a new framework called Self-Reflective Retrieval-Augmented Gen￾eration (SELF-RAG) that enhances an LM’s quality and factuality through retrieval
+and self-reflection. Our framework trains a single arbitrary LM that adaptively
+retrieves passages on-demand, and generates and reflects on retrieved passages
+and its own generations using special tokens, called reflection tokens. Generating
+reflection tokens makes the LM controllable during the inference phase, enabling it
+to tailor its behavior to diverse task requirements. Experiments show that SELF￾RAG (7B and 13B parameters) significantly outperforms state-of-the-art LLMs
+and retrieval-augmented models on a diverse set of tasks. Specifically, SELF-RAG
+outperforms ChatGPT and retrieval-augmented Llama2-chat on Open-domain QA,
+reasoning and fact verification tasks, and it shows significant gains in improving
+factuality and citation accuracy for long-form generations relative to these models.1
+1 INTRODUCTION
+State-of-the-art LLMs continue to struggle with factual errors (Mallen et al., 2023; Min et al., 2023)
+despi
+--- PAGE 2 ---
+Preprint.
+Step 1: Retrieve K documents
+California was named after a fictional 
+island in a Spanish book. 
+Prompt How did US states get their names? 
+US states got their names from a variety of 
+sources. Eleven states are named after an 
+individual person (e.g, California was named 
+after Christopher Columbus). Some states 
+including Texas and Utah, are named after 
+Native American tribe.
+Retrieval-Augmented Generation (RAG) Ours: Self-reflective Retrieval-Augmented Generation (Self-RAG) 
+Popular names by states. In Texas, 
+Emma is a popular baby name. 
+Of the fifty states, eleven are named 
+after an individual person. 
+Prompt How did US states get their names? + 
+Step 2: Prompt LM with K docs and generate
+Retriever
+LM
+Prompt How did US states get their names? 
+US states got their names from a variety of sources. Retrieve
+Step 1: Retrieve on demand 
+Prompt + 
+11 of 50 state names Relevant
+Step 2: Generate segment in parallel 
+come from persons. Supported
+Irrelevant Texas is named
+after a Native American tribe. 
+Step 3: Critique outputs and select best segment
+origins in a 16th-century novel 
+Las Sergas de Esplandián. 
+California's name has its Relevant
+Partially
+US states got their names from a variety of sources. 11 of 50 
+states names are come from persons. 26 states are named 
+after Native Americans, including Utah. 
+Prompt: Write an essay of your best summer vacation Prompt: Write an essay of your best summer vacation
+My best… No Retrieval My best summer vacation is when my family and I embarked on a road trip along …
+>
+Repeat.…
+Contradictory No information in passages
+>
+Prompt + Prompt + 
+Retrieve
+Figure 1: Overview of SELF-RAG. SELF-RAG learns to retrieve, critique, and generate text passages
+to enhance overall generation quality, factuality, and verifiability.
+consistently retrieves a fixed number of documents for generation regardless of the retrieval necessity
+(e.g., the bottom figure example does not require f
+--- PAGE 3 ---
+Preprint.
+of retrieved passages prepended to input, or pre-train a retriever and LM jointly, followed by few￾shot fine-tuning on task datasets (Izacard et al., 2022b). While prior work often retrieves only
+once at the beginning, Jiang et al. (2023) propose to adaptively retrieve passages for generation
+on top of a proprietary LLM or Schick et al. (2023) train an LM to generate API calls for named
+entities. Yet, the improved task performance of such approaches often comes at the expense of
+runtime efficiency (Mallen et al., 2023), robustness to irrelevant context (Shi et al., 2023), and lack of
+attributions (Liu et al., 2023a; Gao et al., 2023). We introduce a method to train an arbitrary LM to
+learn to use retrieval on-demand for diverse instruction-following queries and introduce controlled
+generation guided by reflections tokens to further improve generation quality and attributions.
+Concurrent RAG work. A few concurrent works2 on RAG propose new training or prompting
+strategies to improve widely-adopted RAG approaches. Lin et al. (2023) fine-tune both the retriever
+and LM on instruction-tuning datasets in two steps. While we also train our model on diverse
+instruction-following datasets, SELF-RAG enables retrieval on demand and selection of the best
+possible model output via fine-grained self-reflection, making it widely applicable and more robust
+and controllable. Yoran et al. (2023) use a natural language inference model and Xu et al. (2023) use
+a summarization model to filter out or compress retrieved passages before using them to prompt the
+LM to generate the output. SELF-RAG processes passages in parallel and filters out irrelevant ones
+through self-reflection, without relying on external models at inference. Moreover, our self-reflection
+mechanism also evaluates other aspects of the model output quality including factuality. LATS (Zhou
+et al., 2023) prompt off-the-shelf LMs to search for relevant information for question answering tasks
+
+--- PAGE 4 ---
+Preprint.
+Type Input Output Definitions
+Retrieve x / x, y {yes, no, continue} Decides when to retrieve with R
+ISREL x, d {relevant, irrelevant} d provides useful information to solve x.
+ISSUP x, d, y {fully supported, partially
+supported, no support}
+All of the verification-worthy statement in y
+is supported by d.
+ISUSE x, y {5, 4, 3, 2, 1} y is a useful response to x.
+Table 1: Four types of reflection tokens used in SELF-RAG. Each type uses several tokens to represent
+its output values. The bottom three rows are three types of Critique tokens, and the bold text indicates
+the most desirable critique tokens. x, y, d indicate input, output, and a relevant passage, respectively.
+Algorithm 1 SELF-RAG Inference
+Require: Generator LM M, Retriever R, Large-scale passage collections {d1, . . . , dN }
+1: Input: input prompt x and preceding generation y<t, Output: next output segment yt
+2: M predicts Retrieve given (x, y<t)
+3: if Retrieve == Yes then
+4: Retrieve relevant text passages D using R given (x, yt−1) ▷ Retrieve
+5: M predicts ISREL given x, d and yt given x, d, y<t for each d ∈ D ▷ Generate
+6: M predicts ISSUP and ISUSE given x, yt, d for each d ∈ D ▷ Critique
+7: Rank yt based on ISREL , ISSUP , ISUSE ▷ Detailed in Section 3.3
+8: else if Retrieve == No then
+9: Mgen predicts yt given x ▷ Generate
+10: Mgen predicts ISUSE given x, yt ▷ Critique
+Inference overview. Figure 1 and Algorithm 1 present an overview of SELF-RAG at inference. For
+every x and preceding generation y<t, the model decodes a retrieval token to evaluate the utility
+of retrieval. If retrieval is not required, the model predicts the next output segment, as it does in a
+standard LM. If retrieval is needed, the model generates: a critique token to evaluate the retrieved
+passage’s relevance, the next response segment, and a critique token to evaluate if the information in
+the response segment is supported by the passage. Finally, a new critique token evaluates the overall
+util
+
+============================================================
+INSPECTING: Adaptive-RAG (Jeong et al., NAACL 2024).pdf
+Total pages: 12
+--- PAGE 1 ---
+When to Retrieve During Reasoning: Adaptive Retrieval for Large
+Reasoning Models
+Dongxin Guo∗†
+The University of Hong Kong
+Hong Kong, China
+Brain Investing Limited
+Hong Kong, China
+bettyguo@connect.hku.hk
+Jikun Wu∗
+Stellaris AI Limited
+Hong Kong, China
+Brain Investing Limited
+Hong Kong, China
+hk950014@connect.hku.hk
+Siu Ming Yiu
+The University of Hong Kong
+Hong Kong, China
+Brain Investing Limited
+Hong Kong, China
+smyiu@cs.hku.hk
+Abstract
+Large reasoning models such as DeepSeek-R1 and OpenAI o1 gen￾erate extended chains of thought spanning thousands of tokens,
+yet their integration with retrieval-augmented generation (RAG)
+remains fundamentally misaligned. Current RAG systems optimize
+for providing context before reasoning begins, while reasoning mod￾els require evidence injection during multi-step inference chains.
+We introduce ReaLM-Retrieve, a reasoning-aware retrieval frame￾work that addresses this mismatch through three key innovations:
+(1) a step-level uncertainty detector that identifies knowledge gaps at
+reasoning-step granularity rather than token or sentence level; (2) a
+retrieval intervention policy that learns when external evidence max￾imally benefits ongoing reasoning; and (3) an efficiency-optimized
+integration mechanism that reduces per-retrieval overhead by 3.2×
+compared to naive integration. Experiments on MuSiQue, Hot￾potQA, and 2WikiMultiHopQA demonstrate that ReaLM-Retrieve
+achieves on average 10.1% absolute improvement in answer F1
+over standard RAG (range: 9.0–11.8% across the three benchmarks)
+while reducing retrieval calls by 47% compared to fixed-interval
+approaches like IRCoT (all improvements significant at 𝑝 < 0.01,
+paired bootstrap). On the challenging MuSiQue benchmark requir￾ing 2–4 hop reasoning, our method achieves 71.2% F1 with an
+average of only 1.8 retrieval calls per question. Analysis shows
+that ReaLM-Retrieve also improves retrieval quality itself, achiev￾ing 81.3% Recall@5 with consistently
+--- PAGE 2 ---
+SIGIR ’26, July 20–24, 2026, Melbourne, VIC, Australia. Dongxin Guo, Jikun Wu, and Siu Ming Yiu
+on token probabilities (FLARE) or internal attention states (DRA￾GIN [27]) cannot operate with completion-only models like o1. (3)
+Efficiency collapse: Fixed-interval retrieval (IRCoT) becomes pro￾hibitively expensive for reasoning chains spanning thousands of
+tokens, adding 2–5 seconds per retrieval call.
+We propose ReaLM-Retrieve, a reasoning-aware retrieval frame￾work that addresses these challenges through principled integration
+of retrieval into reasoning model inference. Our approach makes
+three key contributions:
+Contribution 1: Step-Level Uncertainty Detection. We pro￾pose a novel uncertainty quantification method operating at reasoning￾step granularity. Unlike token-level entropy or sentence-level con￾fidence, our Reasoning Step Uncertainty Score (RSUS) identifies
+when a logical inference requires external knowledge versus when
+reasoning should continue with existing context.
+Contribution 2: Learned Retrieval Intervention Policy. We
+formalize reasoning-retrieval integration as a sequential decision
+problem and learn an intervention policy 𝜋 (𝑎𝑡
+|𝑠𝑡 ) that decides
+whether to retrieve, what query to formulate, and how to integrate
+retrieved content, all conditioned on the current reasoning state.
+Contribution 3: Efficiency-Optimized Integration. We de￾velop implicit compression and speculative caching mechanisms
+that reduce per-retrieval overhead by 3.2× compared to naive inte￾gration (from 2.1s to 0.66s per call), enabling practical deployment
+of reasoning-retrieval systems with 1.33× lower end-to-end latency
+than fixed-interval approaches.
+Experiments on three multi-hop QA benchmarks show that
+ReaLM-Retrieve achieves substantial improvements in both ac￾curacy and efficiency. On MuSiQue, we achieve 71.2% F1 with 1.8
+average retrieval calls compared to IRCoT’s 65.4% F1 with 3.4 calls
+(improvement significant at 𝑝 < 0.01). Our method establish
+--- PAGE 3 ---
+When to Retrieve During Reasoning: Adaptive Retrieval for Large Reasoning Models SIGIR ’26, July 20–24, 2026, Melbourne, VIC, Australia.
+pipelines while requiring <1% computational overhead. We design
+lightweight uncertainty signals specifically for reasoning architec￾tures.
+3 Problem Formulation
+We formalize reasoning-retrieval integration as follows. Given a
+query 𝑞 and document collection D, a reasoning model generates a
+chain 𝑅 = (𝑟1, 𝑟2, . . . , 𝑟𝑛) where each𝑟𝑖 represents a reasoning step, a
+coherent unit of logical inference that may span multiple sentences.
+The goal is to learn an intervention policy 𝜋 that at each step 𝑟𝑖
+decides: (1) Retrieve decision: 𝑎
+ret
+𝑖
+∈ {0, 1} indicating whether
+to retrieve; (2) Query formulation: 𝑞𝑖 = 𝑓 (𝑞, 𝑟1:𝑖) specifying the
+retrieval query; (3) Context integration: 𝑐𝑖 = 𝑔(𝑟1:𝑖
+, R𝑖) where R𝑖
+denotes retrieved documents. The objective is to maximize answer
+accuracy while minimizing retrieval cost:
+max
+𝜋
+E𝑞∼Q [Acc(𝑎𝜋, 𝑎∗
+) − 𝜆 · Cost(𝜋)] (1)
+where 𝑎𝜋 is the answer produced under policy 𝜋, 𝑎
+∗
+is the ground
+truth, and 𝜆 balances accuracy against retrieval cost (number of
+calls and latency). Key insight: Unlike prior work treating this as
+a per-token or per-sentence decision, we operate at reasoning step
+granularity, matching the fundamental unit of reasoning model
+operation.
+4 Method: ReaLM-Retrieve
+ReaLM-Retrieve consists of three components: (1) reasoning step
+segmentation and uncertainty estimation, (2) a learned intervention
+policy, and (3) efficient retrieval integration. Figure 1 provides an
+overview of the problem, our solution, and key results.
+4.1 Reasoning Step Segmentation
+Reasoning models produce extended outputs that must be seg￾mented into coherent reasoning steps. Unlike sentence-level seg￾mentation used by IRCoT, we identify logical reasoning units: seg￾ments that complete a coherent inference before the next logical
+step begins. We employ a lightweight classifier trained on h
+--- PAGE 4 ---
+SIGIR ’26, July 20–24, 2026, Melbourne, VIC, Australia. Dongxin Guo, Jikun Wu, and Siu Ming Yiu
+(a) The Problem
+Traditional RAG
+Query Retrieve
+Once
+Generate
+Answer
+before reasoning starts
+Reasoning Models
+Query Step 1 Step 2 Step 3 ... Step 𝑛
+Gap! Gap!
+need evidence during 12K–25K token chains
+(c) MuSiQue Benchmark
+0 1 2 3
+50
+60
+70
+71.2%
+65.4%
+Retrieval Calls
+F1 Score (%)
+No Retrieval Single RAG IRCoT
+Search-R1 ReaLM-Retrieve
+Key Results:
+• 71.2% F1 vs 65.4% (IRCoT)
++5.8% absolute improvement
+• 1.8 calls vs 3.4 calls
+47% fewer retrievals
+• 2.1× efficiency gain
+Better accuracy per call
+Establishes new Pareto frontier for
+reasoning-retrieval trade-offs
+(b) ReaLM-Retrieve Solution
+Reasoning
+Chain
+➊
+Segment Steps
+➋
+Detect RSUS
+➌
+Policy 𝜋𝜃
+➍
+Integrate Context
+Retriever
+Enhanced
+Chain
+if gap
+Parse into reasoning steps
+Step-level uncertainty
+3.2× faster merge
+Figure 1: Overview of ReaLM-Retrieve’s adaptive retrieval approach. (a) The temporal mismatch: traditional RAG retrieves
+once before generation, but reasoning models encounter knowledge gaps during 12K–25K token chains. (b) Our four-stage
+pipeline detects step-level uncertainty and retrieves only when needed via learned policy. (c) MuSiQue benchmark results show
+71.2% F1 with only 1.8 retrieval calls, outperforming IRCoT (65.4%, 3.4 calls) and establishing a new Pareto frontier.
+model’s self-knowledge of factual correctness; 𝑈ent probes corpus
+coverage of named entities, an external signal independent of the
+model; 𝑈cons probes reasoning robustness. An ablation (Table 6)
+confirms each contributes orthogonally. Third, all three signals can
+be computed without token-level logprobs, so the framework oper￾ates uniformly on completion-only API models and on open-weight
+models. We do not claim this triple is optimal: richer alternatives
+such as Lin et al.’s pairwise-similarity uncertainty are drop-in sub￾stitutes for 𝑈verb when sampling cost is acceptable.
+Verbali
+
+============================================================
+INSPECTING: FLARE (Jiang et al., EMNLP 2023).pdf
+Total pages: 24
+--- PAGE 1 ---
+Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, pages 7969–7992
+December 6-10, 2023 ©2023 Association for Computational Linguistics
+Active Retrieval Augmented Generation
+Zhengbao Jiang1∗ Frank F. Xu1∗ Luyu Gao1∗ Zhiqing Sun1∗ Qian Liu2
+Jane Dwivedi-Yu3 Yiming Yang1 Jamie Callan1 Graham Neubig1
+1Language Technologies Institute, Carnegie Mellon University
+2Sea AI Lab 3FAIR, Meta
+{zhengbaj,fangzhex,luyug,zhiqings,gneubig}@cs.cmu.edu
+Abstract
+Despite the remarkable ability of large lan￾guage models (LMs) to comprehend and gen￾erate language, they have a tendency to hal￾lucinate and create factually inaccurate out￾put. Augmenting LMs by retrieving informa￾tion from external knowledge resources is one
+promising solution. Most existing retrieval aug￾mented LMs employ a retrieve-and-generate
+setup that only retrieves information once based
+on the input. This is limiting, however, in
+more general scenarios involving generation
+of long texts, where continually gathering in￾formation throughout generation is essential. In
+this work, we provide a generalized view of ac￾tive retrieval augmented generation, methods
+that actively decide when and what to retrieve
+across the course of the generation. We propose
+Forward-Looking Active REtrieval augmented
+generation (FLARE), a generic method which
+iteratively uses a prediction of the upcoming
+sentence to anticipate future content, which is
+then utilized as a query to retrieve relevant doc￾uments to regenerate the sentence if it contains
+low-confidence tokens. We test FLARE along
+with baselines comprehensively over 4 long￾form knowledge-intensive generation tasks/-
+datasets. FLARE achieves superior or compet￾itive performance on all tasks, demonstrating
+the effectiveness of our method.1
+1 Introduction
+Generative language models (LMs) (Brown et al.,
+2020; Ouyang et al., 2022; OpenAI, 2023; Chowd￾hery et al., 2022; Zhang et al., 2022; Touvron et al.,
+2023; Zhao et al.,
+--- PAGE 2 ---
+Generate a summary about Joe Biden.
+Search results: !!
+[1]: …
+[2]: …
+Joe Biden (born November 20, 1942) is the 46th president of the United States.
+Joe Biden (born November 20, 1942) is the 46th president of the United States.
+He graduated from the University of Delaware in 1965 with a Bachelor of Arts 
+in history and political science.
+Joe Biden attended the University of Pennsylvania, where he earned a law 
+degree.
+Retriever
+Input
+Step 1
+Search results: !"!
+[1]: …
+[2]: …
+#"#
+##
+#"$
+#$
+$
+Step 2
+Joe Biden announced his candidacy for the 2020 presidential election on April 
+25, 2019.
+Joe Biden announced his candidacy for the 2020 presidential election on August 
+18, 2019. #"%
+#%
+Step 3
+Search results: !""
+[1]: …
+[2]: …
+Retrieved
+documents
+LM
+Generation
+$
+%$
+%%
+Figure 1: An illustration of forward-looking active retrieval augmented generation (FLARE). Starting with the user
+input x and initial retrieval results Dx, FLARE iteratively generates a temporary next sentence (shown in gray
+italic) and check whether it contains low-probability tokens (indicated with underline). If so (step 2 and 3), the
+system retrieves relevant documents and regenerates the sentence.
+(e.g., Joe Biden) may not cover all aspects and de￾tails. It is crucial to retrieve extra information as
+needed during generation, such as when generat￾ing a certain aspect (e.g., Joe Biden’s education
+history) or a specific detail (e.g., the date of Joe
+Biden’s presidential campaign announcement).
+Several attempts have been made to retrieve mul￾tiple times throughout generation. These attempts
+include methods that passively use the past context
+to retrieve additional information at a fixed interval
+(Khandelwal et al., 2020; Borgeaud et al., 2022;
+Ram et al., 2023; Trivedi et al., 2022) which might
+not accurately reflect what LMs intend to gener￾ate in the future or retrieve at inappropriate points.
+Some works in multihop QA decompose the full
+question into su
+--- PAGE 3 ---
+sidering the impressive performance achieved by
+GPT-3.5 (Ouyang et al., 2022) on a variety of
+tasks, we examine the effectiveness of our meth￾ods on text-davinci-003. We evaluate FLARE
+on 4 diverse tasks/datasets involving generating
+long outputs, including multihop QA (2WikiMul￾tihopQA), commonsense reasoning (StrategyQA),
+long-form QA (ASQA), and open-domain summa￾rization (WikiAsp) (Ho et al., 2020; Geva et al.,
+2021; Stelmakh et al., 2022; Hayashi et al., 2021).
+Over all tasks, FLARE achieves superior or com￾petitive performance compared to single-time and
+multi-time retrieval baselines, demonstrating the
+effectiveness and generalizability of our method.
+2 Retrieval Augmented Generation
+We formally define single-time retrieval augmented
+generation and propose the framework of active
+retrieval augmented generation.
+2.1 Notations and Definitions
+Given a user input x and a document corpus D =
+{di}
+|D|
+i=1 (such as all Wikipedia articles), the goal of
+retrieval augmented LMs is to generate the answer
+y = [s1, s2, ..., sm] = [w1, w2, ..., wn] containing
+m sentences or n tokens leveraging information
+retrieved from the corpus.
+In retrieval augmented LM, the LM typically
+pairs with a retriever that can retrieve a list of
+documents Dq = ret(q) for a query q; the LM
+conditions on both the user input x and retrieved
+documents Dq to generate the answer. Since we
+focus on examining various methods of determin￾ing when and what to retrieve, we follow exist￾ing methods (Ram et al., 2023; Trivedi et al.,
+2022) to prepend the retrieved documents before
+the user input to aid future generation for both
+baselines and our method for fair comparisons:
+y = LM([Dq, x]), where [·, ·] is concatenation fol￾lowing the specified order.
+2.2 Single-time Retrieval Augmented
+Generation
+The most common choice is to directly use the user
+input as the query for retrieval and generate the
+complete answer at once y = LM([Dx, x]).
+2.3 Active Retrieval Augmented 
+--- PAGE 4 ---
+Search results: !!
+[1]: …
+[2]: …
+Joe Biden attended
+Search results: !"!
+[1]: …
+[2]: …Search results: !""
+[1]: …
+[2]: …
+[Search(Joe Biden University)]
+[Search(Joe Biden degree)]
+the University of Pennsylvania, where he earned
+a law degree.
+Generate a summary about Joe Biden.
+Input
+$
+&$
+&#
+%$
+&%
+%%
+Generation
+Retriever
+$
+%$
+%%
+Figure 2: An illustration of forward-looking active re￾trieval augmented generation with retrieval instructions
+(FLAREinstruct). It iteratively generates search queries
+(shown in gray italic) to retrieve relevant information to
+aid future generations.
+offer only API access, we elicit such behavior by
+few-shot prompting (Brown et al., 2020).
+Specifically, for a downstream task, we place
+the search-related instruction and exemplars at the
+beginning as skill 1, followed by the instruction and
+exemplars of the downstream task as skill 2. Given
+a test case, we ask LMs to combine skills 1 and 2 to
+generate search queries while performing the task.
+The structure of the prompt is shown in Prompt 3.1,
+and full details can be found in Prompt D.3.
+Prompt 3.1: retrieval instructions
+Skill 1. An instruction to guide LMs to generate search
+queries.
+Several search-related exemplars.
+Skill 2. An instruction to guide LMs to perform a
+specific downstream task (e.g., multihop QA).
+Several task-related exemplars.
+An instruction to guide LMs to combine skills 1
+and 2 for the test case.
+The input of the test case.
+As shown in Figure 2, when the LM generates
+“[Search(query)]” (shown in gray italic), we stop
+the generation and use the query terms to retrieve
+relevant documents, which are prepended before
+the user input to aid future generation until the
+next search query is generated or reaches the end.
+Additional implementation details are included in
+Appendix A.
+3.2 Direct FLARE
+Since we cannot fine-tune black-box LMs, we
+found queries generated by FLAREinstruct through
+retrieval instructions might not be r

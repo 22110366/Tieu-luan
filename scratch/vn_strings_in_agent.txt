@@ -1,0 +1,44 @@
+Tong so chuoi tieng Viet: 43
+L1:  Module: dual_memory_agent.py Đề tài: Kiến trúc bộ nhớ kép (Dual-Memory) tích hợp Retrieval Gating c
+L77: Bảy cấu hình thử nghiệm chuẩn hóa của đề tài.
+L92:      LLM Trọng tài Tầng 2 sử dụng mô hình Jev (TypeSafe AI, model jev-1.13.0).     API Endpoint: htt
+L213: Giao diện trừu tượng cho LLM Tạo sinh câu trả lời (Bước B5).
+L228:      Mock Generator phục vụ kiểm thử luồng nội bộ (Unit Tests).     [CẢNH BÁO]: Không dùng số liệu t
+L268:      Client gọi Google Gemini REST API thật cho LLM Generator.     Sử dụng model 'gemini-3.5-flash-l
+L448: Cấu hình vận hành toàn diện của DualMemoryAgent.
+L474: Kết quả chi tiết một lượt tương tác của Agent.
+L517:      AI Agent hội thoại tích hợp Kiến trúc Dual-Memory và Retrieval Gating.     Hỗ trợ luân chuyển đ
+L223: Trả về: (câu trả lời, input_tokens, output_tokens, latency_ms).
+L566: Chuyển đổi cấu hình đối chứng (C1 -> C7).
+L575: Cắt gọt các khối ngữ cảnh sao cho không vượt quá ngân sách token.
+L592:          Thực hiện một lượt hội thoại end-to-end:         1. Gating & Retrieval theo Mode cấu hình (
+L785: Bạn là trợ lý AI thông minh tích hợp bộ nhớ dài hạn. Hãy trả lời câu hỏi của người dùng một cách chí
+L150: [CHẾ ĐỘ MOCK - DÙNG CHO KIỂM THỬ LUỒNG DỮ LIỆU, KHÔNG TÍNH VÀO SỐ LIỆU KHOA HỌC BÁO CÁO]
+L336: LỖI: Chưa có GEMINI_API_KEY hợp lệ nào được cấu hình trong .env hoặc môi trường!
+L438: Gọi Gemini Generator (
+L438: ) thất bại sau 
+L438:  lần thử: 
+L790: Ngữ cảnh tham chiếu: 
+L790:   Câu hỏi: 
+L790:  Trả lời:
+L130: [câu hỏi cần phán xử]
+L130: [câu hỏi cần phán xử]
+L430: Lỗi mạng / Timeout (
+L430: ) - lần 
+L430: , nghỉ 
+L744: - [Tri thức khái quát] 
+L757: - [Ký ức ngày 
+L760: ### CÁC ĐOẠN KÝ ỨC LIÊN QUAN TRÍCH XUẤT: 
+L133: thời tiết
+L133: chào bạn
+L133: pháp
+L133: văn hóa
+L134: mặt trời
+L134: thủ đô
+L134: công thức
+L134: thơ
+L401: HTTP 401 Generator -> Key không hợp lệ, đã LOẠI KHỎI POOL. Còn lại 
+L405: Toàn bộ API keys trong Generator Client đều bị lỗi HTTP 401 (UNAUTHENTICATED).
+L420:  (lần 
+L420: ), đang tạm nghỉ 
+L412: ) -> Đã xoay sang Key 

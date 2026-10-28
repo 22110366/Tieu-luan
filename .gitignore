@@ -1,0 +1,66 @@
+# ==============================================================================
+# SECRETS, CREDENTIALS & SENSITIVE ENVIRONMENT VARIABLES
+# ==============================================================================
+.env
+*.env
+.env.*
+*.key
+*.pem
+*.cert
+*.crt
+
+# ==============================================================================
+# PYTHON & SYSTEM RUNTIME CACHES
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.venv/
+venv/
+ENV/
+env/
+.mypy_cache/
+
+# ==============================================================================
+# IDE & SYSTEM METADATA
+# ==============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.gemini/
+
+# ==============================================================================
+# LOCAL VECTOR STORES & RUNTIME DATABASES (> 2 GB)
+# ==============================================================================
+# ChromaDB persistence directories (generated locally by scripts)
+data/*_store/
+data/demo_*_store/
+data/test_*_store/
+data/smoke_*_store/
+data/calibration_store/
+data/benchmark_*_store/
+*.sqlite3
+*.sqlite3-journal
+*.bin
+*.pickle
+
+# ==============================================================================
+# OVERSIZED BENCHMARK RAW DATA (> 100 MB GITHUB LIMIT)
+# ==============================================================================
+# longmemeval_s_raw.json is 264.53 MB (exceeds GitHub's 100MB per-file hard limit)
+data/longmemeval_s_raw.json
+
+# ==============================================================================
+# TEMPORARY LOGS
+# ==============================================================================
+*.log

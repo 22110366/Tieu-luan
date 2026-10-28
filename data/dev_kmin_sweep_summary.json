@@ -1,0 +1,150 @@
+{
+  "K_min_1": {
+    "k_min": 1,
+    "total_questions": 182,
+    "correct_questions": 48,
+    "overall_accuracy_pct": 26.37,
+    "avg_retrieved_episodes": 1.01,
+    "avg_prompt_tokens": 164.6,
+    "avg_generation_latency_ms": 2652.3,
+    "elapsed_minutes": 20.78,
+    "category_accuracy": {
+      "cat_1": {
+        "correct": 1,
+        "total": 29,
+        "accuracy_pct": 3.45
+      },
+      "cat_2": {
+        "correct": 3,
+        "total": 33,
+        "accuracy_pct": 9.09
+      },
+      "cat_3": {
+        "correct": 0,
+        "total": 8,
+        "accuracy_pct": 0.0
+      },
+      "cat_4": {
+        "correct": 12,
+        "total": 70,
+        "accuracy_pct": 17.14
+      },
+      "cat_5": {
+        "correct": 32,
+        "total": 42,
+        "accuracy_pct": 76.19
+      }
+    }
+  },
+  "K_min_2": {
+    "k_min": 2,
+    "total_questions": 182,
+    "correct_questions": 58,
+    "overall_accuracy_pct": 31.87,
+    "avg_retrieved_episodes": 1.8,
+    "avg_prompt_tokens": 215.8,
+    "avg_generation_latency_ms": 2662.3,
+    "elapsed_minutes": 28.21,
+    "category_accuracy": {
+      "cat_1": {
+        "correct": 1,
+        "total": 29,
+        "accuracy_pct": 3.45
+      },
+      "cat_2": {
+        "correct": 5,
+        "total": 33,
+        "accuracy_pct": 15.15
+      },
+      "cat_3": {
+        "correct": 1,
+        "total": 8,
+        "accuracy_pct": 12.5
+      },
+      "cat_4": {
+        "correct": 15,
+        "total": 70,
+        "accuracy_pct": 21.43
+      },
+      "cat_5": {
+        "correct": 36,
+        "total": 42,
+        "accuracy_pct": 85.71
+      }
+    }
+  },
+  "K_min_3": {
+    "k_min": 3,
+    "total_questions": 182,
+    "correct_questions": 65,
+    "overall_accuracy_pct": 35.71,
+    "avg_retrieved_episodes": 2.67,
+    "avg_prompt_tokens": 273.5,
+    "avg_generation_latency_ms": 2729.3,
+    "elapsed_minutes": 27.13,
+    "category_accuracy": {
+      "cat_1": {
+        "correct": 1,
+        "total": 29,
+        "accuracy_pct": 3.45
+      },
+      "cat_2": {
+        "correct": 7,
+        "total": 33,
+        "accuracy_pct": 21.21
+      },
+      "cat_3": {
+        "correct": 2,
+        "total": 8,
+        "accuracy_pct": 25.0
+      },
+      "cat_4": {
+        "correct": 19,
+        "total": 70,
+        "accuracy_pct": 27.14
+      },
+      "cat_5": {
+        "correct": 36,
+        "total": 42,
+        "accuracy_pct": 85.71
+      }
+    }
+  },
+  "K_min_5": {
+    "k_min": 5,
+    "total_questions": 182,
+    "correct_questions": 74,
+    "overall_accuracy_pct": 40.66,
+    "avg_retrieved_episodes": 4.45,
+    "avg_prompt_tokens": 390.5,
+    "avg_generation_latency_ms": 2826.9,
+    "elapsed_minutes": 20.72,
+    "category_accuracy": {
+      "cat_1": {
+        "correct": 2,
+        "total": 29,
+        "accuracy_pct": 6.9
+      },
+      "cat_2": {
+        "correct": 8,
+        "total": 33,
+        "accuracy_pct": 24.24
+      },
+      "cat_3": {
+        "correct": 2,
+        "total": 8,
+        "accuracy_pct": 25.0
+      },
+      "cat_4": {
+        "correct": 26,
+        "total": 70,
+        "accuracy_pct": 37.14
+      },
+      "cat_5": {
+        "correct": 36,
+        "total": 42,
+        "accuracy_pct": 85.71
+      }
+    }
+  }
+}

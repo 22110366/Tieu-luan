@@ -1,0 +1,394 @@
+[
+  {
+    "id": "locomo_adv_0003",
+    "query": "Who inspired John to start volunteering?",
+    "adversarial_answer": "His aunt",
+    "s1": 0.568396,
+    "delta_s": 0.05408299999999999,
+    "sample_id": "conv-41"
+  },
+  {
+    "id": "locomo_adv_0006",
+    "query": "What is the name of Maria's one-year-old child?",
+    "adversarial_answer": "Kyle",
+    "s1": 0.502628,
+    "delta_s": 0.03693799999999997,
+    "sample_id": "conv-41"
+  },
+  {
+    "id": "locomo_adv_0008",
+    "query": "What did Maria make for her home to remind her of a trip to France?",
+    "adversarial_answer": "painting of a castle on a hill",
+    "s1": 0.514137,
+    "delta_s": 0.025164999999999937,
+    "sample_id": "conv-41"
+  },
+  {
+    "id": "locomo_adv_0010",
+    "query": "What did Maria receive a certificate for?",
+    "adversarial_answer": "completion of a university degree",
+    "s1": 0.560906,
+    "delta_s": 0.09424900000000003,
+    "sample_id": "conv-41"
+  },
+  {
+    "id": "locomo_adv_0012",
+    "query": "Why did Maria start blogging about politics and policies?",
+    "adversarial_answer": "raise awareness and start conversations to create positive change",
+    "s1": 0.516843,
+    "delta_s": 0.07865300000000003,
+    "sample_id": "conv-41"
+  },
+  {
+    "id": "locomo_adv_0014",
+    "query": "How often does Maria work out with her family?",
+    "adversarial_answer": "Three times a week",
+    "s1": 0.591666,
+    "delta_s": 0.07743299999999997,
+    "sample_id": "conv-41"
+  },
+  {
+    "id": "locomo_adv_0017",
+    "query": "What did John do to feel closer to a community and his faith?",
+    "adversarial_answer": "joined a nearby church",
+    "s1": 0.531475,
+    "delta_s": 0.044367000000000045,
+    "sample_id": "conv-41"
+  },
+  {
+    "id": "locomo_adv_0019",
+    "query": "How long was Max a part of Maria's family?",
+    "adversarial_answer": "10 years",
+    "s1": 0.545207,
+    "delta_s": 0.09474899999999997,
+    "sample_id": "conv-41"
+  },
+  {
+    "id": "locomo_adv_0020",
+    "query": "How does Maria plan to honor the memories of her beloved pet?",
+    "adversarial_answer": "By considering adopting a rescue dog",
+    "s1": 0.597502,
+    "delta_s": 0.052385000000000015,
+    "sample_id": "conv-41"
+  },
+  {
+    "id": "locomo_adv_0022",
+    "query": "What did Maria say it was like being at the desert in Oregon?",
+    "adversarial_answer": "Like being in a fairy tale",
+    "s1": 0.528115,
+    "delta_s": 0.037820999999999994,
+    "sample_id": "conv-41"
+  },
+  {
+    "id": "locomo_adv_0023",
+    "query": "What does John say she feels when doing upside-down yoga poses?",
+    "adversarial_answer": "Free and light",
+    "s1": 0.55163,
+    "delta_s": 0.031278999999999946,
+    "sample_id": "conv-41"
+  },
+  {
+    "id": "locomo_adv_0025",
+    "query": "What was one of the biggest challenges Maria faced in her journey to becoming assistant manager?",
+    "adversarial_answer": "self-doubt",
+    "s1": 0.562092,
+    "delta_s": 0.06329600000000002,
+    "sample_id": "conv-41"
+  },
+  {
+    "id": "locomo_adv_0027",
+    "query": "What event did Maria participate in to show support for veterans' rights?",
+    "adversarial_answer": "marching event",
+    "s1": 0.591849,
+    "delta_s": 0.035268999999999995,
+    "sample_id": "conv-41"
+  },
+  {
+    "id": "locomo_adv_0031",
+    "query": "Why did Maria feel inspired to join the military after the visit to the hospital?",
+    "adversarial_answer": "seeing the resilience of the veterans",
+    "s1": 0.564858,
+    "delta_s": 0.058062999999999976,
+    "sample_id": "conv-41"
+  },
+  {
+    "id": "locomo_adv_0032",
+    "query": "How did Maria describe her kids' reaction at the military memorial?",
+    "adversarial_answer": "awestruck and humbled",
+    "s1": 0.592403,
+    "delta_s": 0.088955,
+    "sample_id": "conv-41"
+  },
+  {
+    "id": "locomo_adv_0037",
+    "query": "What recognition did John receive at the homeless shelter in August 2023?",
+    "adversarial_answer": "a medal for volunteering",
+    "s1": 0.547926,
+    "delta_s": 0.05357300000000004,
+    "sample_id": "conv-41"
+  },
+  {
+    "id": "locomo_adv_0038",
+    "query": "What is the name of John's puppy he got two weeks before August 11, 2023?",
+    "adversarial_answer": "Coco",
+    "s1": 0.512256,
+    "delta_s": 0.09267300000000006,
+    "sample_id": "conv-41"
+  },
+  {
+    "id": "locomo_adv_0043",
+    "query": "What is Joanna's favorite movie trilogy?",
+    "adversarial_answer": "Lord of the Rings",
+    "s1": 0.595569,
+    "delta_s": 0.019689000000000068,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0046",
+    "query": "What game was the second tournament that Joanna won based on?",
+    "adversarial_answer": "Street Fighter",
+    "s1": 0.66286,
+    "delta_s": 0.07867400000000002,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0047",
+    "query": "What is Nate's third screenplay about?",
+    "adversarial_answer": "loss, identity, and connection",
+    "s1": 0.612045,
+    "delta_s": 0.04905399999999993,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0049",
+    "query": "What genre is Joanna's first novella?",
+    "adversarial_answer": "drama and romance",
+    "s1": 0.562019,
+    "delta_s": 0.07125100000000006,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0050",
+    "query": "What are Nate's plans for his finished screenplay in January 2022?",
+    "adversarial_answer": "submit it to film festivals and get producers and directors to check it out",
+    "s1": 0.602858,
+    "delta_s": 0.08432700000000004,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0052",
+    "query": "What did Nate think of the caramel ice cream he made?",
+    "adversarial_answer": "Super good, rich and creamy",
+    "s1": 0.533803,
+    "delta_s": 0.03158100000000008,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0053",
+    "query": "What flavor of cake did Nate make for his friend on 25 February, 2022?",
+    "adversarial_answer": "chocolate and vanilla swirl",
+    "s1": 0.556407,
+    "delta_s": 0.064666,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0056",
+    "query": "What are the main ingredients of the ice cream recipe shared by Joanna?",
+    "adversarial_answer": "Coconut milk, vanilla extract, sugar, salt",
+    "s1": 0.620454,
+    "delta_s": 0.07079999999999997,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0057",
+    "query": "What is Nate's project called in the writers group?",
+    "adversarial_answer": "\"Finding Home\"",
+    "s1": 0.552693,
+    "delta_s": 0.042252999999999985,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0058",
+    "query": "Which activity helps Nate escape and numbs his mind?",
+    "adversarial_answer": "watching fantasy and sci-fi movies",
+    "s1": 0.531277,
+    "delta_s": 0.08809299999999998,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0061",
+    "query": "What special items did Joanna get for everyone at her gaming party?",
+    "adversarial_answer": "Custom controller decorations",
+    "s1": 0.557974,
+    "delta_s": 0.06539499999999998,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0062",
+    "query": "What supervillain is Joanna a fan of?",
+    "adversarial_answer": "Spider-Man",
+    "s1": 0.562962,
+    "delta_s": 0.06814899999999996,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0064",
+    "query": "What did Joanna make and share with her vegan diet group?",
+    "adversarial_answer": "vegan ice cream",
+    "s1": 0.525689,
+    "delta_s": 0.05196199999999995,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0067",
+    "query": "What did Joanna discover at the museum in Woodhaven?",
+    "adversarial_answer": "cool old book collection",
+    "s1": 0.506078,
+    "delta_s": 0.08573200000000003,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0068",
+    "query": "What specific themes are explored in Nate's new book?",
+    "adversarial_answer": "loss, redemption, and forgiveness",
+    "s1": 0.567568,
+    "delta_s": 0.056717999999999935,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0069",
+    "query": "How did Nate feel when someone wrote him a letter after reading his blog post?",
+    "adversarial_answer": "Touched",
+    "s1": 0.50522,
+    "delta_s": 0.02526299999999998,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0071",
+    "query": "What did Nate share with his writers group in August 2022?",
+    "adversarial_answer": "her book",
+    "s1": 0.502399,
+    "delta_s": 0.05913900000000005,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0072",
+    "query": "How did Nate celebrate after sharing his book with a writers group?",
+    "adversarial_answer": "making a delicious treat",
+    "s1": 0.547756,
+    "delta_s": 0.06937100000000002,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0077",
+    "query": "What dessert did Nate share a photo of that has an almond flour crust, chocolate ganache, and fresh raspberries?",
+    "adversarial_answer": "chocolate raspberry tart",
+    "s1": 0.588861,
+    "delta_s": 0.08843000000000001,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0079",
+    "query": "What movie did Joanna recently watch and enjoy on October 6, 2022?",
+    "adversarial_answer": "Little Women",
+    "s1": 0.59074,
+    "delta_s": 0.06018800000000002,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0080",
+    "query": "What did Nate make for one of the ladies at his writing club?",
+    "adversarial_answer": "a bookmark",
+    "s1": 0.56606,
+    "delta_s": 0.07247500000000001,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0081",
+    "query": "What game has Joanna been playing nonstop with a futuristic setting and gameplay on October 9, 2022?",
+    "adversarial_answer": "Cyberpunk 2077",
+    "s1": 0.583419,
+    "delta_s": 0.056064,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0082",
+    "query": "How did Nate describe the classic movie he watched?",
+    "adversarial_answer": "gripping with great actors",
+    "s1": 0.575736,
+    "delta_s": 0.06437700000000002,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0084",
+    "query": "What helps Joanna stay distracted and brings her sadness?",
+    "adversarial_answer": "stuffed animal dog named Tilly",
+    "s1": 0.522775,
+    "delta_s": 0.029852999999999963,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0085",
+    "query": "What does Nate do while he writes?",
+    "adversarial_answer": "have a stuffed animal dog named Tilly with him",
+    "s1": 0.541589,
+    "delta_s": 0.059660999999999964,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0089",
+    "query": "What inspires Joanna to create music for her characters?",
+    "adversarial_answer": "visuals to help bring the characters alive in her head so she can write better",
+    "s1": 0.517788,
+    "delta_s": 0.04465600000000003,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0091",
+    "query": "What did Nate find in old notebooks last week that prompted him to reflect on her progress as a writer?",
+    "adversarial_answer": "early writings",
+    "s1": 0.54857,
+    "delta_s": 0.072988,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0092",
+    "query": "What game is Joanna currently playing and recommends to others on November 7, 2022?",
+    "adversarial_answer": "\"Xenoblade Chronicles\"",
+    "s1": 0.600127,
+    "delta_s": 0.061482999999999954,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0095",
+    "query": "What project is Nate working on in his notebook on November 9, 2022?",
+    "adversarial_answer": "A suspenseful thriller set in a small Midwestern town",
+    "s1": 0.520199,
+    "delta_s": 0.037146999999999986,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0096",
+    "query": "What is Joanna creating for YouTube on 9 November, 2022?",
+    "adversarial_answer": "gaming content",
+    "s1": 0.515169,
+    "delta_s": 0.03631000000000001,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0098",
+    "query": "What new content is Nate creating for television?",
+    "adversarial_answer": "Gaming videos",
+    "s1": 0.514846,
+    "delta_s": 0.06635500000000005,
+    "sample_id": "conv-42"
+  },
+  {
+    "id": "locomo_adv_0102",
+    "query": "What does Joanna love most about having turtles?",
+    "adversarial_answer": "They make her feel calm and don't require much looking after",
+    "s1": 0.622246,
+    "delta_s": 0.08926699999999999,
+    "sample_id": "conv-42"
+  }
+]

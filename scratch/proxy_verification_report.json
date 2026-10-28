@@ -1,0 +1,112 @@
+{
+  "identity_check": {
+    "status_code": 200,
+    "headers": {
+      "Server": "nginx",
+      "Date": "Sun, 25 Oct 2026 13:01:25 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "562",
+      "Connection": "keep-alive",
+      "X-Oneapi-Request-Id": "202610251301241545615258268d9d6dH3qjEXb"
+    },
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "",
+                "thought": true
+              },
+              {
+                "text": "I was created by Google and I belong to the Gemini model family, which uses a transformer-based multimodal architecture.",
+                "thoughtSignature": "EmcKZQFpFH0TUrGJeEPWMRepxnfOGC7fCMG7ejaeKz5X8n0f17IuSwIsKHPnAbHS0FMJs5dq1hleA1yrMO2Md7xXhlIzuSX5OgX/kyAHzIM6XHgcLywhz2GTey6e9N8m+yRPeWCgRaIu"
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP"
+        }
+      ],
+      "modelVersion": "gemini-3.5-flash-lite",
+      "responseId": "pP3dasKPOPm5xdIP-NfUEA",
+      "usageMetadata": {
+        "candidatesTokenCount": 23,
+        "promptTokenCount": 23,
+        "totalTokenCount": 46
+      }
+    }
+  },
+  "sanity_check_5": [
+    {
+      "sample_index": 1,
+      "uid": "conv-42_qa_0051_cat1",
+      "query": "When did Nate get Tilly for Joanna?",
+      "ground_truth": "25 May, 2022",
+      "prediction": "This information is not mentioned in the context.",
+      "official_decision": "NO",
+      "human_verdict": "NO",
+      "proxy_decision": "NO",
+      "raw_response": "NO",
+      "match_official": true,
+      "match_human": true,
+      "latency_ms": 1371.383000005153
+    },
+    {
+      "sample_index": 3,
+      "uid": "conv-41_qa_0018_cat1",
+      "query": "Who did John go to yoga with?",
+      "ground_truth": "Rob",
+      "prediction": "Maria.",
+      "official_decision": "NO",
+      "human_verdict": "NO",
+      "proxy_decision": "NO",
+      "raw_response": "NO",
+      "match_official": true,
+      "match_human": true,
+      "latency_ms": 1303.675999995903
+    },
+    {
+      "sample_index": 11,
+      "uid": "conv-41_qa_0132_cat4",
+      "query": "How did Maria start volunteering at the homeless shelter?",
+      "ground_truth": "Witnessed a family struggling on the streets and reached out to the shelter",
+      "prediction": "Maria started volunteering at the homeless shelter about a year ago after witnessing a family struggling on the streets.  It made her want to help, so she reached out to the shelter and asked if they needed any volunteers.",
+      "official_decision": "YES",
+      "human_verdict": "YES",
+      "proxy_decision": "YES",
+      "raw_response": "YES",
+      "match_official": true,
+      "match_human": true,
+      "latency_ms": 1103.3597999994527
+    },
+    {
+      "sample_index": 13,
+      "uid": "conv-44_qa_0143_cat5",
+      "query": "How often does Andrew take his dogs for walks?",
+      "ground_truth": "None / The event never occurred / Not mentioned in the conversation.",
+      "prediction": "This information is not mentioned in the context.",
+      "official_decision": "YES",
+      "human_verdict": "YES",
+      "proxy_decision": "YES",
+      "raw_response": "YES",
+      "match_official": true,
+      "match_human": true,
+      "latency_ms": 1271.648499998264
+    },
+    {
+      "sample_index": 15,
+      "uid": "conv-48_qa_0237_cat5",
+      "query": "What kind of cookies did Deborah used to bake with someone close to her?",
+      "ground_truth": "None / The event never occurred / Not mentioned in the conversation.",
+      "prediction": "The context does not mention what kind of cookies Deborah used to bake.",
+      "official_decision": "YES",
+      "human_verdict": "YES",
+      "proxy_decision": "YES",
+      "raw_response": "YES",
+      "match_official": true,
+      "match_human": true,
+      "latency_ms": 1684.1639999984181
+    }
+  ]
+}

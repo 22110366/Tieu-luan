@@ -1,0 +1,205 @@
+{
+  "model_used": "gemini-3.5-flash-lite",
+  "configurations": {
+    "C1_FULL_CONTEXT": {
+      "overall_qa_accuracy": 30.0,
+      "overall_token_f1": 0.0734,
+      "mean_prompt_tokens": 4048.3,
+      "category_breakdown": {
+        "Cat_1": {
+          "accuracy": 20.0,
+          "f1_lexical": 0.0675,
+          "count": 30
+        },
+        "Cat_2": {
+          "accuracy": 10.0,
+          "f1_lexical": 0.0095,
+          "count": 40
+        },
+        "Cat_3": {
+          "accuracy": 10.0,
+          "f1_lexical": 0.0673,
+          "count": 40
+        },
+        "Cat_4": {
+          "accuracy": 14.0,
+          "f1_lexical": 0.0677,
+          "count": 50
+        },
+        "Cat_5": {
+          "accuracy": 97.5,
+          "f1_lexical": 0.1552,
+          "count": 40
+        }
+      },
+      "elapsed_sec": 0.0
+    },
+    "C2_ALWAYS_RETRIEVE_TOP_K": {
+      "overall_qa_accuracy": 19.5,
+      "overall_token_f1": 0.0784,
+      "mean_prompt_tokens": 500.8,
+      "category_breakdown": {
+        "Cat_1": {
+          "accuracy": 10.0,
+          "f1_lexical": 0.0647,
+          "count": 30
+        },
+        "Cat_2": {
+          "accuracy": 7.5,
+          "f1_lexical": 0.0122,
+          "count": 40
+        },
+        "Cat_3": {
+          "accuracy": 7.5,
+          "f1_lexical": 0.0641,
+          "count": 40
+        },
+        "Cat_4": {
+          "accuracy": 14.0,
+          "f1_lexical": 0.0919,
+          "count": 50
+        },
+        "Cat_5": {
+          "accuracy": 57.5,
+          "f1_lexical": 0.1522,
+          "count": 40
+        }
+      },
+      "elapsed_sec": 0.0
+    },
+    "C3_ALWAYS_RETRIEVE_SCORE_CUTOFF": {
+      "overall_qa_accuracy": 17.5,
+      "overall_token_f1": 0.0644,
+      "mean_prompt_tokens": 377.0,
+      "category_breakdown": {
+        "Cat_1": {
+          "accuracy": 0.0,
+          "f1_lexical": 0.0556,
+          "count": 30
+        },
+        "Cat_2": {
+          "accuracy": 0.0,
+          "f1_lexical": 0.0117,
+          "count": 40
+        },
+        "Cat_3": {
+          "accuracy": 7.5,
+          "f1_lexical": 0.0612,
+          "count": 40
+        },
+        "Cat_4": {
+          "accuracy": 2.0,
+          "f1_lexical": 0.0393,
+          "count": 50
+        },
+        "Cat_5": {
+          "accuracy": 77.5,
+          "f1_lexical": 0.1583,
+          "count": 40
+        }
+      },
+      "elapsed_sec": 628.9
+    },
+    "C4_SINGLE_THRESHOLD": {
+      "overall_qa_accuracy": 28.0,
+      "overall_token_f1": 0.0752,
+      "mean_prompt_tokens": 502.0,
+      "category_breakdown": {
+        "Cat_1": {
+          "accuracy": 16.67,
+          "f1_lexical": 0.0697,
+          "count": 30
+        },
+        "Cat_2": {
+          "accuracy": 10.0,
+          "f1_lexical": 0.0122,
+          "count": 40
+        },
+        "Cat_3": {
+          "accuracy": 7.5,
+          "f1_lexical": 0.0654,
+          "count": 40
+        },
+        "Cat_4": {
+          "accuracy": 10.0,
+          "f1_lexical": 0.0653,
+          "count": 50
+        },
+        "Cat_5": {
+          "accuracy": 97.5,
+          "f1_lexical": 0.1644,
+          "count": 40
+        }
+      },
+      "elapsed_sec": 930.5
+    },
+    "C5_PROPOSED_V1_STRICT": {
+      "overall_qa_accuracy": 24.0,
+      "overall_token_f1": 0.0731,
+      "mean_prompt_tokens": 274.3,
+      "category_breakdown": {
+        "Cat_1": {
+          "accuracy": 10.0,
+          "f1_lexical": 0.0563,
+          "count": 30
+        },
+        "Cat_2": {
+          "accuracy": 0.0,
+          "f1_lexical": 0.0067,
+          "count": 40
+        },
+        "Cat_3": {
+          "accuracy": 10.0,
+          "f1_lexical": 0.069,
+          "count": 40
+        },
+        "Cat_4": {
+          "accuracy": 6.0,
+          "f1_lexical": 0.03,
+          "count": 50
+        },
+        "Cat_5": {
+          "accuracy": 95.0,
+          "f1_lexical": 0.2099,
+          "count": 40
+        }
+      },
+      "elapsed_sec": 1073.9
+    },
+    "C6_PROPOSED_V2_MACRO": {
+      "overall_qa_accuracy": 29.5,
+      "overall_token_f1": 0.0728,
+      "mean_prompt_tokens": 278.7,
+      "category_breakdown": {
+        "Cat_1": {
+          "accuracy": 10.0,
+          "f1_lexical": 0.0497,
+          "count": 30
+        },
+        "Cat_2": {
+          "accuracy": 5.0,
+          "f1_lexical": 0.0036,
+          "count": 40
+        },
+        "Cat_3": {
+          "accuracy": 12.5,
+          "f1_lexical": 0.0781,
+          "count": 40
+        },
+        "Cat_4": {
+          "accuracy": 18.0,
+          "f1_lexical": 0.031,
+          "count": 50
+        },
+        "Cat_5": {
+          "accuracy": 100.0,
+          "f1_lexical": 0.2061,
+          "count": 40
+        }
+      },
+      "elapsed_sec": 794.8
+    }
+  },
+  "human_verification_sample_path": "c:\\ncTLCN\\data\\stage_b_human_verification_sample.json",
+  "total_elapsed_sec": 3428.1
+}
