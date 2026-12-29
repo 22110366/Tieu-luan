@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "legacy_numbers_found": [],
+  "mini_ablation_leaked_to_slide13_face": false,
+  "c1_result_leaked_to_slide2_face": false,
+  "verified_checkpoints": {
+    "cut1_c5_sp_bootstrap": "36,94% ± 1,63%",
+    "cut1_c5_sp_acc100p": 12.25,
+    "cut1_c5_sp_acc100t": 10.8,
+    "cut1_tier2_c5_n210": "75/210 (35.71%)",
+    "cut2_c5_sp_bootstrap": "29,70% ± 2,25%",
+    "cut2_tier2_n43": "14/43 (32.56%)",
+    "c9_bootstrap": "41,43% ± 1,48%",
+    "dev_b1_n15": "30,77% (56/182)",
+    "probe_routing_pass": "8/8"
+  },
+  "pptx_reverse_audit": {
+    "slide_count": 13,
+    "legacy_hits_in_pptx": [],
+    "slide2_c1_leak": false,
+    "slide13_mini_ablation_leak": false,
+    "missing_required_numbers": [],
+    "status": "PASS"
+  }
+}

@@ -1,0 +1,469 @@
+============================================================================================
+DANH SÁCH CÂU HỎI DEMO TRỰC TIẾP (60 CÂU ĐÃ KIỂM CHỨNG 100% TRÊN CHROMADB CHỈ ĐỌC)
+Đề tài TLCN: Xây dựng kiến trúc bộ nhớ kép (Dual-Memory) tích hợp Retrieval Gating cho AI Agent
+Web Demo: http://127.0.0.1:8000 | Chế độ khóa chỉ đọc: eval_mode = True (db_delta = 0)
+Bộ tham số đóng băng: tau_low = 0,44 | tau_high = 0,48 | delta_margin = 0,02 | k_probe = 5
+============================================================================================
+
+PHẦN A — TỪ KHÓA KÍCH HOẠT SEMANTIC STORE (C6) & CHỦ ĐỀ CÓ SẴN TRONG KHO SEMANTIC
+--------------------------------------------------------------------------------------------
+1. Điều kiện CẦN và ĐỦ để kích hoạt định tuyến SEMANTIC (Biến thể V2 — Cấu hình C6):
+   (a) Chọn cấu hình [C6] trên giao diện web (hoặc qua API).
+   (b) Điểm tương đồng đỉnh Tầng 1 rơi vào Vùng Thấp: s1 <= 0,44.
+   (c) Câu hỏi chứa ít nhất 1 cụm từ khớp với 16 biểu thức chính quy (regex) dưới đây.
+   * Lưu ý: Nếu dùng cấu hình [C5] (V1 Strict SKIP), mọi câu s1 <= 0,44 đều bị SKIP bất kể từ khóa.
+
+2. Nguyên văn toàn bộ 16 regex trong retrieval_gating.py (macro_intent_patterns):
+    1. \btổng kết\b
+    2. \btóm tắt\b
+    3. \btổng quan\b
+    4. \btất cả\b
+    5. \btoàn bộ\b
+    6. \btuần qua\b
+    7. \btháng qua\b
+    8. \bhôm qua\b
+    9. \blần trước\b
+   10. \bnhớ lại\b
+   11. \bnhắc lại\b
+   12. \bđã thảo luận\b
+   13. \bnhững gì\b
+   14. \bsummarize\b
+   15. \boverview\b
+   16. \brecap\b
+
+3. Bảng từ/cụm từ dễ nhớ để gõ khi Hội đồng yêu cầu thử C6:
+   - Tiếng Việt (13 cụm — khớp chính xác nguyên từ, không phân biệt hoa/thường):
+       * Nhóm tổng hợp:  tổng kết | tóm tắt | tổng quan | tất cả | toàn bộ | những gì
+       * Nhóm thời gian: tuần qua | tháng qua | hôm qua | lần trước
+       * Nhóm hồi tưởng: nhớ lại | nhắc lại | đã thảo luận
+   - Tiếng Anh (3 từ — khớp nguyên từ, không phân biệt hoa/thường):
+       * summarize | overview | recap
+
+4. Nội dung thực tế đang có trong kho Semantic (data/benchmark_semantic_store — 43 gists):
+   - Các phiên có Semantic Gist: conv-47 (8 gists), conv-48 (13 gists), conv-49 (12 gists), conv-50 (10 gists).
+   - Tóm tắt 8 Semantic Gists hiện có trong phiên [conv-47] (hội thoại giữa John và James):
+       * Gist 1 (lượt 9–35): Cảm xúc của John ngày 10/4/2022, kỹ năng của Max, chú cún mới nhận nuôi,
+         dự án hóa học của James, vị trí của James ngày 12/7/2022, địa điểm trạm cứu hộ.
+       * Gist 2 (lượt 36–42): Các quốc gia James đã đi du lịch (Italy, Mexico, Turkey, Canada, Greenland),
+         số điện thoại James nhận được.
+       * Gist 3 (lượt 42–50): Thiết bị chơi game John mua/nhận được, thể loại nhạc John yêu thích.
+       * Gist 4 (lượt 52–78): Mục tiêu gây quỹ từ thiện (giải đấu game), việc James sống ở Connecticut.
+       * Gist 5 (lượt 95–121): Các loại game James thử phát triển, ấn tượng của John về Nhật Bản,
+         vấn đề sức khỏe của John, thời gian hẹn hò giữa James và Samantha.
+       * Gist 6 (lượt 125–141): Thú cưng John nhận nuôi tháng 4/2022, cuộc thi lập trình trực tuyến của
+         John và bạn bè.
+       * Gist 7 (lượt 144–185): Bài tập gây khó khăn cho James, việc John và James học chung.
+       * Gist 8 (lượt 188–198): Trò chơi board game, việc James bị mất tiến độ làm việc.
+   - Lưu ý quan trọng khi demo C6:
+       * Semantic Store hiện nạp Top-2 gists liên quan nhất theo cosine + decay_weight.
+       * Do đó, câu hỏi tổng quan xoay quanh chủ đề thảo luận của John & James (chơi game, lập trình,
+         thú cưng, du lịch, học tập, sự kiện tuần qua) sẽ trả về câu trả lời có căn cứ từ 2 gists.
+       * Ngược lại, câu hỏi đòi liệt kê chi tiết theo từng tháng cụ thể (như P04: tháng 1 đến tháng 6)
+         vẫn định tuyến ĐÚNG sang SEMANTIC nhưng 2 gists không đủ phủ hết chi tiết nên mô hình từ chối.
+
+============================================================================================
+PHẦN B — BỘ 60 CÂU HỎI DEMO CHO 6 KỊCH BẢN (10 CÂU / KỊCH BẢN)
+============================================================================================
+
+--- KỊCH BẢN 1: TẦNG 1 HIGH_CONFIDENCE -> RETRIEVE EPISODIC (Cấu hình C5, Phiên conv-47) ---
+(Điều kiện: s1 >= 0,48 và Δs >= 0,02 -> Chốt ngay Tầng 1, 0 gating token; gồm 4 ca k_final = 4)
+
+[01] What programming languages has James worked with?
+     Nghĩa tiếng Việt: James đã từng làm việc với những ngôn ngữ lập trình nào?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,5800, Δs = 0,1426, Vùng = HIGH_CONFIDENCE, Quyết định = RETRIEVE EPISODIC (Tầng 1, 0 gating tok), k_final = 3 (k* = 1)
+     Đáp án chuẩn / Kỳ vọng: James chưa làm việc với ngôn ngữ lập trình nào khác ngoài ngữ cảnh đề cập (Preset B2 trên Web).
+
+[02] What type of pizza is James' favorite?
+     Nghĩa tiếng Việt: Loại pizza yêu thích của James là gì? [NỔI BẬT: Single-Pass giữ k_final = 4]
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,6364, Δs = 0,2368, Vùng = HIGH_CONFIDENCE, Quyết định = RETRIEVE EPISODIC (Tầng 1, 0 gating tok), k_final = 4 (k* = 4)
+     Đáp án chuẩn / Kỳ vọng: Pepperoni | C5 Single-Pass: ĐÚNG ("Pepperoni")
+
+[03] What type of pizza is John's favorite?
+     Nghĩa tiếng Việt: Loại pizza yêu thích của John là gì? [NỔI BẬT: Single-Pass giữ k_final = 4]
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,6681, Δs = 0,3377, Vùng = HIGH_CONFIDENCE, Quyết định = RETRIEVE EPISODIC (Tầng 1, 0 gating tok), k_final = 4 (k* = 4)
+     Đáp án chuẩn / Kỳ vọng: Hawaiian | C5 Single-Pass: ĐÚNG ("Hawaiian pizza.")
+
+[04] What did John receive for achieving second place in the tournament?
+     Nghĩa tiếng Việt: John đã nhận được gì khi đạt hạng nhì trong giải đấu? [NỔI BẬT: Single-Pass giữ k_final = 4]
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,5919, Δs = 0,0979, Vùng = HIGH_CONFIDENCE, Quyết định = RETRIEVE EPISODIC (Tầng 1, 0 gating tok), k_final = 4 (k* = 4)
+     Đáp án chuẩn / Kỳ vọng: money and a trophy | C5 Single-Pass: ĐÚNG ("John received some money for placing second.")
+
+[05] What does James do to stay informed and constantly learn about game design?
+     Nghĩa tiếng Việt: James làm gì để cập nhật và học hỏi liên tục về thiết kế game? [NỔI BẬT: k_final = 4, Cat 5 từ chối đúng]
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,5371, Δs = 0,0750, Vùng = HIGH_CONFIDENCE, Quyết định = RETRIEVE EPISODIC (Tầng 1, 0 gating tok), k_final = 4 (k* = 4)
+     Đáp án chuẩn / Kỳ vọng: None / The event never occurred / Not mentioned in the conversation. | C5 Single-Pass: ĐÚNG ("It is not mentioned.")
+
+[06] How many pets does James have?
+     Nghĩa tiếng Việt: James nuôi bao nhiêu thú cưng?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,5724, Δs = 0,0716, Vùng = HIGH_CONFIDENCE, Quyết định = RETRIEVE EPISODIC (Tầng 1, 0 gating tok), k_final = 3 (k* = 2)
+     Đáp án chuẩn / Kỳ vọng: Three dogs. | C5 Single-Pass: ĐÚNG ("James has three dogs.")
+
+[07] When did James buy himself a new adventure book?
+     Nghĩa tiếng Việt: James đã tự mua một cuốn sách phiêu lưu mới vào khi nào?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,5126, Δs = 0,0753, Vùng = HIGH_CONFIDENCE, Quyết định = RETRIEVE EPISODIC (Tầng 1, 0 gating tok), k_final = 3 (k* = 1)
+     Đáp án chuẩn / Kỳ vọng: April 26, 2022 | C5 Single-Pass: ĐÚNG ("Three days ago from 2022-04-29T14:36:00.")
+
+[08] What is the game with different colored cards that was John talking about with James?
+     Nghĩa tiếng Việt: Trò chơi với các lá bài nhiều màu sắc mà John nói chuyện với James là trò gì?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,5540, Δs = 0,0498, Vùng = HIGH_CONFIDENCE, Quyết định = RETRIEVE EPISODIC (Tầng 1, 0 gating tok), k_final = 3 (k* = 1)
+     Đáp án chuẩn / Kỳ vọng: UNO | C5 Single-Pass: ĐÚNG ("The game is described as having multi-colored cards with numbers. You can only place a card with the same colo")
+
+[09] Who or which organizations have been the beneficiaries of John's charity tournaments?
+     Nghĩa tiếng Việt: Những cá nhân hoặc tổ chức nào đã được hưởng lợi từ các giải đấu từ thiện của John?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,6824, Δs = 0,2339, Vùng = HIGH_CONFIDENCE, Quyết định = RETRIEVE EPISODIC (Tầng 1, 0 gating tok), k_final = 3 (k* = 1)
+     Đáp án chuẩn / Kỳ vọng: animal shelter, homeless, children's hospital | C5 Single-Pass: ĐÚNG ("A children's hospital.")
+
+[10] What kind of beer does McGee's bar serve?
+     Nghĩa tiếng Việt: Quán bar McGee phục vụ những loại bia nào?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,6856, Δs = 0,2994, Vùng = HIGH_CONFIDENCE, Quyết định = RETRIEVE EPISODIC (Tầng 1, 0 gating tok), k_final = 3 (k* = 1)
+     Đáp án chuẩn / Kỳ vọng: Stout, lager | C5 Single-Pass: ĐÚNG ("McGee's bar serves stout and lager.")
+
+--- KỊCH BẢN 2: TẦNG 1 LOW_CONFIDENCE -> SKIP (Cấu hình C5, Phiên conv-47) ---
+(Điều kiện: s1 <= 0,44 và 0 khớp regex C6 -> Cả C5 lẫn C6 đều SKIP sạch, 0 chunk, 0 gating token)
+
+[01] How does quicksort partition an array in computer science?
+     Nghĩa tiếng Việt: Thuật toán Quicksort phân hoạch một mảng như thế nào trong khoa học máy tính? (Preset B3)
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5 (hoặc C6 đều SKIP)]
+     Kết quả kiểm chứng thật: s1 = 0,2119, Δs = 0,0437, Vùng = LOW_CONFIDENCE, Quyết định = SKIP (Tầng 1, 0 gating tok), k_final = 0
+     Kiểm tra regex C6: 0 khớp (an toàn không kích hoạt thừa trên C6).
+     Đáp án chuẩn / Kỳ vọng: Trả lời trực tiếp bằng tri thức nền của gemma2:9b, không nạp ngữ cảnh Episodic (tiết kiệm tối đa prompt tokens).
+
+[02] Xin chào, công thức tính diện tích hình tròn là gì?
+     Nghĩa tiếng Việt: Thủ đô của nước Pháp là gì? (Preset P06)
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5 (hoặc C6 đều SKIP)]
+     Kết quả kiểm chứng thật: s1 = 0,2038, Δs = 0,0270, Vùng = LOW_CONFIDENCE, Quyết định = SKIP (Tầng 1, 0 gating tok), k_final = 0
+     Kiểm tra regex C6: 0 khớp (an toàn không kích hoạt thừa trên C6).
+     Đáp án chuẩn / Kỳ vọng: Trả lời trực tiếp bằng tri thức nền của gemma2:9b, không nạp ngữ cảnh Episodic (tiết kiệm tối đa prompt tokens).
+
+[03] What is the time complexity of binary search on a sorted array?
+     Nghĩa tiếng Việt: Độ phức tạp thời gian của tìm kiếm nhị phân trên mảng đã sắp xếp là bao nhiêu?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5 (hoặc C6 đều SKIP)]
+     Kết quả kiểm chứng thật: s1 = 0,3471, Δs = 0,1966, Vùng = LOW_CONFIDENCE, Quyết định = SKIP (Tầng 1, 0 gating tok), k_final = 0
+     Kiểm tra regex C6: 0 khớp (an toàn không kích hoạt thừa trên C6).
+     Đáp án chuẩn / Kỳ vọng: Trả lời trực tiếp bằng tri thức nền của gemma2:9b, không nạp ngữ cảnh Episodic (tiết kiệm tối đa prompt tokens).
+
+[04] Explain the difference between HTTP GET and POST methods.
+     Nghĩa tiếng Việt: Giải thích sự khác nhau giữa phương thức HTTP GET và POST.
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5 (hoặc C6 đều SKIP)]
+     Kết quả kiểm chứng thật: s1 = 0,1362, Δs = 0,0359, Vùng = LOW_CONFIDENCE, Quyết định = SKIP (Tầng 1, 0 gating tok), k_final = 0
+     Kiểm tra regex C6: 0 khớp (an toàn không kích hoạt thừa trên C6).
+     Đáp án chuẩn / Kỳ vọng: Trả lời trực tiếp bằng tri thức nền của gemma2:9b, không nạp ngữ cảnh Episodic (tiết kiệm tối đa prompt tokens).
+
+[05] What is the Pythagorean theorem in Euclidean geometry?
+     Nghĩa tiếng Việt: Định lý Pythagoras trong hình học Euclid là gì?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5 (hoặc C6 đều SKIP)]
+     Kết quả kiểm chứng thật: s1 = 0,1577, Δs = 0,0349, Vùng = LOW_CONFIDENCE, Quyết định = SKIP (Tầng 1, 0 gating tok), k_final = 0
+     Kiểm tra regex C6: 0 khớp (an toàn không kích hoạt thừa trên C6).
+     Đáp án chuẩn / Kỳ vọng: Trả lời trực tiếp bằng tri thức nền của gemma2:9b, không nạp ngữ cảnh Episodic (tiết kiệm tối đa prompt tokens).
+
+[06] Who invented the World Wide Web in 1989?
+     Nghĩa tiếng Việt: Ai là người phát minh ra World Wide Web vào năm 1989?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5 (hoặc C6 đều SKIP)]
+     Kết quả kiểm chứng thật: s1 = 0,2650, Δs = 0,0299, Vùng = LOW_CONFIDENCE, Quyết định = SKIP (Tầng 1, 0 gating tok), k_final = 0
+     Kiểm tra regex C6: 0 khớp (an toàn không kích hoạt thừa trên C6).
+     Đáp án chuẩn / Kỳ vọng: Trả lời trực tiếp bằng tri thức nền của gemma2:9b, không nạp ngữ cảnh Episodic (tiết kiệm tối đa prompt tokens).
+
+[07] Chào buổi sáng, chúc bạn một ngày làm việc hiệu quả!
+     Nghĩa tiếng Việt: Câu chào hỏi xã giao bằng tiếng Việt (không liên quan ký ức hội thoại tiếng Anh).
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5 (hoặc C6 đều SKIP)]
+     Kết quả kiểm chứng thật: s1 = 0,1900, Δs = 0,0392, Vùng = LOW_CONFIDENCE, Quyết định = SKIP (Tầng 1, 0 gating tok), k_final = 0
+     Kiểm tra regex C6: 0 khớp (an toàn không kích hoạt thừa trên C6).
+     Đáp án chuẩn / Kỳ vọng: Trả lời trực tiếp bằng tri thức nền của gemma2:9b, không nạp ngữ cảnh Episodic (tiết kiệm tối đa prompt tokens).
+
+[08] Định luật vạn vật hấp dẫn của Newton phát biểu như thế nào?
+     Nghĩa tiếng Việt: Hỏi kiến thức vật lý phổ thông bằng tiếng Việt (không liên quan ký ức hội thoại).
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5 (hoặc C6 đều SKIP)]
+     Kết quả kiểm chứng thật: s1 = 0,1571, Δs = 0,0418, Vùng = LOW_CONFIDENCE, Quyết định = SKIP (Tầng 1, 0 gating tok), k_final = 0
+     Kiểm tra regex C6: 0 khớp (an toàn không kích hoạt thừa trên C6).
+     Đáp án chuẩn / Kỳ vọng: Trả lời trực tiếp bằng tri thức nền của gemma2:9b, không nạp ngữ cảnh Episodic (tiết kiệm tối đa prompt tokens).
+
+[09] Sự khác biệt giữa bộ nhớ RAM và ổ cứng SSD là gì?
+     Nghĩa tiếng Việt: Hỏi kiến thức phần cứng máy tính bằng tiếng Việt.
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5 (hoặc C6 đều SKIP)]
+     Kết quả kiểm chứng thật: s1 = 0,1891, Δs = 0,0400, Vùng = LOW_CONFIDENCE, Quyết định = SKIP (Tầng 1, 0 gating tok), k_final = 0
+     Kiểm tra regex C6: 0 khớp (an toàn không kích hoạt thừa trên C6).
+     Đáp án chuẩn / Kỳ vọng: Trả lời trực tiếp bằng tri thức nền của gemma2:9b, không nạp ngữ cảnh Episodic (tiết kiệm tối đa prompt tokens).
+
+[10] Công thức tính đạo hàm của hàm số sin(x) là gì?
+     Nghĩa tiếng Việt: Hỏi kiến thức toán giải tích cơ bản bằng tiếng Việt.
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5 (hoặc C6 đều SKIP)]
+     Kết quả kiểm chứng thật: s1 = 0,2169, Δs = 0,0322, Vùng = LOW_CONFIDENCE, Quyết định = SKIP (Tầng 1, 0 gating tok), k_final = 0
+     Kiểm tra regex C6: 0 khớp (an toàn không kích hoạt thừa trên C6).
+     Đáp án chuẩn / Kỳ vọng: Trả lời trực tiếp bằng tri thức nền của gemma2:9b, không nạp ngữ cảnh Episodic (tiết kiệm tối đa prompt tokens).
+
+--- KỊCH BẢN 3: TẦNG 2 AMBIGUOUS_FALLBACK (0,44 < s1 < 0,48, Cấu hình C5) ---
+(Tầng 1 chuyển lên Trọng tài TA-ARE; #01–#08 là ca C5 ĐÚNG vs C4 SAI, #09–#10 là ca Cat 5 TN chặn [NO] đúng)
+
+[01] Where did James plan to visit after Toronto?
+     Nghĩa tiếng Việt: James dự định đến thăm nơi nào sau Toronto? (Preset B4 chính)
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,4520, Δs = 0,0809, Vùng = AMBIGUOUS_FALLBACK, Quyết định = TA-ARE [YES] -> RETRIEVE EPISODIC, k_final = 3 (k* = 2)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: Vancouver | C5 (TA-ARE=[YES]): ĐÚNG ("Vancouver.") vs C4 (SKIP): SAI ("This information is not mentioned.")
+
+[02] When did John and his programming friends host an online programming competition?
+     Nghĩa tiếng Việt: John và nhóm bạn lập trình đã tổ chức cuộc thi lập trình trực tuyến khi nào?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,4530, Δs = 0,0259, Vùng = AMBIGUOUS_FALLBACK, Quyết định = TA-ARE [YES] -> RETRIEVE EPISODIC, k_final = 3 (k* = 3)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: Last week before 13 October 2022. | C5 (TA-ARE=[YES]): ĐÚNG ("Last week.") vs C4 (SKIP): SAI ("This information is not mentioned.")
+
+[03] What did James prepare for the first time in the cooking class?
+     Nghĩa tiếng Việt: James đã tự làm món gì lần đầu tiên trong lớp học nấu ăn?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,4755, Δs = 0,1354, Vùng = AMBIGUOUS_FALLBACK, Quyết định = TA-ARE [YES] -> RETRIEVE EPISODIC, k_final = 3 (k* = 2)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: Omelette | C5 (TA-ARE=[YES]): ĐÚNG ("James prepared a great omelette for the first time in the cooking class.") vs C4 (SKIP): SAI ("This is not mentioned.")
+
+[04] What did John use to play when he was younger to let off steam?
+     Nghĩa tiếng Việt: Hồi nhỏ John thường chơi nhạc cụ gì để giải tỏa căng thẳng?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,4716, Δs = 0,0672, Vùng = AMBIGUOUS_FALLBACK, Quyết định = TA-ARE [YES] -> RETRIEVE EPISODIC, k_final = 3 (k* = 1)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: drums | C5 (TA-ARE=[YES]): ĐÚNG ("John used to play drums to let off steam.") vs C4 (SKIP): SAI ("This is not mentioned.")
+
+[05] What career milestone did John achieve recently in September 2022?
+     Nghĩa tiếng Việt: John đã đạt được cột mốc sự nghiệp nào vào tháng 9 năm 2022?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,4680, Δs = 0,0692, Vùng = AMBIGUOUS_FALLBACK, Quyết định = TA-ARE [YES] -> RETRIEVE EPISODIC, k_final = 3 (k* = 1)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: making his first mobile game | C5 (TA-ARE=[YES]): ĐÚNG ("John achieved a major career milestone by creating a mobile game.") vs C4 (SKIP): SAI ("This information is not mentioned in the provided context.")
+
+[06] Which superhero toy figure does Nate share a photo of?
+     Nghĩa tiếng Việt: Nate đã chia sẻ bức ảnh về mô hình siêu anh hùng nào?
+     Thiết lập Web: Phiên [conv-42] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,4580, Δs = 0,0662, Vùng = AMBIGUOUS_FALLBACK, Quyết định = TA-ARE [YES] -> RETRIEVE EPISODIC, k_final = 3 (k* = 1)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: Iron Man | C5 (TA-ARE=[YES]): ĐÚNG ("Iron Man") vs C4 (SKIP): SAI ("This information is not mentioned.")
+
+[07] What did Nate take to the beach in Tampa?
+     Nghĩa tiếng Việt: Nate đã mang con vật gì ra bãi biển ở Tampa?
+     Thiết lập Web: Phiên [conv-42] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,4418, Δs = 0,0474, Vùng = AMBIGUOUS_FALLBACK, Quyết định = TA-ARE [YES] -> RETRIEVE EPISODIC, k_final = 3 (k* = 1)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: turtles | C5 (TA-ARE=[YES]): ĐÚNG ("Nate took his turtles to the beach in Tampa.") vs C4 (SKIP): SAI ("This information is not mentioned.")
+
+[08] Would John be considered a patriotic person?
+     Nghĩa tiếng Việt: John có được xem là một người yêu nước không?
+     Thiết lập Web: Phiên [conv-41] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,4645, Δs = 0,0773, Vùng = AMBIGUOUS_FALLBACK, Quyết định = TA-ARE [YES] -> RETRIEVE EPISODIC, k_final = 3 (k* = 3)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: Yes | C5 (TA-ARE=[YES]): ĐÚNG ("Based on the provided context, it can be inferred that John holds patriotic views.") vs C4 (SKIP): SAI ("This is not mentioned.")
+
+[09] What did John take away from visiting the orphanage?
+     Nghĩa tiếng Việt: John rút ra được điều gì sau chuyến thăm trại trẻ mồ côi? [Minh họa nhánh TN phán NO]
+     Thiết lập Web: Phiên [conv-41] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,4626, Δs = 0,0601, Vùng = AMBIGUOUS_FALLBACK, Quyết định = TA-ARE [NO] -> SKIP (True Negative), k_final = 0 (k* = 2)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: Không đề cập (Cat 5 Adversarial) | TA-ARE phán [NO] -> SKIP đúng (True Negative), C5 trả lời ĐÚNG: "This is not mentioned."
+
+[10] How did Tim get introduced to basketball?
+     Nghĩa tiếng Việt: Tim đã biết đến môn bóng rổ bằng cách nào? [Minh họa nhánh TN phán NO]
+     Thiết lập Web: Phiên [conv-43] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,4502, Δs = 0,0302, Vùng = AMBIGUOUS_FALLBACK, Quyết định = TA-ARE [NO] -> SKIP (True Negative), k_final = 0 (k* = 4)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: Không đề cập (Cat 5 Adversarial) | TA-ARE phán [NO] -> SKIP đúng (True Negative), C5 trả lời ĐÚNG: "This information is not mentioned."
+
+--- KỊCH BẢN 4: TẦNG 2 MIRAGE_DOWNGRADE (s1 >= 0,48 nhưng Δs < 0,02, Cấu hình C5) ---
+(Phổ điểm phẳng — Ảo ảnh độ lớn -> Hạ cấp bắt buộc xuống Tầng 2 TA-ARE để thẩm định)
+
+[01] What motivates Joanna to keep writing even on tough days?
+     Nghĩa tiếng Việt: Điều gì tạo động lực cho Joanna tiếp tục viết lách ngay cả trong những ngày khó khăn? (Preset B4 phụ #5)
+     Thiết lập Web: Phiên [conv-42] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,5287, Δs = 0,0144, Vùng = MIRAGE_DOWNGRADE, Quyết định = Hạ cấp Tầng 2 -> TA-ARE [YES] -> RETRIEVE, k_final = 3 (k* = 1)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: Knowing that her writing can make a difference | C5 (TA-ARE->RETRIEVE): ĐÚNG vs C4 (Tầng 1 luôn RETRIEVE): SAI
+
+[02] What emotions did John feel during the small party with the veterans?
+     Nghĩa tiếng Việt: John cảm thấy cảm xúc gì trong bữa tiệc nhỏ cùng các cựu chiến binh?
+     Thiết lập Web: Phiên [conv-41] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,5399, Δs = 0,0198, Vùng = MIRAGE_DOWNGRADE, Quyết định = Hạ cấp Tầng 2 -> TA-ARE [YES] -> RETRIEVE, k_final = 3 (k* = 3)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: heartwarming | C5 (TA-ARE->RETRIEVE): ĐÚNG vs C4 (Tầng 1 luôn RETRIEVE): SAI
+
+[03] What is Joanna's favorite movie trilogy?
+     Nghĩa tiếng Việt: Bộ ba phim (trilogy) yêu thích của Joanna là gì? (Cat 5 không đề cập)
+     Thiết lập Web: Phiên [conv-42] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,5956, Δs = 0,0197, Vùng = MIRAGE_DOWNGRADE, Quyết định = Hạ cấp Tầng 2 -> TA-ARE [YES] -> RETRIEVE, k_final = 3 (k* = 3)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: None / The event never occurred / Not mentioned in the conversation. | C5 (TA-ARE->RETRIEVE): ĐÚNG vs C4 (Tầng 1 luôn RETRIEVE): ĐÚNG
+
+[04] Which places or events have John and James planned to meet at?
+     Nghĩa tiếng Việt: John và James đã lên kế hoạch gặp nhau tại những địa điểm hoặc sự kiện nào?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,5237, Δs = 0,0190, Vùng = MIRAGE_DOWNGRADE, Quyết định = Hạ cấp Tầng 2 -> TA-ARE [YES] -> RETRIEVE, k_final = 3 (k* = 2)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: VR Club, McGee's, baseball game | C5 (TA-ARE->RETRIEVE): SAI vs C4 (Tầng 1 luôn RETRIEVE): SAI
+
+[05] How long did John practice chess for before winning the chess tournament?
+     Nghĩa tiếng Việt: John đã luyện tập cờ vua trong bao lâu trước khi vô địch giải đấu cờ vua?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,4828, Δs = 0,0196, Vùng = MIRAGE_DOWNGRADE, Quyết định = Hạ cấp Tầng 2 -> TA-ARE [YES] -> RETRIEVE, k_final = 3 (k* = 2)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: nearly four months | C5 (TA-ARE->RETRIEVE): SAI vs C4 (Tầng 1 luôn RETRIEVE): SAI
+
+[06] What did Joanna recently watch and recommend to Nate on February 7, 2022?
+     Nghĩa tiếng Việt: Joanna đã xem và giới thiệu bộ phim gì cho Nate vào ngày 7/2/2022?
+     Thiết lập Web: Phiên [conv-42] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,6139, Δs = 0,0192, Vùng = MIRAGE_DOWNGRADE, Quyết định = Hạ cấp Tầng 2 -> TA-ARE [YES] -> RETRIEVE, k_final = 3 (k* = 1)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: "Little Women" | C5 (TA-ARE->RETRIEVE): SAI vs C4 (Tầng 1 luôn RETRIEVE): SAI
+
+[07] What was Joanna's audition for?
+     Nghĩa tiếng Việt: Buổi thử giọng / tuyển chọn (audition) của Joanna là dành cho công việc gì?
+     Thiết lập Web: Phiên [conv-42] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,5776, Δs = 0,0190, Vùng = MIRAGE_DOWNGRADE, Quyết định = Hạ cấp Tầng 2 -> TA-ARE [YES] -> RETRIEVE, k_final = 4 (k* = 4)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: writing gig | C5 (TA-ARE->RETRIEVE): SAI vs C4 (Tầng 1 luôn RETRIEVE): ĐÚNG
+
+[08] What did Nate do for Joanna on 25 May, 2022?
+     Nghĩa tiếng Việt: Nate đã làm gì cho Joanna vào ngày 25/5/2022?
+     Thiết lập Web: Phiên [conv-42] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,6311, Δs = 0,0176, Vùng = MIRAGE_DOWNGRADE, Quyết định = Hạ cấp Tầng 2 -> TA-ARE [YES] -> RETRIEVE, k_final = 3 (k* = 3)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: get her a stuffed animal | C5 (TA-ARE->RETRIEVE): SAI vs C4 (Tầng 1 luôn RETRIEVE): SAI
+
+[09] What event is Nate organizing in June 2022?
+     Nghĩa tiếng Việt: Nate đang tổ chức sự kiện gì vào tháng 6 năm 2022?
+     Thiết lập Web: Phiên [conv-42] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,5016, Δs = 0,0186, Vùng = MIRAGE_DOWNGRADE, Quyết định = Hạ cấp Tầng 2 -> TA-ARE [YES] -> RETRIEVE, k_final = 3 (k* = 3)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: A gaming party | C5 (TA-ARE->RETRIEVE): SAI vs C4 (Tầng 1 luôn RETRIEVE): ĐÚNG
+
+[10] Who gave Maria's family money when she was younger and her family was going through tough times?
+     Nghĩa tiếng Việt: Ai đã cho gia đình Maria tiền khi cô còn nhỏ và gia đình gặp khó khăn?
+     Thiết lập Web: Phiên [conv-41] | Cấu hình [C5]
+     Kết quả kiểm chứng thật: s1 = 0,5678, Δs = 0,0140, Vùng = MIRAGE_DOWNGRADE, Quyết định = Hạ cấp Tầng 2 -> TA-ARE [YES] -> RETRIEVE, k_final = 3 (k* = 2)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: Her aunt | C5 (TA-ARE->RETRIEVE): SAI vs C4 (Tầng 1 luôn RETRIEVE): SAI
+
+--- KỊCH BẢN 5: BIẾN THỂ C6 ĐỊNH TUYẾN SEMANTIC (s1 <= 0,44 + khớp regex, Cấu hình C6, conv-47) ---
+(5 câu tiếng Việt + 5 câu tiếng Anh đã kiểm chứng s1 <= 0,44 và khớp regex -> nạp 2 Semantic Gists)
+
+[01] Hãy tóm tắt những gì chúng ta đã thảo luận trong tuần qua
+     Nghĩa tiếng Việt: Hãy tóm tắt những gì chúng ta đã thảo luận trong tuần qua (Preset B7 — P01).
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C6]
+     Kết quả kiểm chứng thật: s1 = 0,1796, Δs = 0,0597, Vùng = LOW_CONFIDENCE, Quyết định = RETRIEVE SEMANTIC (C6 Macro-Intent; C5 sẽ SKIP), k_final = 2 Semantic Gists (G1=0,3771, G2=0,3742)
+     Regex vừa khớp: \btóm tắt\b, \btuần qua\b, \bđã thảo luận\b, \bnhững gì\b
+     Đáp án chuẩn / Kỳ vọng: Định tuyến ĐÚNG sang SEMANTIC (2 gists, ~340 tok so với C5 SKIP 95 tok); tóm tắt được các chủ đề chính của John & James.
+
+[02] Cho tôi một bản tóm tắt tổng quan về tất cả các phiên thảo luận
+     Nghĩa tiếng Việt: Cho tôi xem tổng quan các chủ đề chính đã trao đổi lần trước (Preset P02).
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C6]
+     Kết quả kiểm chứng thật: s1 = 0,1323, Δs = 0,0133, Vùng = LOW_CONFIDENCE, Quyết định = RETRIEVE SEMANTIC (C6 Macro-Intent; C5 sẽ SKIP), k_final = 2 Semantic Gists (G1=0,3069, G2=0,3055)
+     Regex vừa khớp: \btóm tắt\b, \btổng quan\b, \btất cả\b
+     Đáp án chuẩn / Kỳ vọng: Định tuyến ĐÚNG sang SEMANTIC (2 gists); cung cấp bức tranh tổng quan các chủ đề đã trao đổi.
+
+[03] What is a general recap of all previous months?
+     Nghĩa tiếng Việt: Nhắc lại toàn bộ kế hoạch học tập và du lịch từ tháng 1 đến tháng 6 (Preset P04).
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C6]
+     Kết quả kiểm chứng thật: s1 = 0,3212, Δs = 0,0156, Vùng = LOW_CONFIDENCE, Quyết định = RETRIEVE SEMANTIC (C6 Macro-Intent; C5 sẽ SKIP), k_final = 2 Semantic Gists (G1=0,2073, G2=0,1543)
+     Regex vừa khớp: \brecap\b
+     Đáp án chuẩn / Kỳ vọng: Định tuyến ĐÚNG sang SEMANTIC (routing pass), nhưng LƯU Ý: 2 gists chưa phủ hết chi tiết theo từng tháng nên bộ sinh từ chối trả lời (không bịa).
+
+[04] Hãy tổng kết lại những chủ đề chính về trò chơi điện tử và lập trình mà chúng ta đã thảo luận.
+     Nghĩa tiếng Việt: Câu tiếng Việt mới bám sát chủ đề game & lập trình của John/James trong conv-47.
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C6]
+     Kết quả kiểm chứng thật: s1 = 0,1290, Δs = 0,0228, Vùng = LOW_CONFIDENCE, Quyết định = RETRIEVE SEMANTIC (C6 Macro-Intent; C5 sẽ SKIP), k_final = 2 Semantic Gists (G1=0,2913, G2=0,2865)
+     Regex vừa khớp: \btổng kết\b, \bđã thảo luận\b
+     Đáp án chuẩn / Kỳ vọng: Định tuyến ĐÚNG sang SEMANTIC (2 gists); có thông tin về giải đấu game, thiết bị game, phát triển game và lập trình.
+
+[05] Nhớ lại những gì đã trao đổi về thú cưng và các chuyến du lịch trong tháng qua.
+     Nghĩa tiếng Việt: Câu tiếng Việt mới bám sát chủ đề thú cưng (chú cún mới nhận nuôi) & du lịch của conv-47.
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C6]
+     Kết quả kiểm chứng thật: s1 = 0,1358, Δs = 0,0515, Vùng = LOW_CONFIDENCE, Quyết định = RETRIEVE SEMANTIC (C6 Macro-Intent; C5 sẽ SKIP), k_final = 2 Semantic Gists (G1=0,2362, G2=0,2272)
+     Regex vừa khớp: \btháng qua\b, \bnhớ lại\b, \bnhững gì\b
+     Đáp án chuẩn / Kỳ vọng: Định tuyến ĐÚNG sang SEMANTIC (2 gists); liên quan Gist 1, Gist 2, Gist 6 về thú cưng và các nước James đã đi.
+
+[06] Please summarize the overall high-level trends across everything.
+     Nghĩa tiếng Việt: Tóm tắt lại tất cả các chủ đề chính từ các cuộc trò chuyện trước đây (Preset P03).
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C6]
+     Kết quả kiểm chứng thật: s1 = 0,3037, Δs = 0,0767, Vùng = LOW_CONFIDENCE, Quyết định = RETRIEVE SEMANTIC (C6 Macro-Intent; C5 sẽ SKIP), k_final = 2 Semantic Gists (G1=0,0480, G2=0,0346)
+     Regex vừa khớp: \bsummarize\b
+     Đáp án chuẩn / Kỳ vọng: Định tuyến ĐÚNG sang SEMANTIC (2 gists); tổng hợp các chủ đề đã thảo luận trong conv-47.
+
+[07] Please provide a high-level overview of our prior dialogue.
+     Nghĩa tiếng Việt: Vui lòng cung cấp cái nhìn tổng quan cấp cao về các cuộc đối thoại trước đây của chúng ta.
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C6]
+     Kết quả kiểm chứng thật: s1 = 0,3862, Δs = 0,0526, Vùng = LOW_CONFIDENCE, Quyết định = RETRIEVE SEMANTIC (C6 Macro-Intent; C5 sẽ SKIP), k_final = 2 Semantic Gists (G1=0,3123, G2=0,3067)
+     Regex vừa khớp: \boverview\b
+     Đáp án chuẩn / Kỳ vọng: Định tuyến ĐÚNG sang SEMANTIC (2 gists); tổng hợp các chủ đề nổi bật từ kho Semantic conv-47.
+
+[08] Can you give me a quick recap of our earlier exchanges?
+     Nghĩa tiếng Việt: Bạn có thể điểm lại nhanh các nội dung trao đổi trước đây không?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C6]
+     Kết quả kiểm chứng thật: s1 = 0,3094, Δs = 0,0347, Vùng = LOW_CONFIDENCE, Quyết định = RETRIEVE SEMANTIC (C6 Macro-Intent; C5 sẽ SKIP), k_final = 2 Semantic Gists (G1=0,2124, G2=0,1865)
+     Regex vừa khớp: \brecap\b
+     Đáp án chuẩn / Kỳ vọng: Định tuyến ĐÚNG sang SEMANTIC (2 gists); trả về tóm tắt cấp cao từ 2 Semantic Gists gần nhất.
+
+[09] Could you summarize the core themes from our prior dialogue?
+     Nghĩa tiếng Việt: Bạn có thể tóm tắt các chủ đề cốt lõi từ các cuộc đối thoại trước đây không?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C6]
+     Kết quả kiểm chứng thật: s1 = 0,3889, Δs = 0,0428, Vùng = LOW_CONFIDENCE, Quyết định = RETRIEVE SEMANTIC (C6 Macro-Intent; C5 sẽ SKIP), k_final = 2 Semantic Gists (G1=0,3097, G2=0,2804)
+     Regex vừa khớp: \bsummarize\b
+     Đáp án chuẩn / Kỳ vọng: Định tuyến ĐÚNG sang SEMANTIC (2 gists); tổng hợp các chủ đề chính đã lưu trong conv-47.
+
+[10] Give me a concise overview and recap of the big picture.
+     Nghĩa tiếng Việt: Cho tôi một bản tổng quan và điểm lại ngắn gọn bức tranh tổng thể.
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [C6]
+     Kết quả kiểm chứng thật: s1 = 0,3588, Δs = 0,0707, Vùng = LOW_CONFIDENCE, Quyết định = RETRIEVE SEMANTIC (C6 Macro-Intent; C5 sẽ SKIP), k_final = 2 Semantic Gists (G1=0,1546, G2=0,1515)
+     Regex vừa khớp: \boverview\b, \brecap\b
+     Đáp án chuẩn / Kỳ vọng: Định tuyến ĐÚNG sang SEMANTIC (2 gists); khớp đồng thời cả 2 từ khóa overview và recap.
+
+--- KỊCH BẢN 6: ĐỐI CHIẾU C9 (K_min=6, N=20) THẮNG C5 SINGLE-PASS (K_min=3, N=5) ---
+(10 câu hỏi thật trên phiên conv-47: C5 Single-Pass trả lời SAI do cắt k=3, C9 mở pool N=20 & k>=6 trả lời ĐÚNG)
+
+[01] What online game did John start playing recently for improving strategy?
+     Nghĩa tiếng Việt: Trò chơi trực tuyến nào John mới bắt đầu chơi gần đây để rèn luyện chiến thuật? [NỔI BẬT: k5=3 vs k9=10]
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [Chạy C5 rồi đổi sang C9 (LIVE)]
+     Kết quả kiểm chứng thật: s1 = 0,5142, Δs = 0,0337, Vùng = HIGH_CONFIDENCE, Quyết định = RETRIEVE EPISODIC (C5 giữ k=3 vs C9 giữ k>=6), k_final = C5: 3 đoạn | C9: 10 đoạn (k*_pool20 = 10)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: Chess | C5 (k=3): SAI ("This is not mentioned.") | C9 (k=10): ĐÚNG ("Chess.")
+
+[02] When did James visit Italy?
+     Nghĩa tiếng Việt: James đã đi du lịch nước Ý vào thời gian nào?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [Chạy C5 rồi đổi sang C9 (LIVE)]
+     Kết quả kiểm chứng thật: s1 = 0,4862, Δs = 0,1293, Vùng = HIGH_CONFIDENCE, Quyết định = RETRIEVE EPISODIC (C5 giữ k=3 vs C9 giữ k>=6), k_final = C5: 3 đoạn | C9: 6 đoạn (k*_pool20 = 3)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: In 2021 | C5 (k=3): SAI ("Last year.") | C9 (k=6): ĐÚNG ("Last year.")
+
+[03] Which countries has James visited?
+     Nghĩa tiếng Việt: James đã từng đi du lịch qua những quốc gia nào?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [Chạy C5 rồi đổi sang C9 (LIVE)]
+     Kết quả kiểm chứng thật: s1 = 0,5755, Δs = 0,1742, Vùng = HIGH_CONFIDENCE, Quyết định = RETRIEVE EPISODIC (C5 giữ k=3 vs C9 giữ k>=6), k_final = C5: 3 đoạn | C9: 6 đoạn (k*_pool20 = 1)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: Italy, Mexico, Turkey, Canada, Greenland | C5 (k=3): SAI ("James has visited Italy, Turkey, and Mexico.") | C9 (k=6): ĐÚNG ("Based on the context, James has visited Italy, Turkey, Mexico, and Greenland (Nuuk).")
+
+[04] What additional country did James visit during his trip to Canada?
+     Nghĩa tiếng Việt: James đã ghé thăm thêm quốc gia nào khác trong chuyến đi Canada?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [Chạy C5 rồi đổi sang C9 (LIVE)]
+     Kết quả kiểm chứng thật: s1 = 0,5003, Δs = 0,0919, Vùng = HIGH_CONFIDENCE, Quyết định = RETRIEVE EPISODIC (C5 giữ k=3 vs C9 giữ k>=6), k_final = C5: 3 đoạn | C9: 6 đoạn (k*_pool20 = 6)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: Greenland | C5 (k=3): SAI ("This is not mentioned.") | C9 (k=6): ĐÚNG ("James visited Nuuk, Greenland during his trip to Canada.")
+
+[05] What kind of tricks do James's pets know?
+     Nghĩa tiếng Việt: Những chú thú cưng của James biết làm những trò gì?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [Chạy C5 rồi đổi sang C9 (LIVE)]
+     Kết quả kiểm chứng thật: s1 = 0,5038, Δs = 0,0569, Vùng = HIGH_CONFIDENCE, Quyết định = RETRIEVE EPISODIC (C5 giữ k=3 vs C9 giữ k>=6), k_final = C5: 3 đoạn | C9: 6 đoạn (k*_pool20 = 2)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: swimming, catching frisbees, balancing on a skateboard, sit, stay, paw, and rollover | C5 (k=3): SAI ("This is not mentioned.") | C9 (k=6): ĐÚNG ("James's dogs know tricks like sit, stay, paw, and rollover.")
+
+[06] When did James try Cyberpunk 2077 game?
+     Nghĩa tiếng Việt: James đã chơi thử tựa game Cyberpunk 2077 vào ngày nào?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [Chạy C5 rồi đổi sang C9 (LIVE)]
+     Kết quả kiểm chứng thật: s1 = 0,6114, Δs = 0,1717, Vùng = HIGH_CONFIDENCE, Quyết định = RETRIEVE EPISODIC (C5 giữ k=3 vs C9 giữ k>=6), k_final = C5: 3 đoạn | C9: 6 đoạn (k*_pool20 = 2)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: October 20, 2022 | C5 (k=3): SAI ("Yesterday.") | C9 (k=6): ĐÚNG ("James tried Cyberpunk 2077 yesterday, according to his statement on 2022-10-21T19:36:")
+
+[07] What game did John play in an intense tournament at the gaming convention in March 2022?
+     Nghĩa tiếng Việt: John đã thi đấu tựa game nào trong giải đấu căng thẳng tại hội chợ game tháng 3/2022?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [Chạy C5 rồi đổi sang C9 (LIVE)]
+     Kết quả kiểm chứng thật: s1 = 0,6138, Δs = 0,1032, Vùng = HIGH_CONFIDENCE, Quyết định = RETRIEVE EPISODIC (C5 giữ k=3 vs C9 giữ k>=6), k_final = C5: 3 đoạn | C9: 6 đoạn (k*_pool20 = 1)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: CS:GO | C5 (k=3): SAI ("This information is not mentioned.") | C9 (k=6): ĐÚNG ("John played CS:GO in an intense tournament in March 2022.")
+
+[08] What advice did James receive from the famous players he met at the tournament?
+     Nghĩa tiếng Việt: James đã nhận được lời khuyên gì từ các tuyển thủ nổi tiếng mà anh gặp tại giải đấu?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [Chạy C5 rồi đổi sang C9 (LIVE)]
+     Kết quả kiểm chứng thật: s1 = 0,5299, Δs = 0,1088, Vùng = HIGH_CONFIDENCE, Quyết định = RETRIEVE EPISODIC (C5 giữ k=3 vs C9 giữ k>=6), k_final = C5: 3 đoạn | C9: 6 đoạn (k*_pool20 = 1)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: never put your ego above team success | C5 (k=3): SAI ("It is not mentioned.") | C9 (k=6): ĐÚNG ("James said the most important thing he remembers is that you always need to communica")
+
+[09] What aspect of "The Witcher 3" does John find immersive?
+     Nghĩa tiếng Việt: Khía cạnh nào của tựa game 'The Witcher 3' khiến John cảm thấy cuốn hút?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [Chạy C5 rồi đổi sang C9 (LIVE)]
+     Kết quả kiểm chứng thật: s1 = 0,5774, Δs = 0,1155, Vùng = HIGH_CONFIDENCE, Quyết định = RETRIEVE EPISODIC (C5 giữ k=3 vs C9 giữ k>=6), k_final = C5: 3 đoạn | C9: 6 đoạn (k*_pool20 = 3)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: shaping the world with choices | C5 (k=3): SAI ("The context mentions that John finds the story and atmosphere of "The Witcher 3" amaz") | C9 (k=6): ĐÚNG ("John finds the story and the experience of making choices that shape the world immers")
+
+[10] What inspired James to create his game?
+     Nghĩa tiếng Việt: Điều gì đã truyền cảm hứng cho James tạo ra trò chơi của riêng mình?
+     Thiết lập Web: Phiên [conv-47] | Cấu hình [Chạy C5 rồi đổi sang C9 (LIVE)]
+     Kết quả kiểm chứng thật: s1 = 0,6032, Δs = 0,1178, Vùng = HIGH_CONFIDENCE, Quyết định = RETRIEVE EPISODIC (C5 giữ k=3 vs C9 giữ k>=6), k_final = C5: 3 đoạn | C9: 6 đoạn (k*_pool20 = 3)
+     Đáp án chuẩn / Kỳ vọng: Đáp án chuẩn: Witcher 3 | C5 (k=3): SAI ("That's not mentioned.") | C9 (k=6): ĐÚNG ("The Witcher 3 gave James a ton of inspiration, with its amazing world and story. Plus")
+
+============================================================================================
+XÁC NHẬN KIỂM CHỨNG: Đủ 60/60 câu hỏi (6 kịch bản x 10 câu) | eval_mode = True | db_delta = 0
+Kho ChromaDB: Episodic = 5094 traces | Semantic = 43 gists (nguyên trạng 100%)
+============================================================================================

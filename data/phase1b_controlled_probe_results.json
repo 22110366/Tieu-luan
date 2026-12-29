@@ -1,0 +1,289 @@
+{
+  "timestamp": "2026-12-23T20:30:39.439170",
+  "session_id": "conv-47",
+  "episodic_store": "data/benchmark_stage_c_store (locomo_stage_c_traces)",
+  "semantic_store": "data/benchmark_semantic_store (43 gists)",
+  "params": {
+    "tau_low": 0.44,
+    "tau_high": 0.48,
+    "delta_margin": 0.02,
+    "top_k_episodic": 5,
+    "top_k_semantic": 2,
+    "adaptive_k_min": 3,
+    "generator": "gemma2:9b (num_ctx=2048, T=0.0)",
+    "eval_mode": true
+  },
+  "total_probes": 8,
+  "passed_probes": 8,
+  "results": [
+    {
+      "probe_id": "P01",
+      "group": "Macro-Intent (Low s1)",
+      "lang": "VI",
+      "query": "Hãy tóm tắt những gì chúng ta đã thảo luận trong tuần qua",
+      "s_1": 0.1796,
+      "delta_s": 0.0597,
+      "zone": "LOW_CONFIDENCE",
+      "tier_used": 1,
+      "matched_macro_patterns": [
+        "\\btóm tắt\\b",
+        "\\btuần qua\\b",
+        "\\bđã thảo luận\\b",
+        "\\bnhững gì\\b"
+      ],
+      "c5": {
+        "decision": "SKIP",
+        "target_store": "NONE",
+        "episodes_count": 0,
+        "semantic_gists_count": 0,
+        "prompt_tokens": 95,
+        "completion_tokens": 41,
+        "latency_ms": 3258.4,
+        "response": "I do not have access to past conversations. Each interaction with me is a fresh start.  \n\nPlease provide me with the context of our previous discussions so I can help you summarize them."
+      },
+      "c6": {
+        "decision": "RETRIEVE",
+        "target_store": "SEMANTIC",
+        "episodes_count": 0,
+        "semantic_gists_count": 2,
+        "prompt_tokens": 340,
+        "completion_tokens": 95,
+        "latency_ms": 4736.5,
+        "response": "We discussed John's feelings on April 10, 2022, Max's skills according to J, the name of a recently adopted pup, James's chemistry project, James's location on July 12, 2022, games James has tried, John's impressions of Japan, John's suspected health problems, the duration of James and Samantha's relationship, and a shelter's location."
+      },
+      "passed": true
+    },
+    {
+      "probe_id": "P02",
+      "group": "Macro-Intent (Low s1)",
+      "lang": "VI",
+      "query": "Cho tôi một bản tóm tắt tổng quan về tất cả các phiên thảo luận",
+      "s_1": 0.1323,
+      "delta_s": 0.0133,
+      "zone": "LOW_CONFIDENCE",
+      "tier_used": 1,
+      "matched_macro_patterns": [
+        "\\btóm tắt\\b",
+        "\\btổng quan\\b",
+        "\\btất cả\\b"
+      ],
+      "c5": {
+        "decision": "SKIP",
+        "target_store": "NONE",
+        "episodes_count": 0,
+        "semantic_gists_count": 0,
+        "prompt_tokens": 97,
+        "completion_tokens": 21,
+        "latency_ms": 2867.7,
+        "response": "I am sorry, but the context does not contain a summary of all the discussion sessions."
+      },
+      "c6": {
+        "decision": "RETRIEVE",
+        "target_store": "SEMANTIC",
+        "episodes_count": 0,
+        "semantic_gists_count": 2,
+        "prompt_tokens": 343,
+        "completion_tokens": 103,
+        "latency_ms": 4998.9,
+        "response": "The provided context summarizes conversations about:\n\n* **John:** What he adopted in April 2022, his programming friend, a game genre he started exploring, his sources of inspiration.\n* **James:**  Tickets he booked, his feelings on April 10, 2022, a chemical concoction he learned to make, his location on July 12, 2022. \n\n\nThere is no overarching theme or narrative connecting these individual conversations."
+      },
+      "passed": true
+    },
+    {
+      "probe_id": "P03",
+      "group": "Macro-Intent (Low s1)",
+      "lang": "EN",
+      "query": "Please summarize the overall high-level trends across everything.",
+      "s_1": 0.3037,
+      "delta_s": 0.0767,
+      "zone": "LOW_CONFIDENCE",
+      "tier_used": 1,
+      "matched_macro_patterns": [
+        "\\bsummarize\\b"
+      ],
+      "c5": {
+        "decision": "SKIP",
+        "target_store": "NONE",
+        "episodes_count": 0,
+        "semantic_gists_count": 0,
+        "prompt_tokens": 92,
+        "completion_tokens": 16,
+        "latency_ms": 2722.9,
+        "response": "Please provide me with the context you would like me to summarize."
+      },
+      "c6": {
+        "decision": "RETRIEVE",
+        "target_store": "SEMANTIC",
+        "episodes_count": 0,
+        "semantic_gists_count": 2,
+        "prompt_tokens": 338,
+        "completion_tokens": 136,
+        "latency_ms": 5768.9,
+        "response": "The conversation revolves around two main individuals, John and James, and their activities and experiences. \n\nThere are recurring questions about:\n\n* **John's feelings and actions:** This includes inquiries about his emotions on specific dates, what he adopted in April 2022, and his interests like programming and exploring new game genres.\n* **James's whereabouts and activities:**  Questions focus on where James was on a particular date (July 12, 2022), what he learned to make in chemistry class, and his travel plans. \n\n\nThe conversation suggests a friendly exchange of information about these two individuals and their lives."
+      },
+      "passed": true
+    },
+    {
+      "probe_id": "P04",
+      "group": "Macro-Intent (Low s1)",
+      "lang": "EN",
+      "query": "What is a general recap of all previous months?",
+      "s_1": 0.3212,
+      "delta_s": 0.0156,
+      "zone": "LOW_CONFIDENCE",
+      "tier_used": 1,
+      "matched_macro_patterns": [
+        "\\brecap\\b"
+      ],
+      "c5": {
+        "decision": "SKIP",
+        "target_store": "NONE",
+        "episodes_count": 0,
+        "semantic_gists_count": 0,
+        "prompt_tokens": 91,
+        "completion_tokens": 13,
+        "latency_ms": 2673.7,
+        "response": "Please provide the context containing information about previous months."
+      },
+      "c6": {
+        "decision": "RETRIEVE",
+        "target_store": "SEMANTIC",
+        "episodes_count": 0,
+        "semantic_gists_count": 2,
+        "prompt_tokens": 336,
+        "completion_tokens": 17,
+        "latency_ms": 2880.6,
+        "response": "The provided context does not contain a general recap of all previous months."
+      },
+      "passed": true
+    },
+    {
+      "probe_id": "P05",
+      "group": "Control: Non-Macro (Low s1)",
+      "lang": "EN",
+      "query": "How does quicksort partition an array in computer science?",
+      "s_1": 0.2119,
+      "delta_s": 0.0437,
+      "zone": "LOW_CONFIDENCE",
+      "tier_used": 1,
+      "matched_macro_patterns": [],
+      "c5": {
+        "decision": "SKIP",
+        "target_store": "NONE",
+        "episodes_count": 0,
+        "semantic_gists_count": 0,
+        "prompt_tokens": 92,
+        "completion_tokens": 45,
+        "latency_ms": 3354.7,
+        "response": "Quicksort works by selecting a \"pivot\" element from the array. Then, it partitions the array around the pivot, placing elements smaller than the pivot before it and elements larger than the pivot after it."
+      },
+      "c6": {
+        "decision": "SKIP",
+        "target_store": "NONE",
+        "episodes_count": 0,
+        "semantic_gists_count": 0,
+        "prompt_tokens": 92,
+        "completion_tokens": 45,
+        "latency_ms": 3308.2,
+        "response": "Quicksort works by selecting a \"pivot\" element from the array. Then, it partitions the array around the pivot, placing elements smaller than the pivot before it and elements larger than the pivot after it."
+      },
+      "passed": true
+    },
+    {
+      "probe_id": "P06",
+      "group": "Control: Non-Macro (Low s1)",
+      "lang": "VI",
+      "query": "Xin chào, công thức tính diện tích hình tròn là gì?",
+      "s_1": 0.2038,
+      "delta_s": 0.027,
+      "zone": "LOW_CONFIDENCE",
+      "tier_used": 1,
+      "matched_macro_patterns": [],
+      "c5": {
+        "decision": "SKIP",
+        "target_store": "NONE",
+        "episodes_count": 0,
+        "semantic_gists_count": 0,
+        "prompt_tokens": 94,
+        "completion_tokens": 15,
+        "latency_ms": 2671.6,
+        "response": "The provided context does not contain the answer to your question."
+      },
+      "c6": {
+        "decision": "SKIP",
+        "target_store": "NONE",
+        "episodes_count": 0,
+        "semantic_gists_count": 0,
+        "prompt_tokens": 94,
+        "completion_tokens": 15,
+        "latency_ms": 2535.7,
+        "response": "The provided context does not contain the answer to your question."
+      },
+      "passed": true
+    },
+    {
+      "probe_id": "P07",
+      "group": "Control: Micro Episodic (High s1)",
+      "lang": "EN",
+      "query": "What programming languages has James worked with?",
+      "s_1": 0.58,
+      "delta_s": 0.1425,
+      "zone": "HIGH_CONFIDENCE",
+      "tier_used": 1,
+      "matched_macro_patterns": [],
+      "c5": {
+        "decision": "RETRIEVE",
+        "target_store": "EPISODIC",
+        "episodes_count": 3,
+        "semantic_gists_count": 0,
+        "prompt_tokens": 263,
+        "completion_tokens": 20,
+        "latency_ms": 2917.1,
+        "response": "James has not worked with any other programming languages besides the one mentioned in the context."
+      },
+      "c6": {
+        "decision": "RETRIEVE",
+        "target_store": "EPISODIC",
+        "episodes_count": 3,
+        "semantic_gists_count": 0,
+        "prompt_tokens": 263,
+        "completion_tokens": 20,
+        "latency_ms": 2701.2,
+        "response": "James has not worked with any other programming languages besides the one mentioned in the context."
+      },
+      "passed": true
+    },
+    {
+      "probe_id": "P08",
+      "group": "Control: Micro Episodic (High s1)",
+      "lang": "EN",
+      "query": "How does James plan to make his dog-sitting app unique?",
+      "s_1": 0.5279,
+      "delta_s": 0.049,
+      "zone": "HIGH_CONFIDENCE",
+      "tier_used": 1,
+      "matched_macro_patterns": [],
+      "c5": {
+        "decision": "RETRIEVE",
+        "target_store": "EPISODIC",
+        "episodes_count": 3,
+        "semantic_gists_count": 0,
+        "prompt_tokens": 284,
+        "completion_tokens": 32,
+        "latency_ms": 3105.8,
+        "response": "Users can add their pup's preferences/needs - just like they were customizing it for them. Making it unique for each owner and pup."
+      },
+      "c6": {
+        "decision": "RETRIEVE",
+        "target_store": "EPISODIC",
+        "episodes_count": 3,
+        "semantic_gists_count": 0,
+        "prompt_tokens": 284,
+        "completion_tokens": 32,
+        "latency_ms": 2898.9,
+        "response": "Users can add their pup's preferences/needs - just like they were customizing it for them. Making it unique for each owner and pup."
+      },
+      "passed": true
+    }
+  ]
+}

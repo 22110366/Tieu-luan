@@ -817,3 +817,181 @@ Mỗi khi agent hoặc sinh viên bắt đầu một phiên làm việc mới, h
       - Chương 6: Phân tích ca lỗi và Thảo luận mở rộng (29,3 KB)
       - Chương 7: Kết luận và Hướng phát triển (16,1 KB)
     * Tổng dung lượng bản thảo: **~191,7 KB** văn bản học thuật chỉn chu, có số liệu thực nghiệm đã đóng băng, bảng truy vết cơ sở 36 dòng xác minh 100%, sẵn sàng bàn giao cho Hội đồng đánh giá và GVHD.
+
+  - **Khởi Tạo Repository & Đẩy Toàn Bộ Dự Án Lên GitHub Thành Công:**
+    * Sử dụng `github-mcp-server` khởi tạo repository mới: `22110366/ncTLCN-dual-memory-gating` ở chế độ **PRIVATE**.
+    * Đã rà soát bảo mật 100%: khử bỏ toàn bộ API key plaintext trong các script `scratch/`, cấu hình `.gitignore` chặn tuyệt đối `.env`, các file `.bin`/`.sqlite3`, các thư mục vector store `data/*_store/` (2,5 GB), và tệp raw vượt trần `data/longmemeval_s_raw.json` (264,5 MB).
+    * Thực hiện commit đầu tiên (`f549389`) và push thành công lên nhánh `main` (`https://github.com/22110366/ncTLCN-dual-memory-gating.git`).
+    * Hậu kiểm bảo mật qua GitHub API: Xác nhận 100% `.env`, file thô >100MB và vector store **hoàn toàn KHÔNG xuất hiện trên GitHub (HTTP 404 Not Found)**. Dự án an toàn tuyệt đối.
+
+
+- **Phiên 29 (17/11/2026 - Tối): Cập Nhật Bảng Truy Vết (Dòng 37–40), Đồng Bộ Tài Liệu B4 & Hoàn Tất Thực Nghiệm B1 — Sweep Pool Depth $N \in \{10, 15, 20\}$ trên Dev 182 Câu (Dừng Trước B2)**
+  - **Thời gian:** 17/11/2026 (21:58 - 22:55)
+  - **Công việc văn bản & kiểm toán tài liệu–mã nguồn đã hoàn thành:**
+    * Cập nhật [BANG_TRUY_VET_CO_SO.md](file:///c:/ncTLCN/BANG_TRUY_VET_CO_SO.md) từ 36 lên **40 dòng truy vết**:
+      - Dòng 37: TIGRAG (`arXiv:2606.30093v1`, ngưỡng tích lũy $\text{th}_\rho$, mức *Tương tự*).
+      - Dòng 38: Nucleus Sampling (Holtzman et al., ICLR 2020, `arXiv:1904.09751v2`, *Nguồn gốc khái niệm qua trung gian* TIGRAG) kèm ghi chú loại trừ (Haystack `TopPSampler`, CAR `arXiv:2511.14769`, Pre-retrieval Query Clustering `arXiv:2609.13489`).
+      - Dòng 39: Ghi nhận phát hiện và khắc phục sai lệch tài liệu–code tại Bước B4 + lỗi **Double-Truncation** trong mã nguồn lõi.
+      - Dòng 40: Ghi nhận quyết định thực nghiệm B1 (*Mở rộng sweep pool depth $N \in \{10, 15, 20\}$ trước khi thử Cumulative Threshold*), gắn nhãn **GIẢ THUYẾT CẦN THÍ NGHIỆM KIỂM CHỨNG**.
+    * Đồng bộ Bước B4 trong [KIEN_TRUC_V3_VA_CO_SO.md](file:///c:/ncTLCN/KIEN_TRUC_V3_VA_CO_SO.md#L212-L218) cho khớp mã nguồn đã đóng băng (`top_k_episodic = 5`, `top_k_semantic = 2`, `K_min = 3` sản xuất; ghi rõ là sửa tài liệu, không phải đổi thiết kế).
+  - **Phát hiện kỹ thuật quan trọng (lỗi Double-Truncation trong mã nguồn lõi):**
+    * Trong mã nguồn đã đóng băng, `retrieval_gating.py` (dòng 503/553) gọi `truncate_adaptive_k` lần 1, sau đó `dual_memory_agent.py` (dòng 816) gọi `truncate_adaptive_k` lần 2. Ở `N=5, K_min=1`, double-truncation từng hạ số chunks trung bình xuống `1.01`, trong khi single-pass chuẩn là `1.495` (trên 182 câu) / `1.679` (trên 162 câu RETRIEVE).
+    * **Quyết định bảo toàn tái lập:** KHÔNG chỉnh sửa `dual_memory_agent.py` và `retrieval_gating.py` để bảo toàn khả năng tái lập các số liệu cũ; chỉ cô lập sửa thành single-pass (gọi `truncate_adaptive_k` đúng 1 lần) trong script B1 độc lập [scratch/run_b1_pool_depth_sweep.py](file:///c:/ncTLCN/scratch/run_b1_pool_depth_sweep.py).
+  - **Kết quả Thực nghiệm B1 trên Tập Dev 182 câu (`conv-26`, `conv-30`, `seed = 42`, không chạm Test):**
+    * Cấu hình cố định: `k_probe = 5` khóa cứng ($\Delta s = s_1 - s_5$ bất biến 100%, 162 RETRIEVE / 20 SKIP, 22 câu Tầng 2 dùng cache Dev thẩm định), `top_k_semantic = 2`, Generator `gemma2:9b` (Ollama local, `num_ctx = 4096`, `T = 0.0`), Judge `gemini-3.5-flash-lite` (`T = 0.0`).
+    * Lưu log thô đầy đủ (1.456 bản ghi = 8 lượt × 182 câu) tại [data/b1_pool_depth_sweep_logs.jsonl](file:///c:/ncTLCN/data/b1_pool_depth_sweep_logs.jsonl) và tổng hợp tại [data/b1_pool_depth_sweep_summary.json](file:///c:/ncTLCN/data/b1_pool_depth_sweep_summary.json).
+    * **Nhóm chính 3A (`K_min = 1`, Adaptive-k tự do, single-pass):**
+      - `C5/C6 (N=10, K_min=1)`: Acc **30.22%** (55/182) | Cat 1: **0.00%** (0/29) | Cat 2: **15.15%** (5/33) | Cat 4: **25.71%** (18/70) | Cat 5: **76.19%** (32/42) | Avg $k^*$ (RET): **2.173** (`k*>5`: 11/162) | Prompt/Comp Tok: **226.1 / 12.0** (Total: 279.4).
+      - `C5/C6 (N=15, K_min=1)`: Acc **30.77%** (56/182) | Cat 1: **0.00%** (0/29) | Cat 2: **15.15%** (5/33) | Cat 4: **27.14%** (19/70) | Cat 5: **76.19%** (32/42) | Avg $k^*$ (RET): **2.519** (`k*>5`: 17/162, `max k* = 14`) | Prompt/Comp Tok: **246.1 / 12.2** (Total: 299.6).
+      - `C5/C6 (N=20, K_min=1)`: Acc **30.77%** (56/182) — **trùng khớp 100% với `N=15`** trên mọi câu (0 câu có steepest drop ở rank 15..19).
+    * **Cấu hình phụ tùy chọn (`K_min = 3, N = 20`):**
+      - `C5/C6 (N=20, K_min=3)`: Acc **36.81%** (67/182) | Cat 1: **3.45%** (1/29) | Cat 2: **24.24%** (8/33) | Cat 4: **31.43%** (22/70) | Cat 5: **83.33%** (35/42) | Avg $k_{\text{final}}$ (all): **3.335** | Prompt/Comp Tok: **317.3 / 12.7** (Total: 371.3). So với mốc đóng băng `N=5, K_min=3` (`35.71%`, 273.5 prompt tok): tăng `+1.10%` (+2 câu) nhưng tốn thêm `+43.8` prompt tokens (+16.0%) và vẫn thấp hơn `N=5, K_min=5` (`40.66%`).
+    * **Đối chiếu C5 vs C6:** Số câu rẽ nhánh khác nhau do Macro-Intent bằng **0/182** trên cả 4 cặp cấu hình (`0/18` câu `LOW_CONFIDENCE` khớp từ khóa Macro-Intent trên Dev LoCoMo).
+  - **Phát hiện then chốt về Cat 1 / Cat 2 & Bão hòa theo $N$:**
+    * Trong nhóm 3A (`K_min = 1`), `N=15` và `N=20` tốt nhất cùng ở `30.77%` (+0.55% / +1 câu Cat 4 so với `N=10`), nhưng **bão hòa hoàn toàn từ `N=15` sang `N=20`** và **thấp hơn rõ rệt** mốc sản xuất `N=5, K_min=3` (`35.71%`).
+    * Adaptive-k tự do (`K_min=1`) **có** chọn $k^* > 5$ ở `11/162` (`N=10`) và `17/162` (`N=15, 20`) câu, nhưng `81/162` (50.0%) câu vẫn bị cắt sớm tại $k^* = 1$ và `118/162` (72.8%) cắt ở $k^* \le 2$.
+    * **Cat 1 (Multi-hop)** giữ nguyên `0.00%` (0/29) ở `K_min=1` và `3.45%` (1/29) ở `K_min=3, N=20`; **Cat 2 (Temporal)** đứng yên `15.15%` (5/33) ở `K_min=1` và đạt `24.24%` (8/33) ở `K_min=3, N=20`. Trong phạm vi $N \in [10, 20]$ đã quét, giả thuyết trần hiệu năng Retriever (Bi-encoder Ranking Trap) đối với Cat 1 và hạn chế cắt sớm của Adaptive-k gap-based đều được củng cố thêm bằng chứng (không kết luận vượt quá phạm vi $N \in [10, 20]$).
+  - **Việc còn lại & Trạng thái dừng:**
+    * **ĐÃ DỪNG LẠI SAU B1** theo đúng chỉ thị. Chưa chạy **B2 (Cumulative Threshold — C8)**; đang chờ người dùng và Claude xem xét toàn bộ bảng số liệu và log thô B1 để quyết định bước tiếp theo.
+
+
+- **Phiên 30 (17/11/2026 - Đêm): Hoàn Tất Thực Nghiệm B1.5 — Sweep Sàn $K_{\min} \in \{6, 7, 8, 9, 10\}$ tại $N=20$ trên Dev 182 Câu, Phân Tích Bão Hòa & Pareto Toàn Dải (Dừng Trước B2)**
+  - **Thời gian:** 17/11/2026 (23:01 - 23:59)
+  - **Mục tiêu & Thiết lập:**
+    * Quét đơn biến sàn cắt tối thiểu `k_min_floor ∈ {6, 7, 8, 9, 10}` tại độ sâu pool cố định `N = 20` trên tập Dev 182 câu (`conv-26`, `conv-30`, `seed = 42`, không chạm Test), giữ nguyên 100% thiết lập B1 (`k_probe = 5` khóa cứng, single-pass Adaptive-k, `top_k_semantic = 2`, Generator `gemma2:9b` `num_ctx = 4096` `T = 0.0`, Arbitrator + Judge `gemini-3.5-flash-lite` `T = 0.0`, chạy tách riêng cả C5 và C6).
+    * Script thực thi: [scratch/run_b1_5_kmin_floor_sweep.py](file:///c:/ncTLCN/scratch/run_b1_5_kmin_floor_sweep.py).
+    * Hoàn tất trọn vẹn **10/10 lượt chạy** (1.820 bản ghi sạch, 0 lỗi quota, `Total live calls: Gen=759, Judge=217`), lưu tại [data/b1_5_kmin_floor_sweep_logs.jsonl](file:///c:/ncTLCN/data/b1_5_kmin_floor_sweep_logs.jsonl) và [data/b1_5_kmin_floor_sweep_summary.json](file:///c:/ncTLCN/data/b1_5_kmin_floor_sweep_summary.json).
+  - **Kết quả Thực nghiệm B1.5 (C5 = C6 với `0/182` câu rẽ nhánh Macro-Intent trên cả 5 mốc):**
+    * `N=20, K_min=6`: Acc **42.31%** (77/182) | Cat 1: **13.79%** (4/29 — đỉnh Cat 1) | Cat 2: **24.24%** (8/33) | Cat 4: **38.57%** (27/70) | Cat 5: **80.95%** (34/42) | Avg $k_{\text{fin}}$: **5.610** | Prompt/Total Tok: **465.0 / 520.7** | Acc/100Tok: **9.10**.
+    * `N=20, K_min=7`: Acc **40.66%** (74/182 — giảm -1.65%, bị dominate bởi `N=5, K_min=5` và `N=20, K_min=6`) | Cat 1: **10.34%** (3) | Cat 2: **21.21%** (7) | Cat 4: **40.00%** (28) | Cat 5: **78.57%** (33) | Avg $k_{\text{fin}}$: **6.434** | Prompt/Total Tok: **520.5 / 577.7** | Acc/100Tok: **7.81**.
+    * `N=20, K_min=8`: Acc **42.86%** (78/182) | Cat 1: **6.90%** (2) | Cat 2: **24.24%** (8) | Cat 4: **44.29%** (31) | Cat 5: **78.57%** (33) | Avg $k_{\text{fin}}$: **7.275** | Prompt/Total Tok: **574.2 / 631.2** | Acc/100Tok: **7.46**.
+    * `N=20, K_min=9`: Acc **44.51%** (81/182) | Cat 1: **10.34%** (3) | Cat 2: **27.27%** (9) | Cat 4: **44.29%** (31) | Cat 5: **83.33%** (35) | Avg $k_{\text{fin}}$: **8.126** | Prompt/Total Tok: **629.6 / 685.8** | Acc/100Tok: **7.07** | Token F1 đỉnh: **0.1760**.
+    * `N=20, K_min=10`: Acc **45.05%** (82/182) | Cat 1: **10.34%** (3) | Cat 2: **27.27%** (9) | Cat 4: **45.71%** (32) | Cat 5: **80.95%** (34) | Avg $k_{\text{fin}}$: **8.984** | Prompt/Total Tok: **684.4 / 740.7** | Acc/100Tok: **6.58**.
+  - **Phát hiện then chốt & Bão hòa / Pareto:**
+    * *Chưa bão hòa tuyệt đối trên Accuracy tổng ở `K_min=10`* (tổng vẫn nhích nhẹ từ `44.51%` lên `45.05%` nhờ Cat 4), cần ghi nhận minh bạch là chưa thấy trần tuyệt đối nếu chỉ nhìn Cat 4; tuy nhiên **hiệu quả biên đã suy giảm rất mạnh sau `K_min=6`** (`K_min=6 → 10` tăng `+47.2%` prompt tokens để đổi lấy `+2.74%` Acc = `+1.25` điểm % / +100 tokens; riêng bước `9 → 10` chỉ tăng `+0.54%` = +1 câu cho `+54.8` tokens).
+    * *Cat 1 đạt đỉnh sớm tại `K_min=6` (`13.79%`, 4/29)* rồi giảm/chững (`10.34% → 6.90% → 10.34% → 10.34%`); *Cat 2* chững tại `27.27%` (9/33) ở `K_min=9–10`; *Cat 5 (Adversarial)* giảm nhẹ từ `85.71%` (`N=5, K_min=3/5`) xuống `78.57% – 83.33%` do nhiễu từ nhiều chunk.
+    * *Cảnh báo bắt buộc bổ sung cho B1.5:*
+      - (a) "Đỉnh Cat 1 tại `K_min=6`" (`4/29` vs `3/29`) và các dao động Cat 1 / Cat 3 là quan sát từ 1 lần chạy deterministic trên cỡ mẫu rất nhỏ (`Cat 1: n=29`, `Cat 3: n=8`) — có thể chỉ là nhiễu 1–2 câu, **CHƯA phải kết luận vững**.
+      - (b) **Phát hiện độc lập cần báo GVHD** (không phụ thuộc B2): phần tăng Accuracy tổng ở `K_min` cao chủ yếu đến từ **Cat 4** (nhóm dễ: `27.14% → 45.71%`), không phải Cat 1 / Cat 2 (nhóm mục tiêu), đồng thời **Cat 5 (Adversarial) thoái hóa** (`85.71% → 78.57%–83.33%`).
+    * *Thoái hóa cơ chế Adaptive-k:* Tại `K_min=9` và `10`, chỉ còn `6/162` và `5/162` câu có $k^* > K_{\min}$, tức thuật toán gần như thoái hóa thành Fixed Top-K, trong khi hiệu suất `Acc/100 prompt tokens` rơi từ `13.06` (mốc sản xuất `N=5, K_min=3`) xuống còn `6.58` (`K_min=10`).
+    * *Ghi chú kiểm toán vi mô:* Phát hiện 1/182 câu (`conv-26_qa_0120_cat4`) có dao động nhẹ ở đuôi xếp hạng Chroma HNSW giữa tiến trình B1 (`k*=2`) và B1.5 (`k*=8`, top-3 score giữ nguyên `[0.560527, 0.545622, 0.50807]`), làm `avg_k_star_on_retrieve` thay đổi từ `2.519` sang `2.556` (chỉ ảnh hưởng `k_final` của đúng 1 câu tại `K_min=6,7`).
+  - **Cập nhật hồ sơ & Trạng thái dừng:**
+    * Đã bổ sung **Dòng 41** vào [BANG_TRUY_VET_CO_SO.md](file:///c:/ncTLCN/BANG_TRUY_VET_CO_SO.md) (tổng cộng 41 dòng truy vết).
+    * **ĐÃ DỪNG LẠI SAU B1.5**, chưa chạy B2 (Cumulative Threshold — C8). Chờ người dùng và Claude rà soát số liệu để chốt: (a) có tiếp tục chạy B2 không, và (b) lấy mốc đối chiếu $K_{\min}^* = 6$ (điểm gập biên + đỉnh Cat 1) hay $K_{\min} = 9/10$ (trần Acc đo được).
+
+
+- **Phiên 31 (18/11/2026 - Rạng sáng): Hoàn Tất Thực Nghiệm B2 — Cumulative Threshold Truncation (Eq 3.9 TIGRAG trên Cosine), Đối Chiếu Pareto Trực Tiếp Với Adaptive-k + $K_{\min}$ Floor & Kết Luận Kết Quả Âm Hợp Lệ (Dừng Trước Test Set)**
+  - **Thời gian:** 18/11/2026 (00:05 - 01:07)
+  - **Bổ sung cảnh báo bắt buộc cho B1.5 trước khi code B2:**
+    * Đã bổ sung cảnh báo cỡ mẫu nhỏ (`Cat 1: n=29`, `Cat 3: n=8` — dao động 1–2 câu có thể là nhiễu) và ghi nhận phát hiện độc lập cần báo GVHD (tăng Accuracy ở `K_min` cao chủ yếu đến từ Cat 4 dễ, không phải Cat 1/Cat 2, đồng thời Cat 5 thoái hóa) vào Dòng 41 [BANG_TRUY_VET_CO_SO.md](file:///c:/ncTLCN/BANG_TRUY_VET_CO_SO.md) và Phiên 30 [NHAT_KY_HOAT_DONG.md](file:///c:/ncTLCN/NHAT_KY_HOAT_DONG.md).
+  - **Thiết lập & Thực thi B2:**
+    * Thay duy nhất 1 biến: đổi cơ chế cắt cuối sang công thức Cumulative Threshold Eq (3.9) TIGRAG ($\alpha = \min_m (\sum_{k=1}^{m} \rho(c_k, \mu) / \rho_{\text{total}} \ge \text{th}_\rho)$) trên cosine similarity của pool $N=20$; giữ nguyên 100% `k_probe = 5` khóa cứng, $\tau_{\text{low}}=0.44$, $\tau_{\text{high}}=0.48$, $\delta_{\text{margin}}=0.02$, `top_k_semantic=2`, Generator `gemma2:9b` (`num_ctx=4096`, `T=0.0`), Arbitrator + Judge `gemini-3.5-flash-lite` (`T=0.0`), `seed=42`, chỉ Dev 182 câu (`conv-26`, `conv-30`), không chạm Test set.
+    * Quét đầy đủ dải yêu cầu $\text{th}_\rho \in \{0.5, 0.6, 0.7, 0.8, 0.9\}$ **và** bổ sung 2 mốc $\text{th}_\rho \in \{0.30, 0.35\}$ để kẹp sát chi phí token của mốc đối chiếu `K_min*=6` (`~465` prompt tokens).
+    * Script thực thi: [scratch/run_b2_cumulative_threshold.py](file:///c:/ncTLCN/scratch/run_b2_cumulative_threshold.py). Hoàn tất **14/14 lượt chạy** (2.548 bản ghi sạch, 0 lỗi quota, `GenLive=696, JudgeLive=191`, `C5=C6` với `0/182` câu rẽ nhánh Macro-Intent). Lưu tại [data/b2_cumulative_threshold_logs.jsonl](file:///c:/ncTLCN/data/b2_cumulative_threshold_logs.jsonl) và [data/b2_cumulative_threshold_summary.json](file:///c:/ncTLCN/data/b2_cumulative_threshold_summary.json).
+  - **Kết quả Thực nghiệm B2 & So sánh Pareto Trực Tiếp theo Cùng Mức Token:**
+    * `th_ρ = 0.30`: Acc **42.31%** (77/182) | Cat 1: 13.79% (4) | Cat 2: 24.24% (8) | Cat 4: 38.57% (27) | Cat 5: **80.95%** (34) | Avg $k_{\text{fin}}$: **5.20** (`5..6`, Std 0.37) | Prompt Tok: **437.9** (Acc/100Tok: 9.66). Đối chiếu `K_min*=6` (`42.31%`, 77/182, `465.0` tok): **bằng đúng Accuracy ở mọi category**, giảm nhẹ `-27.1` tok (-5.8%) đơn thuần do `Avg k` thấp hơn 0.41 chunks.
+    * `th_ρ = 0.35`: Acc **40.11%** (73/182) | Cat 5: **78.57%** (33) | Avg $k_{\text{fin}}$: **6.07** (`6..7`, Std 0.39) | Prompt Tok: **495.6** — **BỊ DOMINATE** bởi cả `th_ρ=0.30` lẫn `K_min=6`.
+    * `th_ρ = 0.50`: Acc **45.05%** (82/182) | Cat 1: 13.79% (4) | Cat 2: 27.27% (9) | Cat 4: 44.29% (31) | Cat 5: **80.95%** (34) | Avg $k_{\text{fin}}$: **8.71** (`9..10`, Std 0.41) | Prompt Tok: **666.4** (Acc/100Tok: 6.76). Đối chiếu `K_min=10` (`45.05%`, 82/182, `684.4` tok) và `K_min=9` (`44.51%`, 81/182, `629.6` tok): **bằng đúng Accuracy `K_min=10`** (-18.0 tok = -2.6%), hơn `K_min=9` đúng 1 câu (+0.54%) với +36.8 tokens; chênh lệch Cat 1 (`4/29` vs `3/29`) nằm trong phạm vi nhiễu thống kê ($n=29$).
+    * `th_ρ = 0.60`: Acc **44.51%** (81/182) | Cat 2: 24.24% (8) | Cat 4: 47.14% (33) | Cat 5: **76.19%** (32) | Avg $k_{\text{fin}}$: **10.53** (`11..12`) | Prompt Tok: **785.5** — **BỊ DOMINATE**.
+    * `th_ρ = 0.70`: Acc **44.51%** (81/182) | Cat 2: 21.21% (7) | Cat 4: 51.43% (36) | Cat 5: **73.81%** (31) | Avg $k_{\text{fin}}$: **12.39** (`13..14`) | Prompt Tok: **904.8** — **BỊ DOMINATE**.
+    * `th_ρ = 0.80`: Acc **43.96%** (80/182) | Cat 2: 18.18% (6) | Cat 4: 52.86% (37) | Cat 5: **73.81%** (31) | Avg $k_{\text{fin}}$: **14.24** (**162/162 cố định `k=16`, Std 0.000**) | Prompt Tok: **1,025.1** — **BỊ DOMINATE NẶNG**.
+    * `th_ρ = 0.90`: Acc **43.96%** (80/182) | Cat 2: 18.18% (6) | Cat 4: 52.86% (37) | Cat 5: **73.81%** (31) | Avg $k_{\text{fin}}$: **16.02** (**162/162 cố định `k=18`, Std 0.000**) | Prompt Tok: **1,139.9** — **BỊ DOMINATE NẶNG**.
+  - **Kết luận khoa học chính (kết quả âm hợp lệ, Mục 7 QUY_TAC):**
+    * **Cumulative Threshold (Eq 3.9 TIGRAG áp trên cosine score) KHÔNG mang lại lợi ích Accuracy vượt quá việc đơn thuần tăng `K_min` floor trong phạm vi Dev 182 câu đã quét.**
+    * *Giải thích toán học:* Phân bố cosine của `all-MiniLM-L6-v2` trong top-20 quá phẳng (`min=0.2445`), khiến Eq (3.9) mất tính thích ứng (`Std(k_final) ∈ [0.00, 0.41]`, thoái hóa thành Fixed Top-$k$ xấp xỉ $\approx \lceil 20 \cdot \text{th}_\rho \rceil$).
+    * *Xác nhận cơ chế thoái hóa Cat 5 & Cat 2:* Cumulative Threshold gây thoái hóa Cat 5 (rơi từ `85.71%` xuống `73.81%`, mất 5/42 câu) và Cat 2 (rơi từ `27.27%` xuống `18.18%`) y hệt và mạnh hơn khi `k` tăng cao, xác nhận đây là **đặc điểm chung của việc giữ nhiều ngữ cảnh hơn (context dilution)** chứ không riêng Adaptive-k.
+  - **Cập nhật hồ sơ & Trạng thái dừng:**
+    * Đã bổ sung **Dòng 42** vào [BANG_TRUY_VET_CO_SO.md](file:///c:/ncTLCN/BANG_TRUY_VET_CO_SO.md) với nhãn **GIẢ THUYẾT ĐÃ KIỂM CHỨNG: KHÔNG CẢI THIỆN VƯỢT $K_{\min}$ FLOOR** (tổng cộng 42 dòng truy vết).
+    * **ĐÃ DỪNG LẠI SAU B2**, tuyệt đối không triển khai C8 lên Test set. Chờ người dùng và Claude rà soát toàn bộ 3 bộ kết quả **B1, B1.5, B2** để quyết định hướng xử lý tiếp theo.
+
+
+- **Phiên 32 (18/11/2026 - Sáng sớm): Thực Nghiệm Chính Thức Đóng Băng 1 Lần Duy Nhất Cấu Hình C9 ($K_{\min}=6, N=20$, V1 Strict) trên Test Set Lát Cắt 1 ($N = 1.782$), Kiểm Định Paired Exact McNemar & Phân Tích Đánh Đổi Pareto (Dừng Lại Không Tinh Chỉnh Thêm)**
+  - **Thời gian:** 18/11/2026 (03:34 - 05:32)
+  - **Kiểm toán trước khi chạy (phát hiện & chỉnh kịp mâu thuẫn Generator):**
+    * Phát hiện 100% `10.692/10.692` bản ghi C1–C6 Lát cắt 1 chính thức đều chạy **Generator `gemma2:9b`** (chỉ Judge & Arbitrator mới là `gemini-3.5-flash-lite`). Đã dừng lại báo cáo và được người dùng chốt **`1A, 2A`**: dùng `gemma2:9b` (`num_ctx = 4096`, `T = 0.0`) và biến thể `V1_STRICT_SKIP` (khớp C5), vừa công bằng 100% với bảng C1–C6 vừa triệt tiêu độ lệch Generator giữa Dev và Test.
+  - **Thực thi chính thức 1 lần duy nhất (`scratch/run_c9_cut1_official.py`):**
+    * Tập dữ liệu: Lát cắt 1 chính thức ($N = 1.782$ = `1.682` LoCoMo `conv-41..50` + `100` LongMemEval), `seed = 42`.
+    * Cấu hình đóng băng C9: `k_probe = 5` khóa cứng (`0` sai lệch Gating vs C5, tái sử dụng `210/210` phán quyết Tầng 2 đã thẩm định, `1.562 RETRIEVE / 220 SKIP`), `N = 20`, single-pass Adaptive-k (không sửa code lõi), `K_min = 6`, `top_k_semantic = 2`, `0` câu rò rỉ tiếng Việt.
+    * Thời gian chạy: Generator `86.45 phút` (`1.782/1.782` câu trên RTX 4060); Judge `19.34 phút` (`1.318` exact cache + `464` live: `348` Google Direct / `116` Proxy Shopaikey tỷ lệ chuẩn 3:1, `0` lỗi).
+    * Log thô & tổng hợp: [data/stage_c_c9_cut1_results.jsonl](file:///c:/ncTLCN/data/stage_c_c9_cut1_results.jsonl), [data/stage_c_c9_cut1_summary.json](file:///c:/ncTLCN/data/stage_c_c9_cut1_summary.json).
+  - **Kết quả chính thức C9 trên Lát cắt 1 ($N = 1.782$):**
+    * **Direct Acc:** **41.47%** (`739/1.782`) | **Cluster Bootstrap ($B=1.000$, `seed=42`):** **`41.43% ± 1.48% [38.68%, 44.40%]`** | **Token F1:** **`0.1738`** (cao nhất toàn bộ 7 cấu hình).
+    * **Tài nguyên:** Chunks TB $K_{\text{avg}} = 5.44$ (vượt C2 `5.00`), Prompt Tokens = **`506.5`** (+71.4% vs C5, +6.3% vs C2), Gating Tokens = `40.7`, Total Prompt+Gating = **`547.1`** (+62.7% vs C5, +14.8% vs C2), Completion Tokens TB = `13.5`, Turn Latency = **`2.910,0 ms`** (+186 ms vs C5, +17.6 ms vs C2).
+    * **Hiệu suất Token:** `Acc / 100 Prompt Tok = 8.19` (giảm -33.8% so với C5 `12.38`, thấp hơn C2 `8.47`); `Acc / 100 Total Tok = 7.58` (giảm -30.3% so với C5 `10.88`).
+  - **Ma trận Paired Exact McNemar (C9 vs từng baseline, $N = 1.782$):**
+    * `C9 vs C1`: **+10.94%** (`b=354, c=159`), **$p = 0.00000 < 0.001$**.
+    * `C9 vs C5`: **+4.88%** (`b=140, c=53`), **$p = 0.00000 < 0.001$**.
+    * `C9 vs C6`: **+4.77%** (`b=137, c=52`), **$p = 0.00000 < 0.001$**.
+    * `C9 vs C4`: **+3.14%** (`b=98, c=42`), **$p = 0.000002 < 0.001$** (đóng hoàn toàn & đảo chiều vượt C4).
+    * `C9 vs C3`: **+2.69%** (`b=136, c=88`), **$p = 0.00163 < 0.01$** (đóng hoàn toàn & đảo chiều vượt C3).
+    * `C9 vs C2`: **+1.12%** (`b=99, c=79`), **$p = 0.15422 \ge 0.05$ (NS)** (đóng hoàn toàn khoảng cách `-3.76%` cũ, tương đương thống kê với C2).
+  - **Phân rã theo Category & Đánh đổi thực chất:**
+    * Phần tăng so với C5 tập trung lớn nhất ở **Cat 4** (`29.57% → 39.34%`, +71/87 câu thắng ròng = 81.6% mức tăng) và một phần **Cat 1** (`11.72% → 17.99%`, +15 câu, vượt C2 `15.48%`); trong khi **Cat 2** vẫn dưới C2/C3 (`12.02%` vs `16.28%` / `14.34%`), và **Cat 5 Adversarial thoái hóa** (`85.33% → 82.40%`, mất 11/375 câu — khớp cảnh báo từ Dev B1.5/B2).
+    * **Vị thế Pareto:** C9 nằm trên đường biên Pareto ở cực **Accuracy Maximizer** (không bị C2/C3/C4 dominate vì Acc cao nhất), nhưng **đánh mất hoàn toàn lợi thế tiết kiệm token cốt lõi của C5/C6**.
+  - **Cập nhật tài liệu & Trạng thái dừng:**
+    * Đã thêm dòng C9 vào bảng Lát cắt 1 trong [NGU_CANH_DU_AN.md](file:///c:/ncTLCN/NGU_CANH_DU_AN.md#L190-L216) (giữ nguyên 100% C1–C6) và thêm **Dòng 43** vào [BANG_TRUY_VET_CO_SO.md](file:///c:/ncTLCN/BANG_TRUY_VET_CO_SO.md#L451-L469) (tổng cộng 43 dòng truy vết).
+    * **CHÍNH THỨC DỪNG LẠI** — tuyệt đối không chạy thêm biến thể $K_{\min}=7, 8, 9\dots$ nào khác trên Test set (chống data leakage theo Mục 5 QUY_TAC).
+
+
+---
+
+## Phiên 33 (10/12/2026) — Hoàn tất Bản thảo Làm việc V2 (`draft_v2/01..06`) & Kiểm toán Tổng thể (`99`)
+
+- **Đã làm:**
+  - Hoàn tất soạn thảo đầy đủ 6 tệp bản thảo làm việc V2 theo chuẩn HCMUTE & IEEE trong thư mục riêng `draft_v2/` (giữ nguyên hoàn toàn thư mục `draft/` cũ):
+    * `draft_v2/01_phan_hanh_chinh_va_mo_dau.md` (Trang bìa, Phiếu nhận xét GVHD/GVPB 6 mục, Đề cương TLCN, Mục lục/Danh mục chuẩn, Phần 1 Mở đầu `[1]–[4]`).
+    * `draft_v2/02_chuong_1_co_so_ly_thuyet_va_tong_quan.md` (Chương 1, `Bảng 1.1`, trích dẫn `[5]–[22]`).
+    * `draft_v2/03_chuong_2_thiet_ke_kien_truc_v3.md` (Chương 2, `Hình 2.1–2.2`, công thức `(2.1)–(2.7)`, `Bảng 2.1`, trích dẫn `[23]`).
+    * `draft_v2/04_chuong_3_cai_dat_va_phuong_phap_thuc_nghiem.md` (Chương 3, `Bảng 3.1–3.3`, trích dẫn `[24]–[27]`, Human Verification, phạm vi Proxy Judge, Fail-Fast, lỗi Double-Truncation).
+    * `draft_v2/05_chuong_4_ket_qua_thuc_nghiem_va_phan_tich.md` (Chương 4, `Bảng 4.1–4.13`, `Hình 4.1–4.2`: Lát cắt 1 `C1–C6`, Lát cắt 2 OOD, Tầng 2 `N=198`, chuỗi Dev `B1/B1.5/B2` kết quả âm, Test `C9` chạy 1 lần, phân tích 12 ca `SKIP`).
+    * `draft_v2/06_ket_luan_tltk_va_phu_luc.md` (Phần 3 Kết luận đối chiếu `RQ1–RQ4`, 5 Limitations, Hướng phát triển KLTN; TLTK chuẩn IEEE `[1]–[27]`; Phụ lục A prompt nguyên văn, Phụ lục B tóm tắt đủ `43/43` dòng truy vết, Phụ lục C danh mục script/log tái lập).
+  - Chạy script kiểm toán tự động trên `draft_v2/01..06` và xuất báo cáo `draft_v2/99_BANG_KIEM_TOAN_TONG_THE.md`.
+- **Phát hiện / Kết quả kiểm toán:**
+  - Thứ tự xuất hiện đầu tiên của trích dẫn IEEE khớp 100% `[1, 2, ..., 27]` liên tục từ `01` đến `06`; danh mục TLTK `[1]–[27]` không chứa bất kỳ nguồn chưa xác minh toàn văn nào (`BalanceRAG`, `Haystack TopPSampler`, `Jev-Mem`).
+  - Tất cả `32/32` đường dẫn `scratch/*.py` và `data/*` trích trong `01..06` đều tồn tại thực tế trên đĩa (`0` đường dẫn thiếu sau khi đồng bộ tên `data/stage_c_cut1_questions.json` và `scratch/run_c9_cut1_official.py` ở `06`, và căn chỉnh tên 4 bảng mục lục ở `01`).
+  - Toàn bộ 6 tệp đều có khối `[PHIẾU TỰ PHẢN BIỆN & KIỂM TOÁN DÀNH CHO TÁC GIẢ]` với đủ 4 phần `A–D`.
+- **Việc còn lại (phía tác giả trước khi nộp khoa):**
+  - Đọc rà soát toàn bộ `draft_v2/01..06`, xóa các khối `[PHIẾU TỰ PHẢN BIỆN...]`, điền `[Họ và tên GVHD]`, viết lại Lời cảm ơn theo giọng cá nhân, và xuất/chèn ảnh biểu đồ cho 4 khung `Hình 2.1, 2.2, 4.1, 4.2` trước khi biên tập thành bản PDF/Word chính thức.
+
+
+---
+
+## Phiên 34 (10/12/2026) — Tổng rà soát, Kiểm toán Offline (0 API Call) & Sửa toàn diện `draft_v2/00..99` (Audit V2)
+
+- **Đã làm:**
+  - Tạo và chạy script kiểm toán ngoại tuyến [audit_draft_v2_forensics.py](file:///c:/ncTLCN/scratch/audit_draft_v2_forensics.py) (`0` LLM API call, chỉ đọc mã nguồn lõi, script chạy và 6 tệp JSONL/log gốc; giữ nguyên 100% mã nguồn lõi và thư mục `draft/` cũ).
+  - Rà soát và sửa triệt để 10 lỗi sai sự thật / vênh số liệu (Pha 2) cùng 4 lỗ hổng phản biện Tầng 2 (Pha 3) trên toàn bộ `draft_v2/00..06`, đồng thời xuất bản **Audit V2** của [99_BANG_KIEM_TOAN_TONG_THE.md](file:///c:/ncTLCN/draft_v2/99_BANG_KIEM_TOAN_TONG_THE.md).
+- **6 phát hiện kiểm toán thực đo (Pha 1):**
+  1. **`C3` & `num_ctx`:** `dual_memory_agent.py` (L547, L761–774) lọc theo **ngưỡng tương đối** `c3_alpha * s_1` (`0,85` Cut 1 [mô phỏng `avg_k = 3,6197`; `run1` không lưu `episodes_retrieved` nên bảng cũ ghi `3,89`], `0,80` Cut 2 [`avg_k = 3,48`]), không phải ngưỡng cứng `0,45`; `num_ctx` thực đo là `6144` (`C1`), `2048` (`C2–C6`), `4096` (`B1–B2/C9`).
+  2. **Đếm `judge_source` & Two-proportion z-test:** Cut 2 (`N=2.400`) là **`1.173` Google Direct (`48,88%`) vs `1.227` Proxy (`51,13%`)** (sửa lỗi `1.158/1.242` ở `00`); từng cấu hình có cả 2 nguồn (`C3/C5/C6/C9` Cut 1 và `C1–C6` Cut 2) đều $p \ge 0,0730$; `C4` Cut 1 dùng `100%` Proxy (không đối chứng nội bộ); z-test gộp toàn Cut 2 cho $z = -3,2268, p = 0,0013$ (Nghịch lý Simpson do lệch phân bổ `C1` vs `C3/C4`).
+  3. **Confounder `SKIP` vs `Adaptive-k`:** `C5` truy xuất trên tỷ lệ câu cao hơn `C4` (`87,65%` vs `77,72%` Cut 1; `75,75%` vs `65,25%` Cut 2); khi đối chiếu `C5` vs `C2`, **`68,80%` (`124,46` tok/câu) tiết kiệm prompt tokens trên Cut 1** và **`56,22%` (`329,20` tok/câu) trên Cut 2** đến từ bước cắt đuôi hậu truy xuất (`k=3`), còn Gating `SKIP` đóng góp `31,20%` (Cut 1) và `43,78%` (Cut 2).
+  4. **Vùng Tầng 2 đầy đủ (`N=210` & `N=198`):** Trên `C5-v2` (`K_min=3`), đủ `N=210` đạt `35,24%` (`74/210`) vs `C4 21,43%` (`45/210`, $\Delta = +13,81\%$, Exact $p = 0,00001$); nhánh `N=198` đạt `35,35%` vs `20,71%` ($p = 0,00001$; số `28,79%`, $p=0,02263$ ở Dòng 28 là của `C5-v1`); `12` câu `SKIP` đạt `4/12` trùng khít `C4` (`b=0, c=0`, không *selection bias* nhưng thua `C2 8/12`); Cut 2 `N=43` đạt `30,23%` vs `C4 0,00%` ($p = 0,00024$).
+  5. **Tác động thật *Double-Truncation* trên `C5/C6` (`K_min=3, N=5`):** Pass 2 hạ **`130/1.562 (8,32%)`** lượt Cut 1 (`10/162 = 6,17%` Dev) từ `4 → 3`, làm `C5/C6` thực tế **thoái hóa thành Fixed Top-3** (`100%` lượt RETRIEVE có `k=3`).
+  6. **Độ dài thực đo Prompt `TA-ARE`:** Trung bình **`345,20` tokens/lượt** trên Cut 1 (`210` lượt; `YES = 94,29%`) và **`472,58–472,72` tokens/lượt** trên Cut 2 (`43` lượt; `YES = 97,67%`) — xóa lỗi bịa `≤ 180 tokens`, đồng thời ghi nhận *residual cross-lingual confounder* (chỉ dẫn + 4-shot tiếng Việt trên câu hỏi tiếng Anh).
+- **Xác minh hậu kiểm trên `draft_v2/00..06`:** Script Python kiểm tra cuối xác nhận `[1..27]` xuất hiện liên tục đúng thứ tự (`0` nguồn cấm), `0` chuỗi lỗi cũ (`Random Gating`, `Semantic-Only`, `180 tokens`, `186` ngoài DOI, `Score Cutoff 0,45`, `1.158/1.242`, `C1 chunks 0,00/493,38`), `33/33` đường dẫn tồn tại thật, `18/18` tiêu đề bảng mục lục khớp 100%, `43/43` dòng Phụ lục B đúng nguồn và `6/6` phiếu tự phản biện đầy đủ.
+
+
+---
+
+## Phiên 35 (23/12/2026) — Pha 1 Xử Lý 3 Góp Ý GVHD: Fix Double-Truncation & Chạy Lại C5/C6 Single-Pass (1A), Controlled Empirical Probe (1B), và Mini-Ablation TA-ARE Tiếng Anh (1C)
+
+- **Đã làm (CHƯA sửa `draft_v2/`, bảo toàn nguyên vẹn toàn bộ log/archive cũ):**
+  1. **Sửa mã nguồn lõi & Regression Tests (41/41 PASS):**
+     * Sửa triệt để lỗi **Double-Truncation** tại [dual_memory_agent.py](file:///c:/ncTLCN/dual_memory_agent.py#L815-L832) (dùng trực tiếp `gating_res.episodes` đã cắt 1 lượt từ `retrieval_gating.py`, không gọi `truncate_adaptive_k` lần 2) và bổ sung tự phân giải `scope_filter` (`sample_id` vs `session_id`).
+     * Bổ sung hỗ trợ `prompt_lang="vi"|"en"` vào `build_ta_are_prompt()` và `ta_are_prompt_lang` vào `RetrievalGatingConfig`/`DualMemoryAgentConfig` tại [retrieval_gating.py](file:///c:/ncTLCN/retrieval_gating.py#L96-L98).
+     * Bổ sung 2 regression tests mới (`test_adaptive_k_single_pass_no_double_truncation`, `test_ta_are_prompt_english_structure`). Toàn bộ bộ test đạt **41/41 PASS (100%) trong 10.998s**.
+  2. **Nhiệm vụ 1A — Chạy lại C5/C6 Single-Pass ($K_{\min}=3, N=5, \text{num\_ctx}=2048$) trên Cut 1 & Cut 2 ([scratch/run_phase1a_single_pass_c5_c6.py](file:///c:/ncTLCN/scratch/run_phase1a_single_pass_c5_c6.py)):**
+     * **Cut 1 (`N = 1.782`):** Tái sử dụng cache cho `1.652` lượt không đổi (`220` SKIP + `1.432` lượt `k=3`), chạy lại `gemma2:9b` + Judge cho đúng `130` lượt đổi `k=3→4` (`8,32%` lượt RETRIEVE). Kết quả lưu tại [data/stage_c_cut1_c5_c6_single_pass_results.jsonl](file:///c:/ncTLCN/data/stage_c_cut1_c5_c6_single_pass_results.jsonl) và [data/stage_c_cut1_single_pass_summary.json](file:///c:/ncTLCN/data/stage_c_cut1_single_pass_summary.json):
+       - `C5 Single-Pass`: Direct Acc **36.98%** (`659/1.782`, `+0.39%` so với bản cũ `36.59%`, `p=0.06543`), Bootstrap **`36.94% ± 1.63% [33.94%, 40.24%]`**, F1 `0.1571`, Chunks TB `2.703`, Prompt Tok `301.8`, Total Tok `342.4`, Acc/100P `12.25` (Acc/100T `10.80` — vẫn cao nhất hệ thống).
+       - `C6 Single-Pass`: Direct Acc **37.04%** (`660/1.782`, `+0.34%` so với bản cũ `36.70%`, `p=0.10938`), Bootstrap **`37.00% ± 1.60% [34.13%, 40.22%]`**, Acc/100P `12.27`.
+       - **Phát hiện thống kê quan trọng:** So với `C4 (38.33%)`, cả `C5 Single-Pass` (`-1.35%, p=0.08443 ≥ 0.05`) và `C6 Single-Pass` (`-1.29%, p=0.10363 ≥ 0.05`) **không còn thua có ý nghĩa thống kê** (đạt tương đương thống kê với C4 trên cả 2 lát cắt, trong khi tiết kiệm 21.4% prompt tokens trên Cut 1).
+     * **Cut 2 OOD (`N = 400`):** Tái sử dụng cache `357` lượt (`97` SKIP + `260` lượt `k=3`), chạy lại đúng `43` lượt đổi `k=3→4` (`14,19%` lượt RETRIEVE). Lưu tại [data/stage_c_cut2_c5_c6_single_pass_results.jsonl](file:///c:/ncTLCN/data/stage_c_cut2_c5_c6_single_pass_results.jsonl) và [data/stage_c_cut2_single_pass_summary.json](file:///c:/ncTLCN/data/stage_c_cut2_single_pass_summary.json):
+       - `C5 & C6 Single-Pass`: Direct Acc **29.75%** (`119/400`, `+0.75%` vs C5 cũ `p=0.54883`), Bootstrap **`29.70% ± 2.25% [25.50%, 34.00%]`**, Chunks TB `2.380`, Prompt Tok `666.2`, Total Tok `717.0`, Acc/100P `4.47` (Acc/100T `4.15` — vẫn cao nhất hệ thống); đối chiếu `C4 (31.25%)`: `p = 0.51896` (NS), tiết kiệm 20.5% prompt tokens.
+  3. **Nhiệm vụ 1B — Controlled Empirical Probe ([scratch/run_phase1b_controlled_probe.py](file:///c:/ncTLCN/scratch/run_phase1b_controlled_probe.py)):**
+     * Chạy đối chứng `C5` vs `C6` trên phiên `conv-47` (có đủ cả Episodic traces lẫn 43 Semantic gists của `conv-47..50`) với 8 truy vấn (4 Macro-Intent Low $s_1$, 2 Non-Macro Low $s_1$, 2 Micro High $s_1$). Kết quả: **8/8 PASS (100%)** — cả 4 câu Macro-Intent đều được C6 định tuyến sang `SEMANTIC` (nạp đủ `2` gists, `336–343` tok) trong khi C5 `SKIP` (`91–97` tok), 0 kích hoạt thừa trên Non-Macro. Lưu tại [data/phase1b_controlled_probe_results.json](file:///c:/ncTLCN/data/phase1b_controlled_probe_results.json) và [scratch/phase1b_controlled_probe_table.md](file:///c:/ncTLCN/scratch/phase1b_controlled_probe_table.md).
+  4. **Nhiệm vụ 1C — Mini-Ablation TA-ARE `VI` vs `EN` ([scratch/run_phase1c_ta_are_lang_ablation.py](file:///c:/ncTLCN/scratch/run_phase1c_ta_are_lang_ablation.py)):**
+     * Chạy 253/253 lượt Tầng 2 (`210` Cut 1 + `43` Cut 2) bằng **100% Google Direct** (`gemini-3.5-flash-lite`, `T=0.0`, 0 lỗi). Lưu tại [data/phase1c_ta_are_en_ablation_logs.jsonl](file:///c:/ncTLCN/data/phase1c_ta_are_en_ablation_logs.jsonl) và [data/phase1c_ta_are_en_ablation_summary.json](file:///c:/ncTLCN/data/phase1c_ta_are_en_ablation_summary.json).
+     * Cut 1: Đồng thuận `95.24%` (`200/210`), `EN` giảm False Negatives từ `8 → 2` (`YES` tăng `94.29% → 99.05%`), gating tokens `345.20 → 341.22` (`-1.15%`), tác động dự kiến `+0.22%` (`+4` câu).
+     * Cut 2: Đồng thuận `95.35%` (`41/43`), `YES` giữ `97.67%` (`42/43`), gating tokens giảm mạnh **`472.58 → 343.72` (`-27.27%`)**, tác động dự kiến `+0.25%` (`+1` câu).
+  5. **Xuất báo cáo tổng hợp Pha 1:** [scratch/phase1_revision_summary.md](file:///c:/ncTLCN/scratch/phase1_revision_summary.md).
+- **Việc còn lại:** Chờ người dùng duyệt toàn bộ số liệu Pha 1 trước khi chuyển sang Pha 2 cập nhật bản thảo `draft_v2/`.

@@ -251,6 +251,24 @@ class TestRetrievalGatingEngine(unittest.TestCase):
         self.assertIn("YES", prompt)
         self.assertIn("NO", prompt)
 
+    def test_ta_are_prompt_english_structure(self):
+        """Kiểm tra biến thể prompt TA-ARE tiếng Anh (prompt_lang='en') đồng bộ ngôn ngữ."""
+        prompt = build_ta_are_prompt(
+            query="What did I say about my certification exam?",
+            recent_gist="Discussing study schedule.",
+            current_date="2026-10-25",
+            prompt_lang="en",
+        )
+        self.assertIn("2026-10-25", prompt)
+        self.assertIn("Discussing study schedule.", prompt)
+        self.assertIn("Example 1:", prompt)
+        self.assertIn("Example 4:", prompt)
+        self.assertIn("[YES]", prompt)
+        self.assertIn("[NO]", prompt)
+        # Xác nhận không còn ký tự tiếng Việt có dấu
+        vn_chars = "àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ"
+        self.assertFalse(any(c in vn_chars for c in prompt.lower()))
+
     def test_jsonl_logging(self):
         """Kiểm tra tính năng ghi log hệ thống JSONL theo chuẩn Rule 6 & 7."""
         config = RetrievalGatingConfig(

@@ -326,6 +326,93 @@ class TestDualMemoryAgent(unittest.TestCase):
             self.assertIn("tokens_gating_in", record)
             self.assertIn("is_mock_run", record)
 
+    def test_adaptive_k_single_pass_no_double_truncation(self):
+        """
+        Regression test cho lỗi Double-Truncation:
+        Với 5 episodes có phân bố điểm [0.95, 0.94, 0.93, 0.92, 0.50] (bước sụt dốc nhất tại vị trí 4->5,
+        nên k* = 4) và sàn K_min = 3:
+        - Single-Pass chuẩn PHẢI trả về đúng k = 4 đoạn (không bị cắt lần 2 ép về k = 3).
+        - Kiểm tra cả C5_PROPOSED_V1_STRICT và C6_PROPOSED_V2_MACRO.
+        - Đồng thời xác nhận khi K_min = 5 thì giữ nguyên đủ 5 đoạn.
+        """
+        import math
+
+        def vec_for_cos(c: float) -> list[float]:
+            s = math.sqrt(max(0.0, 1.0 - c * c))
+            return [c, s, 0.0, 0.0, 0.0, 0.0]
+
+        embedder = DeterministicAgentEmbeddingProvider({
+            "q_five": [1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "ep_1": vec_for_cos(0.95),
+            "ep_2": vec_for_cos(0.94),
+            "ep_3": vec_for_cos(0.93),
+            "ep_4": vec_for_cos(0.92),
+            "ep_5": vec_for_cos(0.50),
+        })
+        epi_dir = os.path.join(self.temp_dir, "epi_single_pass")
+        epi_store = EpisodicStoreManager(
+            backend="chroma",
+            persist_directory=epi_dir,
+            embedding_provider=embedder,
+        )
+        for idx, text in enumerate(["ep_1", "ep_2", "ep_3", "ep_4", "ep_5"], start=1):
+            epi_store.write_event(
+                EpisodicTrace(
+                    content=text,
+                    role="user",
+                    session_id="s_sp",
+                    turn_id=idx,
+                    timestamp=f"2026-10-01T08:00:0{idx}+07:00",
+                )
+            )
+
+        for mode in (AgentMode.C5_PROPOSED_V1_STRICT, AgentMode.C6_PROPOSED_V2_MACRO):
+            cfg = DualMemoryAgentConfig(
+                mode=mode,
+                tau_low=0.44,
+                tau_high=0.48,
+                delta_margin=0.02,
+                top_k_episodic=5,
+                adaptive_k_min=3,
+                eval_mode=True,
+                enable_logging=False,
+            )
+            agent = DualMemoryAgent(
+                episodic_store=epi_store,
+                semantic_store=self.sem_store,
+                generator_client=self.generator,
+                arbitrator_client=self.arbitrator,
+                config=cfg,
+            )
+            res = agent.step(user_query="q_five", session_id="s_sp", eval_mode=True)
+            self.assertEqual(res.gating_decision, GateDecision.RETRIEVE)
+            self.assertEqual(
+                res.episodes_retrieved_count,
+                4,
+                f"Mode {mode.value} phải giữ đúng k=4 (Single-Pass), không bị Double-Truncation ép về 3",
+            )
+
+        # Kiểm tra sàn K_min = 5 giữ đủ 5 đoạn
+        cfg_k5 = DualMemoryAgentConfig(
+            mode=AgentMode.C5_PROPOSED_V1_STRICT,
+            tau_low=0.44,
+            tau_high=0.48,
+            delta_margin=0.02,
+            top_k_episodic=5,
+            adaptive_k_min=5,
+            eval_mode=True,
+            enable_logging=False,
+        )
+        agent_k5 = DualMemoryAgent(
+            episodic_store=epi_store,
+            semantic_store=self.sem_store,
+            generator_client=self.generator,
+            arbitrator_client=self.arbitrator,
+            config=cfg_k5,
+        )
+        res_k5 = agent_k5.step(user_query="q_five", session_id="s_sp", eval_mode=True)
+        self.assertEqual(res_k5.episodes_retrieved_count, 5)
+
 
 if __name__ == "__main__":
     unittest.main()

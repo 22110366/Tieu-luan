@@ -210,10 +210,11 @@ Dựa trên cặp ngưỡng $(\tau_{low}, \tau_{high})$ và ngưỡng tách bi�
 * Ánh xạ kết quả: `YES` $\rightarrow$ RETRIEVE; `NO` $\rightarrow$ SKIP.
 
 ### B4. Truy xuất song song & Cắt thích ứng (Adaptive-k)
+* *(Ghi chú đồng bộ tài liệu–mã nguồn: Các tham số dưới đây được cập nhật cho khớp chính xác với mã nguồn đã đóng băng tại [dual_memory_agent.py](file:///c:/ncTLCN/dual_memory_agent.py) và [retrieval_gating.py](file:///c:/ncTLCN/retrieval_gating.py); đây là hiệu chỉnh tài liệu cho khớp thực tế triển khai đã đóng băng, KHÔNG phải thay đổi thiết kế.)*
 * Khi cổng kích hoạt RETRIEVE:
-  * Truy xuất song song: Top-$K_{epi}=10$ từ Episodic Store và Top-$K_{sem}=3$ từ Semantic Store.
-  * Tính điểm sụt giảm bậc 1: $g[i] = s[i] - s[i+1]$.
-  * Cắt tại vị trí dốc nhất $k^* = \arg\max g[i]$ theo *Adaptive-k* (Taguchi et al., 2025).
+  * Truy xuất theo kho đích: Top-$K_{epi}=5$ từ Episodic Store (`top_k_episodic = 5`, tái sử dụng cùng kích thước thăm dò `k_probe = 5` ở B1; bản thảo trước ghi nhầm `10`) và Top-$K_{sem}=2$ từ Semantic Store (`top_k_semantic = 2`; bản thảo trước ghi nhầm `3`).
+  * Tính điểm sụt giảm bậc 1 trên danh sách điểm tương đồng giảm dần: $g[i] = s[i] - s[i+1]$.
+  * Cắt tại vị trí dốc nhất $k^* = \arg\max g[i] + 1$ (đánh chỉ số mảng 0-based) theo *Adaptive-k* (Taguchi et al., 2025), kết hợp ràng buộc sàn sản xuất $K_{\text{min}} = 3$ ($k_{\text{final}} = \max(k^*, K_{\text{min}})$, đã hiệu chuẩn trên Dev 182 câu — Dòng 29 [BANG_TRUY_VET_CO_SO.md](file:///c:/ncTLCN/BANG_TRUY_VET_CO_SO.md)).
   * Giới hạn prompt budget tối đa $\le 3,500$ tokens theo tiêu chuẩn HEMA.
 
 ### B5. Ghép Prompt & Tạo sinh

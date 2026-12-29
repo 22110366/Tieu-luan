@@ -1,0 +1,89 @@
+{
+  "console_errors": [],
+  "failed_requests": [],
+  "live_p07_ok": true,
+  "live_p05_ok": true,
+  "pages": [
+    {
+      "tag": "Step 1",
+      "file": "C:\\ncTLCN\\demo\\qa_renders\\step_01.png",
+      "scrollHeight": 1080,
+      "clientHeight": 1080,
+      "no_outer_scroll": true,
+      "has_eval_delta_zero": true,
+      "forbidden_hits": []
+    },
+    {
+      "tag": "Step 2",
+      "file": "C:\\ncTLCN\\demo\\qa_renders\\step_02.png",
+      "scrollHeight": 1080,
+      "clientHeight": 1080,
+      "no_outer_scroll": true,
+      "has_eval_delta_zero": true,
+      "forbidden_hits": []
+    },
+    {
+      "tag": "Step 3",
+      "file": "C:\\ncTLCN\\demo\\qa_renders\\step_03.png",
+      "scrollHeight": 1080,
+      "clientHeight": 1080,
+      "no_outer_scroll": true,
+      "has_eval_delta_zero": true,
+      "forbidden_hits": []
+    },
+    {
+      "tag": "Step 4 (Main)",
+      "file": "C:\\ncTLCN\\demo\\qa_renders\\step_04.png",
+      "scrollHeight": 1080,
+      "clientHeight": 1080,
+      "no_outer_scroll": true,
+      "has_eval_delta_zero": true,
+      "forbidden_hits": []
+    },
+    {
+      "tag": "Step 4 (Mirage)",
+      "file": "C:\\ncTLCN\\demo\\qa_renders\\step_04_mirage.png",
+      "scrollHeight": 1080,
+      "clientHeight": 1080,
+      "no_outer_scroll": true,
+      "has_eval_delta_zero": true,
+      "forbidden_hits": []
+    },
+    {
+      "tag": "Step 5",
+      "file": "C:\\ncTLCN\\demo\\qa_renders\\step_05.png",
+      "scrollHeight": 1080,
+      "clientHeight": 1080,
+      "no_outer_scroll": true,
+      "has_eval_delta_zero": true,
+      "forbidden_hits": []
+    },
+    {
+      "tag": "Step 6",
+      "file": "C:\\ncTLCN\\demo\\qa_renders\\step_06.png",
+      "scrollHeight": 1080,
+      "clientHeight": 1080,
+      "no_outer_scroll": true,
+      "has_eval_delta_zero": true,
+      "forbidden_hits": []
+    },
+    {
+      "tag": "Step 7",
+      "file": "C:\\ncTLCN\\demo\\qa_renders\\step_07.png",
+      "scrollHeight": 1080,
+      "clientHeight": 1080,
+      "no_outer_scroll": true,
+      "has_eval_delta_zero": true,
+      "forbidden_hits": []
+    },
+    {
+      "tag": "Step 8",
+      "file": "C:\\ncTLCN\\demo\\qa_renders\\step_08.png",
+      "scrollHeight": 1080,
+      "clientHeight": 1080,
+      "no_outer_scroll": true,
+      "has_eval_delta_zero": true,
+      "forbidden_hits": []
+    }
+  ]
+}

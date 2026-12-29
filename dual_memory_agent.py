@@ -555,6 +555,8 @@ class DualMemoryAgentConfig:
     adaptive_k_min: int = 3
     # Chu kỳ củng cố Semantic Memory (Batch Consolidation)
     consolidation_turn_interval: int = 10
+    # Ngôn ngữ prompt Trọng tài Tầng 2 ("vi" mặc định đối chứng, "en" đồng bộ tiếng Anh)
+    ta_are_prompt_lang: str = "vi"
     # Đường dẫn lưu log JSONL
     log_file_path: Optional[str] = "data/agent_evaluation_logs.jsonl"
     enable_logging: bool = True
@@ -644,6 +646,7 @@ class DualMemoryAgent:
             k_probe=self.config.top_k_episodic,
             min_k=self.config.adaptive_k_min,
             variant=variant,
+            ta_are_prompt_lang=self.config.ta_are_prompt_lang,
             enable_logging=False, # Logging tập trung ở Agent level
         )
         self.gating_engine = RetrievalGatingEngine(
@@ -717,7 +720,20 @@ class DualMemoryAgent:
         # ======================================================================
         t_gate_start = time.perf_counter()
 
-        scope_filter = {"sample_id": session_id} if session_id and session_id != "default_session" else None
+        scope_filter = None
+        if session_id and session_id != "default_session":
+            # Ưu tiên lọc theo sample_id (chuẩn benchmark đa phiên LoCoMo/LongMemEval);
+            # nếu kho không đánh chỉ mục sample_id (hội thoại đơn phiên / unit tests), dùng session_id.
+            has_sample_id = False
+            if self.episodic_store.backend == "chroma" and getattr(self.episodic_store, "_collection", None) is not None:
+                try:
+                    probe_meta = self.episodic_store._collection.get(
+                        where={"sample_id": session_id}, limit=1, include=[]
+                    )
+                    has_sample_id = bool(probe_meta and probe_meta.get("ids"))
+                except Exception:
+                    has_sample_id = False
+            scope_filter = {"sample_id": session_id} if has_sample_id else {"session_id": session_id}
 
         # (C1) Full-Context Baseline
         if self.config.mode == AgentMode.C1_FULL_CONTEXT:
@@ -808,12 +824,17 @@ class DualMemoryAgent:
             tokens_gate_out = gating_res.probe_tokens_out
 
             if gate_decision == GateDecision.RETRIEVE:
-                # Cắt gọt thích ứng Adaptive-k trên Episodic
+                # Cắt gọt thích ứng Adaptive-k đúng 1 lượt (Single-Pass):
+                # gating_engine.evaluate() đã thực hiện truncate_adaptive_k(min_k=self.config.adaptive_k_min)
+                # ở bước B4 nội bộ nên KHÔNG gọi lại truncate_adaptive_k lần 2 (khắc phục lỗi Double-Truncation).
                 if target_store in [TargetMemoryStore.EPISODIC, TargetMemoryStore.BOTH]:
-                    raw_eps = gating_res.episodes or self.episodic_store.retrieve_episodic(
-                        user_query, top_k=self.config.top_k_episodic, filter_dict=scope_filter
-                    )
-                    retrieved_episodes = truncate_adaptive_k(raw_eps, min_k=self.config.adaptive_k_min)
+                    if gating_res.episodes:
+                        retrieved_episodes = list(gating_res.episodes)
+                    else:
+                        raw_eps = self.episodic_store.retrieve_episodic(
+                            user_query, top_k=self.config.top_k_episodic, filter_dict=scope_filter
+                        )
+                        retrieved_episodes = truncate_adaptive_k(raw_eps, min_k=self.config.adaptive_k_min)
 
                 # Truy xuất Semantic Memory nếu định tuyến trúng (chỉ cập nhật Hebbian nếu không phải eval_mode)
                 if target_store in [TargetMemoryStore.SEMANTIC, TargetMemoryStore.BOTH]:

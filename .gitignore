@@ -4,6 +4,7 @@
 .env
 *.env
 .env.*
+!.env.example
 *.key
 *.pem
 *.cert
@@ -59,6 +60,12 @@ data/benchmark_*_store/
 # ==============================================================================
 # longmemeval_s_raw.json is 264.53 MB (exceeds GitHub's 100MB per-file hard limit)
 data/longmemeval_s_raw.json
+
+# ==============================================================================
+# NODE.JS / FRONTEND DEPENDENCIES
+# ==============================================================================
+node_modules/
+demo/frontend/node_modules/
 
 # ==============================================================================
 # TEMPORARY LOGS

@@ -100,6 +100,7 @@ class RetrievalGatingConfig:
     arbitrator_temperature: float = 0.0
     arbitrator_max_tokens: int = 3
     arbitrator_timeout_sec: float = 3.0
+    ta_are_prompt_lang: str = "vi"               # Ngôn ngữ prompt Trọng tài Tầng 2 ("vi" mặc định bảo toàn đối chứng, "en" đồng bộ tiếng Anh)
     log_file_path: Optional[str] = "data/gating_logs.jsonl"
     enable_logging: bool = True
     # [GIẢ THUYẾT/HEURISTIC TẠM THỜI]: Danh sách từ khóa heuristic nhận diện Macro-Intent (dành cho Biến thể V2).
@@ -295,13 +296,62 @@ class OpenAIArbitratorClient(ArbitratorLLMClient):
             raise RuntimeError(f"LỖI DỪNG PIPELINE: OpenAIArbitratorClient lỗi thực thi: {e}")
 
 
-def build_ta_are_prompt(query: str, recent_gist: Optional[str] = None, current_date: Optional[str] = None) -> str:
+def build_ta_are_prompt(
+    query: str,
+    recent_gist: Optional[str] = None,
+    current_date: Optional[str] = None,
+    prompt_lang: str = "vi",
+) -> str:
     """
     Xây dựng prompt Trọng tài chuẩn mực theo kiến trúc TA-ARE
     (Time-Aware + 4-shot In-Context Demonstrations cân bằng).
     Tham chiếu: Zihan Zhang et al., Findings of ACL 2024 (arXiv:2402.16457).
+    Hỗ trợ prompt_lang="vi" (mặc định, bảo toàn đối chứng cũ) và prompt_lang="en"
+    (đồng bộ ngôn ngữ tiếng Anh để loại bỏ residual cross-lingual confounder).
     """
     date_str = current_date or datetime.date.today().isoformat()
+    lang = (prompt_lang or "vi").strip().lower()
+
+    if lang == "en":
+        gist_str = (
+            recent_gist.strip()
+            if recent_gist and recent_gist.strip()
+            else "Starting a new conversation session."
+        )
+        return f"""You are a Retrieval Gating Arbitrator for an AI Agent with long-term memory.
+Task: Decide whether the current question requires retrieving information from long-term conversational memory to answer accurately.
+
+[TEMPORAL & RECENT CONTEXT]
+- Current date: {date_str}
+- Most recent conversation topic: {gist_str}
+
+[BALANCED 4-SHOT EXAMPLES]
+Example 1:
+Context: The user is planning their study schedule.
+Question: "Which certification did I say I wanted to take next month?"
+Decision: YES (Requires retrieving personal details mentioned in past sessions)
+
+Example 2:
+Context: Discussing Python programming.
+Question: "How does List Comprehension work in Python?"
+Decision: NO (General parametric knowledge, no long-term memory retrieval needed)
+
+Example 3:
+Context: Discussing daily work tasks.
+Question: "Did I ask you yesterday to remind me who to send the email to?"
+Decision: YES (Depends on specific past events and temporal details)
+
+Example 4:
+Context: Discussing a travel itinerary just suggested.
+Question: "That sounds great! Can you explain destination number 2 in more detail?"
+Decision: NO (Local follow-up to immediate context, no long-term retrieval needed)
+
+[QUESTION TO EVALUATE]
+Question: "{query}"
+
+Respond with strictly one token: [YES] if long-term memory retrieval is needed, or [NO] if it is not needed.
+Decision:"""
+
     gist_str = recent_gist.strip() if recent_gist and recent_gist.strip() else "Bắt đầu phiên hội thoại mới."
 
     prompt = f"""Bạn là Trọng tài Kiểm soát Truy xuất Ký ức (Retrieval Gating Arbitrator) cho AI Agent.
@@ -535,6 +585,7 @@ class RetrievalGatingEngine:
                 query=query,
                 recent_gist=recent_gist,
                 current_date=current_date,
+                prompt_lang=self.config.ta_are_prompt_lang,
             )
             try:
                 raw_text, tokens_in, tokens_out, latency_t2 = self.arbitrator_client.evaluate(prompt)

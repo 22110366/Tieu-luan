@@ -364,4 +364,18 @@ Tuân thủ Mục 1 và Mục 3 Quy tắc Nghiên cứu ([GEMINI.md](file:///c:/
      * Ngân sách sinh câu trả lời: Cố định `num_predict = 512`, `temperature = 0.0`. Khảo sát 1,200 bản ghi Giai đoạn B xác nhận câu trả lời dài nhất của Gemini chỉ đạt 122 tokens (Ground Truth dài nhất 97 tokens), do đó trần 512 tokens dư thừa an toàn gấp $4\times$.
      * Kiểm chứng thực nghiệm 10 câu pilot với `num_ctx=6144` và `num_predict=512` ([data/sanity_check_6144_results.json](file:///c:/ncTLCN/data/sanity_check_6144_results.json)): Đạt **10/10 câu sinh hoàn chỉnh kết thúc bằng dấu chấm**, triệt tiêu hoàn toàn hiện tượng cắt cụt.
 
+---
+
+## 8. CẬP NHẬT PHA 1 XỬ LÝ 3 GÓP Ý KỸ THUẬT CỦA GVHD (23/12/2026)
+
+1. **Khắc phục lỗi Double-Truncation & Regression Tests (41/41 PASS):**
+   - Sửa [dual_memory_agent.py](file:///c:/ncTLCN/dual_memory_agent.py#L815-L832) để dùng trực tiếp `gating_res.episodes` đã cắt một lượt (Single-Pass) thay vì gọi `truncate_adaptive_k` lần 2; đồng thời bổ sung hỗ trợ `prompt_lang="vi"|"en"` cho `build_ta_are_prompt()` trong [retrieval_gating.py](file:///c:/ncTLCN/retrieval_gating.py#L298).
+   - Toàn bộ bộ kiểm thử đơn vị đạt **41/41 PASS** (39 test cũ + 2 regression test mới).
+2. **Kết quả C5 & C6 Single-Pass ($K_{\min}=3, N=5$) trên Cut 1 & Cut 2 (bảo toàn 100% file cũ):**
+   - **Cut 1 (`N=1.782`):** `130/1.562` (`8,32%`) lượt RETRIEVE đổi `k=3→4` (`k_dist = {0: 220, 3: 1432, 4: 130}`). `C5 Single-Pass` đạt **36.98%** (Bootstrap `36.94% ± 1.63%`, `+0.39%` vs bản cũ `p=0.06543`), `C6 Single-Pass` đạt **37.04%** (Bootstrap `37.00% ± 1.60%`), Prompt Tok `301.8`, Acc/100P `12.25–12.27` (vẫn cao nhất). Đặc biệt, cả C5 và C6 Single-Pass **đạt tương đương thống kê với C4** (`p = 0.08443` và `p = 0.10363 ≥ 0.05`).
+   - **Cut 2 OOD (`N=400`):** `43/303` (`14,19%`) lượt RETRIEVE đổi `k=3→4` (`k_dist = {0: 97, 3: 260, 4: 43}`). `C5/C6 Single-Pass` đạt **29.75%** (Bootstrap `29.70% ± 2.25%`), Prompt Tok `666.2`, Acc/100P `4.47` (vẫn cao nhất); tương đương C4 (`p = 0.51896`).
+3. **Controlled Empirical Probe (8 truy vấn trên `conv-47`):** Đạt **8/8 PASS (100%)** ([data/phase1b_controlled_probe_results.json](file:///c:/ncTLCN/data/phase1b_controlled_probe_results.json)); 4/4 câu Macro-Intent đều được C6 định tuyến sang `SEMANTIC` (nạp đủ `2` gists, `336–343` tokens) trong khi C5 `SKIP` (`91–97` tokens).
+4. **Mini-Ablation TA-ARE `VI` vs `EN` (253 lượt Tầng 2, 100% Google Direct):** Đồng thuận `95.24%` (Cut 1) và `95.35%` (Cut 2); giảm False Negatives trên Cut 1 từ `8 → 2`, giảm `27.27%` gating tokens/lượt trên Cut 2 (`472.58 → 343.72`), tác động dự kiến `+0.22%` (Cut 1) và `+0.25%` (Cut 2). Báo cáo tổng hợp chi tiết tại [scratch/phase1_revision_summary.md](file:///c:/ncTLCN/scratch/phase1_revision_summary.md).
+
+
 

@@ -1,0 +1,796 @@
+{
+  "experiment": "B1_5_KMIN_FLOOR_SWEEP",
+  "generated_at": "2026-11-17T16:59:08.609070+00:00",
+  "seed": 42,
+  "dataset": "c:\\ncTLCN\\data\\benchmark_dev_182_questions.json",
+  "dataset_size": 182,
+  "sample_ids": [
+    "conv-26",
+    "conv-30"
+  ],
+  "pool_depth_N": 20,
+  "k_min_floors_requested": [
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "k_min_floors_completed": [
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "halted_reason": null,
+  "notes": {
+    "k_probe_locked": 5,
+    "delta_s_formula": "s_1 - s_5 (invariant across K_min)",
+    "top_k_semantic": 2,
+    "generator": "gemma2:9b (Ollama local, num_ctx=4096, temperature=0.0, num_predict=512)",
+    "arbitrator": "gemini-3.5-flash-lite (Google Direct + Dev cache)",
+    "judge": "gemini-3.5-flash-lite (temperature=0.0)",
+    "adaptive_k_single_pass_fix": true,
+    "core_code_unmodified": true
+  },
+  "c5_vs_c6_branch_diff_counts": {
+    "N20_Kmin6": 0,
+    "N20_Kmin7": 0,
+    "N20_Kmin8": 0,
+    "N20_Kmin9": 0,
+    "N20_Kmin10": 0
+  },
+  "runs": {
+    "C5_N20_Kmin6": {
+      "config_key": "C5_N20_Kmin6",
+      "agent_config": "C5_PROPOSED_V1_STRICT",
+      "pool_depth_N": 20,
+      "k_probe_locked": 5,
+      "k_min_floor": 6,
+      "seed": 42,
+      "total_questions": 182,
+      "correct_questions": 77,
+      "overall_accuracy_pct": 42.31,
+      "avg_token_f1": 0.1524,
+      "retrieve_count": 162,
+      "skip_count": 20,
+      "avg_k_star_on_retrieve": 2.556,
+      "avg_k_final_on_retrieve": 6.302,
+      "avg_k_final_all_questions": 5.61,
+      "k_star_gt_floor_count": 12,
+      "avg_tokens_gating_in": 41.23,
+      "avg_tokens_gating_out": 0.12,
+      "avg_tokens_prompt_generator": 464.96,
+      "avg_tokens_completion_generator": 14.4,
+      "avg_tokens_total": 520.7,
+      "avg_latency_probe_ms": 21.98,
+      "avg_latency_generation_ms": 2983.18,
+      "avg_latency_total_ms": 3005.16,
+      "acc_per_100_prompt_tokens": 9.099,
+      "acc_per_100_total_tokens": 8.125,
+      "zone_distribution": {
+        "HIGH_CONFIDENCE": 142,
+        "LOW_CONFIDENCE": 18,
+        "AMBIGUOUS_FALLBACK": 19,
+        "MIRAGE_DOWNGRADE": 3
+      },
+      "decision_distribution": {
+        "RETRIEVE": 162,
+        "SKIP": 20
+      },
+      "target_store_distribution": {
+        "EPISODIC": 162,
+        "NONE": 20
+      },
+      "judge_source_distribution": {
+        "cached_dev_kmin_sweep": 35,
+        "proxy_shopaikey": 40,
+        "cached_dev_kmin_sweep_proxy": 97,
+        "cached_b1_proxy_shopaikey": 10
+      },
+      "category_accuracy": {
+        "cat_1": {
+          "correct": 4,
+          "total": 29,
+          "accuracy_pct": 13.79
+        },
+        "cat_2": {
+          "correct": 8,
+          "total": 33,
+          "accuracy_pct": 24.24
+        },
+        "cat_3": {
+          "correct": 4,
+          "total": 8,
+          "accuracy_pct": 50.0
+        },
+        "cat_4": {
+          "correct": 27,
+          "total": 70,
+          "accuracy_pct": 38.57
+        },
+        "cat_5": {
+          "correct": 34,
+          "total": 42,
+          "accuracy_pct": 80.95
+        }
+      }
+    },
+    "C6_N20_Kmin6": {
+      "config_key": "C6_N20_Kmin6",
+      "agent_config": "C6_PROPOSED_V2_MACRO",
+      "pool_depth_N": 20,
+      "k_probe_locked": 5,
+      "k_min_floor": 6,
+      "seed": 42,
+      "total_questions": 182,
+      "correct_questions": 77,
+      "overall_accuracy_pct": 42.31,
+      "avg_token_f1": 0.1524,
+      "retrieve_count": 162,
+      "skip_count": 20,
+      "avg_k_star_on_retrieve": 2.556,
+      "avg_k_final_on_retrieve": 6.302,
+      "avg_k_final_all_questions": 5.61,
+      "k_star_gt_floor_count": 12,
+      "avg_tokens_gating_in": 41.23,
+      "avg_tokens_gating_out": 0.12,
+      "avg_tokens_prompt_generator": 464.96,
+      "avg_tokens_completion_generator": 14.4,
+      "avg_tokens_total": 520.7,
+      "avg_latency_probe_ms": 16.37,
+      "avg_latency_generation_ms": 2983.18,
+      "avg_latency_total_ms": 2999.55,
+      "acc_per_100_prompt_tokens": 9.099,
+      "acc_per_100_total_tokens": 8.125,
+      "zone_distribution": {
+        "HIGH_CONFIDENCE": 142,
+        "LOW_CONFIDENCE": 18,
+        "AMBIGUOUS_FALLBACK": 19,
+        "MIRAGE_DOWNGRADE": 3
+      },
+      "decision_distribution": {
+        "RETRIEVE": 162,
+        "SKIP": 20
+      },
+      "target_store_distribution": {
+        "EPISODIC": 162,
+        "NONE": 20
+      },
+      "judge_source_distribution": {
+        "cached_dev_kmin_sweep": 35,
+        "proxy_shopaikey": 40,
+        "cached_dev_kmin_sweep_proxy": 97,
+        "cached_b1_proxy_shopaikey": 10
+      },
+      "category_accuracy": {
+        "cat_1": {
+          "correct": 4,
+          "total": 29,
+          "accuracy_pct": 13.79
+        },
+        "cat_2": {
+          "correct": 8,
+          "total": 33,
+          "accuracy_pct": 24.24
+        },
+        "cat_3": {
+          "correct": 4,
+          "total": 8,
+          "accuracy_pct": 50.0
+        },
+        "cat_4": {
+          "correct": 27,
+          "total": 70,
+          "accuracy_pct": 38.57
+        },
+        "cat_5": {
+          "correct": 34,
+          "total": 42,
+          "accuracy_pct": 80.95
+        }
+      }
+    },
+    "C5_N20_Kmin7": {
+      "config_key": "C5_N20_Kmin7",
+      "agent_config": "C5_PROPOSED_V1_STRICT",
+      "pool_depth_N": 20,
+      "k_probe_locked": 5,
+      "k_min_floor": 7,
+      "seed": 42,
+      "total_questions": 182,
+      "correct_questions": 74,
+      "overall_accuracy_pct": 40.66,
+      "avg_token_f1": 0.1605,
+      "retrieve_count": 162,
+      "skip_count": 20,
+      "avg_k_star_on_retrieve": 2.556,
+      "avg_k_final_on_retrieve": 7.228,
+      "avg_k_final_all_questions": 6.434,
+      "k_star_gt_floor_count": 9,
+      "avg_tokens_gating_in": 41.23,
+      "avg_tokens_gating_out": 0.12,
+      "avg_tokens_prompt_generator": 520.48,
+      "avg_tokens_completion_generator": 15.91,
+      "avg_tokens_total": 577.73,
+      "avg_latency_probe_ms": 20.67,
+      "avg_latency_generation_ms": 3023.39,
+      "avg_latency_total_ms": 3044.06,
+      "acc_per_100_prompt_tokens": 7.812,
+      "acc_per_100_total_tokens": 7.038,
+      "zone_distribution": {
+        "HIGH_CONFIDENCE": 142,
+        "LOW_CONFIDENCE": 18,
+        "AMBIGUOUS_FALLBACK": 19,
+        "MIRAGE_DOWNGRADE": 3
+      },
+      "decision_distribution": {
+        "RETRIEVE": 162,
+        "SKIP": 20
+      },
+      "target_store_distribution": {
+        "EPISODIC": 162,
+        "NONE": 20
+      },
+      "judge_source_distribution": {
+        "proxy_shopaikey": 68,
+        "cached_dev_kmin_sweep": 31,
+        "cached_dev_kmin_sweep_proxy": 75,
+        "cached_b1_proxy_shopaikey": 8
+      },
+      "category_accuracy": {
+        "cat_1": {
+          "correct": 3,
+          "total": 29,
+          "accuracy_pct": 10.34
+        },
+        "cat_2": {
+          "correct": 7,
+          "total": 33,
+          "accuracy_pct": 21.21
+        },
+        "cat_3": {
+          "correct": 3,
+          "total": 8,
+          "accuracy_pct": 37.5
+        },
+        "cat_4": {
+          "correct": 28,
+          "total": 70,
+          "accuracy_pct": 40.0
+        },
+        "cat_5": {
+          "correct": 33,
+          "total": 42,
+          "accuracy_pct": 78.57
+        }
+      }
+    },
+    "C6_N20_Kmin7": {
+      "config_key": "C6_N20_Kmin7",
+      "agent_config": "C6_PROPOSED_V2_MACRO",
+      "pool_depth_N": 20,
+      "k_probe_locked": 5,
+      "k_min_floor": 7,
+      "seed": 42,
+      "total_questions": 182,
+      "correct_questions": 74,
+      "overall_accuracy_pct": 40.66,
+      "avg_token_f1": 0.1605,
+      "retrieve_count": 162,
+      "skip_count": 20,
+      "avg_k_star_on_retrieve": 2.556,
+      "avg_k_final_on_retrieve": 7.228,
+      "avg_k_final_all_questions": 6.434,
+      "k_star_gt_floor_count": 9,
+      "avg_tokens_gating_in": 41.23,
+      "avg_tokens_gating_out": 0.12,
+      "avg_tokens_prompt_generator": 520.48,
+      "avg_tokens_completion_generator": 15.91,
+      "avg_tokens_total": 577.73,
+      "avg_latency_probe_ms": 14.93,
+      "avg_latency_generation_ms": 3023.39,
+      "avg_latency_total_ms": 3038.32,
+      "acc_per_100_prompt_tokens": 7.812,
+      "acc_per_100_total_tokens": 7.038,
+      "zone_distribution": {
+        "HIGH_CONFIDENCE": 142,
+        "LOW_CONFIDENCE": 18,
+        "AMBIGUOUS_FALLBACK": 19,
+        "MIRAGE_DOWNGRADE": 3
+      },
+      "decision_distribution": {
+        "RETRIEVE": 162,
+        "SKIP": 20
+      },
+      "target_store_distribution": {
+        "EPISODIC": 162,
+        "NONE": 20
+      },
+      "judge_source_distribution": {
+        "proxy_shopaikey": 68,
+        "cached_dev_kmin_sweep": 31,
+        "cached_dev_kmin_sweep_proxy": 75,
+        "cached_b1_proxy_shopaikey": 8
+      },
+      "category_accuracy": {
+        "cat_1": {
+          "correct": 3,
+          "total": 29,
+          "accuracy_pct": 10.34
+        },
+        "cat_2": {
+          "correct": 7,
+          "total": 33,
+          "accuracy_pct": 21.21
+        },
+        "cat_3": {
+          "correct": 3,
+          "total": 8,
+          "accuracy_pct": 37.5
+        },
+        "cat_4": {
+          "correct": 28,
+          "total": 70,
+          "accuracy_pct": 40.0
+        },
+        "cat_5": {
+          "correct": 33,
+          "total": 42,
+          "accuracy_pct": 78.57
+        }
+      }
+    },
+    "C5_N20_Kmin8": {
+      "config_key": "C5_N20_Kmin8",
+      "agent_config": "C5_PROPOSED_V1_STRICT",
+      "pool_depth_N": 20,
+      "k_probe_locked": 5,
+      "k_min_floor": 8,
+      "seed": 42,
+      "total_questions": 182,
+      "correct_questions": 78,
+      "overall_accuracy_pct": 42.86,
+      "avg_token_f1": 0.171,
+      "retrieve_count": 162,
+      "skip_count": 20,
+      "avg_k_star_on_retrieve": 2.556,
+      "avg_k_final_on_retrieve": 8.173,
+      "avg_k_final_all_questions": 7.275,
+      "k_star_gt_floor_count": 7,
+      "avg_tokens_gating_in": 41.23,
+      "avg_tokens_gating_out": 0.12,
+      "avg_tokens_prompt_generator": 574.22,
+      "avg_tokens_completion_generator": 15.62,
+      "avg_tokens_total": 631.18,
+      "avg_latency_probe_ms": 17.74,
+      "avg_latency_generation_ms": 3037.88,
+      "avg_latency_total_ms": 3055.62,
+      "acc_per_100_prompt_tokens": 7.464,
+      "acc_per_100_total_tokens": 6.79,
+      "zone_distribution": {
+        "HIGH_CONFIDENCE": 142,
+        "LOW_CONFIDENCE": 18,
+        "AMBIGUOUS_FALLBACK": 19,
+        "MIRAGE_DOWNGRADE": 3
+      },
+      "decision_distribution": {
+        "RETRIEVE": 162,
+        "SKIP": 20
+      },
+      "target_store_distribution": {
+        "EPISODIC": 162,
+        "NONE": 20
+      },
+      "judge_source_distribution": {
+        "proxy_shopaikey": 80,
+        "cached_dev_kmin_sweep": 23,
+        "cached_dev_kmin_sweep_proxy": 72,
+        "cached_b1_proxy_shopaikey": 7
+      },
+      "category_accuracy": {
+        "cat_1": {
+          "correct": 2,
+          "total": 29,
+          "accuracy_pct": 6.9
+        },
+        "cat_2": {
+          "correct": 8,
+          "total": 33,
+          "accuracy_pct": 24.24
+        },
+        "cat_3": {
+          "correct": 4,
+          "total": 8,
+          "accuracy_pct": 50.0
+        },
+        "cat_4": {
+          "correct": 31,
+          "total": 70,
+          "accuracy_pct": 44.29
+        },
+        "cat_5": {
+          "correct": 33,
+          "total": 42,
+          "accuracy_pct": 78.57
+        }
+      }
+    },
+    "C6_N20_Kmin8": {
+      "config_key": "C6_N20_Kmin8",
+      "agent_config": "C6_PROPOSED_V2_MACRO",
+      "pool_depth_N": 20,
+      "k_probe_locked": 5,
+      "k_min_floor": 8,
+      "seed": 42,
+      "total_questions": 182,
+      "correct_questions": 78,
+      "overall_accuracy_pct": 42.86,
+      "avg_token_f1": 0.171,
+      "retrieve_count": 162,
+      "skip_count": 20,
+      "avg_k_star_on_retrieve": 2.556,
+      "avg_k_final_on_retrieve": 8.173,
+      "avg_k_final_all_questions": 7.275,
+      "k_star_gt_floor_count": 7,
+      "avg_tokens_gating_in": 41.23,
+      "avg_tokens_gating_out": 0.12,
+      "avg_tokens_prompt_generator": 574.22,
+      "avg_tokens_completion_generator": 15.62,
+      "avg_tokens_total": 631.18,
+      "avg_latency_probe_ms": 15.1,
+      "avg_latency_generation_ms": 3037.88,
+      "avg_latency_total_ms": 3052.98,
+      "acc_per_100_prompt_tokens": 7.464,
+      "acc_per_100_total_tokens": 6.79,
+      "zone_distribution": {
+        "HIGH_CONFIDENCE": 142,
+        "LOW_CONFIDENCE": 18,
+        "AMBIGUOUS_FALLBACK": 19,
+        "MIRAGE_DOWNGRADE": 3
+      },
+      "decision_distribution": {
+        "RETRIEVE": 162,
+        "SKIP": 20
+      },
+      "target_store_distribution": {
+        "EPISODIC": 162,
+        "NONE": 20
+      },
+      "judge_source_distribution": {
+        "proxy_shopaikey": 80,
+        "cached_dev_kmin_sweep": 23,
+        "cached_dev_kmin_sweep_proxy": 72,
+        "cached_b1_proxy_shopaikey": 7
+      },
+      "category_accuracy": {
+        "cat_1": {
+          "correct": 2,
+          "total": 29,
+          "accuracy_pct": 6.9
+        },
+        "cat_2": {
+          "correct": 8,
+          "total": 33,
+          "accuracy_pct": 24.24
+        },
+        "cat_3": {
+          "correct": 4,
+          "total": 8,
+          "accuracy_pct": 50.0
+        },
+        "cat_4": {
+          "correct": 31,
+          "total": 70,
+          "accuracy_pct": 44.29
+        },
+        "cat_5": {
+          "correct": 33,
+          "total": 42,
+          "accuracy_pct": 78.57
+        }
+      }
+    },
+    "C5_N20_Kmin9": {
+      "config_key": "C5_N20_Kmin9",
+      "agent_config": "C5_PROPOSED_V1_STRICT",
+      "pool_depth_N": 20,
+      "k_probe_locked": 5,
+      "k_min_floor": 9,
+      "seed": 42,
+      "total_questions": 182,
+      "correct_questions": 81,
+      "overall_accuracy_pct": 44.51,
+      "avg_token_f1": 0.176,
+      "retrieve_count": 162,
+      "skip_count": 20,
+      "avg_k_star_on_retrieve": 2.556,
+      "avg_k_final_on_retrieve": 9.13,
+      "avg_k_final_all_questions": 8.126,
+      "k_star_gt_floor_count": 6,
+      "avg_tokens_gating_in": 41.23,
+      "avg_tokens_gating_out": 0.12,
+      "avg_tokens_prompt_generator": 629.55,
+      "avg_tokens_completion_generator": 14.91,
+      "avg_tokens_total": 685.81,
+      "avg_latency_probe_ms": 17.64,
+      "avg_latency_generation_ms": 3071.99,
+      "avg_latency_total_ms": 3089.63,
+      "acc_per_100_prompt_tokens": 7.069,
+      "acc_per_100_total_tokens": 6.49,
+      "zone_distribution": {
+        "HIGH_CONFIDENCE": 142,
+        "LOW_CONFIDENCE": 18,
+        "AMBIGUOUS_FALLBACK": 19,
+        "MIRAGE_DOWNGRADE": 3
+      },
+      "decision_distribution": {
+        "RETRIEVE": 162,
+        "SKIP": 20
+      },
+      "target_store_distribution": {
+        "EPISODIC": 162,
+        "NONE": 20
+      },
+      "judge_source_distribution": {
+        "proxy_shopaikey": 84,
+        "cached_dev_kmin_sweep": 24,
+        "cached_dev_kmin_sweep_proxy": 67,
+        "cached_b1_proxy_shopaikey": 7
+      },
+      "category_accuracy": {
+        "cat_1": {
+          "correct": 3,
+          "total": 29,
+          "accuracy_pct": 10.34
+        },
+        "cat_2": {
+          "correct": 9,
+          "total": 33,
+          "accuracy_pct": 27.27
+        },
+        "cat_3": {
+          "correct": 3,
+          "total": 8,
+          "accuracy_pct": 37.5
+        },
+        "cat_4": {
+          "correct": 31,
+          "total": 70,
+          "accuracy_pct": 44.29
+        },
+        "cat_5": {
+          "correct": 35,
+          "total": 42,
+          "accuracy_pct": 83.33
+        }
+      }
+    },
+    "C6_N20_Kmin9": {
+      "config_key": "C6_N20_Kmin9",
+      "agent_config": "C6_PROPOSED_V2_MACRO",
+      "pool_depth_N": 20,
+      "k_probe_locked": 5,
+      "k_min_floor": 9,
+      "seed": 42,
+      "total_questions": 182,
+      "correct_questions": 81,
+      "overall_accuracy_pct": 44.51,
+      "avg_token_f1": 0.176,
+      "retrieve_count": 162,
+      "skip_count": 20,
+      "avg_k_star_on_retrieve": 2.556,
+      "avg_k_final_on_retrieve": 9.13,
+      "avg_k_final_all_questions": 8.126,
+      "k_star_gt_floor_count": 6,
+      "avg_tokens_gating_in": 41.23,
+      "avg_tokens_gating_out": 0.12,
+      "avg_tokens_prompt_generator": 629.55,
+      "avg_tokens_completion_generator": 14.91,
+      "avg_tokens_total": 685.81,
+      "avg_latency_probe_ms": 14.91,
+      "avg_latency_generation_ms": 3071.99,
+      "avg_latency_total_ms": 3086.91,
+      "acc_per_100_prompt_tokens": 7.069,
+      "acc_per_100_total_tokens": 6.49,
+      "zone_distribution": {
+        "HIGH_CONFIDENCE": 142,
+        "LOW_CONFIDENCE": 18,
+        "AMBIGUOUS_FALLBACK": 19,
+        "MIRAGE_DOWNGRADE": 3
+      },
+      "decision_distribution": {
+        "RETRIEVE": 162,
+        "SKIP": 20
+      },
+      "target_store_distribution": {
+        "EPISODIC": 162,
+        "NONE": 20
+      },
+      "judge_source_distribution": {
+        "proxy_shopaikey": 84,
+        "cached_dev_kmin_sweep": 24,
+        "cached_dev_kmin_sweep_proxy": 67,
+        "cached_b1_proxy_shopaikey": 7
+      },
+      "category_accuracy": {
+        "cat_1": {
+          "correct": 3,
+          "total": 29,
+          "accuracy_pct": 10.34
+        },
+        "cat_2": {
+          "correct": 9,
+          "total": 33,
+          "accuracy_pct": 27.27
+        },
+        "cat_3": {
+          "correct": 3,
+          "total": 8,
+          "accuracy_pct": 37.5
+        },
+        "cat_4": {
+          "correct": 31,
+          "total": 70,
+          "accuracy_pct": 44.29
+        },
+        "cat_5": {
+          "correct": 35,
+          "total": 42,
+          "accuracy_pct": 83.33
+        }
+      }
+    },
+    "C5_N20_Kmin10": {
+      "config_key": "C5_N20_Kmin10",
+      "agent_config": "C5_PROPOSED_V1_STRICT",
+      "pool_depth_N": 20,
+      "k_probe_locked": 5,
+      "k_min_floor": 10,
+      "seed": 42,
+      "total_questions": 182,
+      "correct_questions": 82,
+      "overall_accuracy_pct": 45.05,
+      "avg_token_f1": 0.1729,
+      "retrieve_count": 162,
+      "skip_count": 20,
+      "avg_k_star_on_retrieve": 2.556,
+      "avg_k_final_on_retrieve": 10.093,
+      "avg_k_final_all_questions": 8.984,
+      "k_star_gt_floor_count": 5,
+      "avg_tokens_gating_in": 41.23,
+      "avg_tokens_gating_out": 0.12,
+      "avg_tokens_prompt_generator": 684.38,
+      "avg_tokens_completion_generator": 14.97,
+      "avg_tokens_total": 740.7,
+      "avg_latency_probe_ms": 18.92,
+      "avg_latency_generation_ms": 3090.57,
+      "avg_latency_total_ms": 3109.5,
+      "acc_per_100_prompt_tokens": 6.583,
+      "acc_per_100_total_tokens": 6.083,
+      "zone_distribution": {
+        "HIGH_CONFIDENCE": 142,
+        "LOW_CONFIDENCE": 18,
+        "AMBIGUOUS_FALLBACK": 19,
+        "MIRAGE_DOWNGRADE": 3
+      },
+      "decision_distribution": {
+        "RETRIEVE": 162,
+        "SKIP": 20
+      },
+      "target_store_distribution": {
+        "EPISODIC": 162,
+        "NONE": 20
+      },
+      "judge_source_distribution": {
+        "proxy_shopaikey": 84,
+        "cached_dev_kmin_sweep": 24,
+        "cached_dev_kmin_sweep_proxy": 67,
+        "cached_b1_proxy_shopaikey": 7
+      },
+      "category_accuracy": {
+        "cat_1": {
+          "correct": 3,
+          "total": 29,
+          "accuracy_pct": 10.34
+        },
+        "cat_2": {
+          "correct": 9,
+          "total": 33,
+          "accuracy_pct": 27.27
+        },
+        "cat_3": {
+          "correct": 4,
+          "total": 8,
+          "accuracy_pct": 50.0
+        },
+        "cat_4": {
+          "correct": 32,
+          "total": 70,
+          "accuracy_pct": 45.71
+        },
+        "cat_5": {
+          "correct": 34,
+          "total": 42,
+          "accuracy_pct": 80.95
+        }
+      }
+    },
+    "C6_N20_Kmin10": {
+      "config_key": "C6_N20_Kmin10",
+      "agent_config": "C6_PROPOSED_V2_MACRO",
+      "pool_depth_N": 20,
+      "k_probe_locked": 5,
+      "k_min_floor": 10,
+      "seed": 42,
+      "total_questions": 182,
+      "correct_questions": 82,
+      "overall_accuracy_pct": 45.05,
+      "avg_token_f1": 0.1729,
+      "retrieve_count": 162,
+      "skip_count": 20,
+      "avg_k_star_on_retrieve": 2.556,
+      "avg_k_final_on_retrieve": 10.093,
+      "avg_k_final_all_questions": 8.984,
+      "k_star_gt_floor_count": 5,
+      "avg_tokens_gating_in": 41.23,
+      "avg_tokens_gating_out": 0.12,
+      "avg_tokens_prompt_generator": 684.38,
+      "avg_tokens_completion_generator": 14.97,
+      "avg_tokens_total": 740.7,
+      "avg_latency_probe_ms": 14.76,
+      "avg_latency_generation_ms": 3090.57,
+      "avg_latency_total_ms": 3105.33,
+      "acc_per_100_prompt_tokens": 6.583,
+      "acc_per_100_total_tokens": 6.083,
+      "zone_distribution": {
+        "HIGH_CONFIDENCE": 142,
+        "LOW_CONFIDENCE": 18,
+        "AMBIGUOUS_FALLBACK": 19,
+        "MIRAGE_DOWNGRADE": 3
+      },
+      "decision_distribution": {
+        "RETRIEVE": 162,
+        "SKIP": 20
+      },
+      "target_store_distribution": {
+        "EPISODIC": 162,
+        "NONE": 20
+      },
+      "judge_source_distribution": {
+        "proxy_shopaikey": 84,
+        "cached_dev_kmin_sweep": 24,
+        "cached_dev_kmin_sweep_proxy": 67,
+        "cached_b1_proxy_shopaikey": 7
+      },
+      "category_accuracy": {
+        "cat_1": {
+          "correct": 3,
+          "total": 29,
+          "accuracy_pct": 10.34
+        },
+        "cat_2": {
+          "correct": 9,
+          "total": 33,
+          "accuracy_pct": 27.27
+        },
+        "cat_3": {
+          "correct": 4,
+          "total": 8,
+          "accuracy_pct": 50.0
+        },
+        "cat_4": {
+          "correct": 32,
+          "total": 70,
+          "accuracy_pct": 45.71
+        },
+        "cat_5": {
+          "correct": 34,
+          "total": 42,
+          "accuracy_pct": 80.95
+        }
+      }
+    }
+  }
+}

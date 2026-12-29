@@ -1,0 +1,387 @@
+{
+  "source_thmx": "C:\\ncTLCN\\presentation\\Theme_CNKT_chinhthuc_lite.thmx",
+  "base_template_pptx": "C:\\ncTLCN\\presentation\\template\\base_theme.pptx",
+  "slide_size": {
+    "width_in": 13.3333,
+    "height_in": 7.5,
+    "width_cm": 33.87,
+    "height_cm": 19.05,
+    "aspect_ratio": "16:9"
+  },
+  "colors_hex": {
+    "dk1": "#0432FF",
+    "lt1": "#FFFFFF",
+    "dk2": "#FF2600",
+    "lt2": "#ACCBF9",
+    "accent1": "#4A66AC",
+    "accent2": "#629DD1",
+    "accent3": "#297FD5",
+    "accent4": "#7F8FA9",
+    "accent5": "#5AA2AE",
+    "accent6": "#9D90A0",
+    "hlink": "#9454C3",
+    "folHlink": "#3EBBF0"
+  },
+  "fonts": {
+    "theme_scheme": {
+      "scheme_name": "9Slide Fonts",
+      "major_theme_font": "#9Slide02 Tieu de dai",
+      "minor_theme_font": "#9Slide02 Noi dung dai"
+    },
+    "installed_9slide_fonts": [],
+    "installed_segoe_ui_count": 16,
+    "recommended_title_font": "Segoe UI",
+    "recommended_body_font": "Segoe UI",
+    "fallback_reason": "9Slide Fonts not installed on Windows -> fallback to Segoe UI (native Vietnamese metrics)"
+  },
+  "safe_area_default_in": {
+    "left": 0.45,
+    "top": 1.18,
+    "width": 12.43,
+    "height": 5.72,
+    "note": "Verified visually from qa_renders/layouts/layout_0..5.png (avoids top header/logo and bottom blue-red footer bar at y>=7.05 in)"
+  },
+  "safe_area_by_layout_in": {
+    "layout_5_cover": {
+      "left": 0.55,
+      "top": 1.65,
+      "width": 6.25,
+      "height": 5.35,
+      "text_color": "#FFFFFF",
+      "note": "Left blue panel of layout_5 (4_Custom Layout); right panel holds HCM-UTE building photo (x>=7.15 in)"
+    },
+    "layout_2_content_clean": {
+      "left": 0.45,
+      "top": 1.15,
+      "width": 12.43,
+      "height": 5.75,
+      "title_box": {
+        "left": 0.45,
+        "top": 1.12,
+        "width": 11.4,
+        "height": 0.55
+      },
+      "body_box": {
+        "left": 0.45,
+        "top": 1.72,
+        "width": 12.43,
+        "height": 5.18
+      },
+      "note": "White minimalist header (13_Custom Layout); keep title width <= 11.4 in to avoid top-right circular motif"
+    },
+    "layout_1_content_vi_bar": {
+      "left": 0.45,
+      "top": 1.22,
+      "width": 12.43,
+      "height": 5.68,
+      "note": "Blue Vietnamese header bar (5_Custom Layout); suitable if emphasizing formal header"
+    },
+    "layout_3_dark_blue_closing": {
+      "left": 0.55,
+      "top": 1.55,
+      "width": 12.23,
+      "height": 5.55,
+      "text_color": "#FFFFFF",
+      "note": "Full blue body (12_Custom Layout); high-contrast white text for closing/demo transition or section divider"
+    },
+    "layout_4_building_overlay": {
+      "left": 0.75,
+      "top": 0.85,
+      "width": 11.83,
+      "height": 5.8,
+      "note": "Translucent white card over HCM-UTE campus photo (8_Custom Layout)"
+    }
+  },
+  "recommended_layout_mapping": {
+    "slide_01_cover": 5,
+    "slides_02_to_13_content_and_results": 2
+  },
+  "slide_master_shapes": [
+    {
+      "name": "Group 10",
+      "shape_type": "GROUP (6)",
+      "left_in": -2.408,
+      "top_in": -2.432,
+      "width_in": 18.15,
+      "height_in": 12.341
+    },
+    {
+      "name": "9Slide.vn",
+      "shape_type": "AUTO_SHAPE (1)",
+      "left_in": 6.662,
+      "top_in": -9.75,
+      "width_in": 0.01,
+      "height_in": 0.01
+    },
+    {
+      "name": "9Slide.vn",
+      "shape_type": "AUTO_SHAPE (1)",
+      "left_in": 6.662,
+      "top_in": 17.24,
+      "width_in": 0.01,
+      "height_in": 0.01
+    },
+    {
+      "name": "Picture 1",
+      "shape_type": "PICTURE (13)",
+      "left_in": 0.0,
+      "top_in": 0.0,
+      "width_in": 13.333,
+      "height_in": 7.5
+    }
+  ],
+  "layouts": [
+    {
+      "index": 0,
+      "name": "Custom Layout",
+      "preview_png": "qa_renders/layouts/layout_0.png",
+      "placeholders": [
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 2",
+          "left_in": 0.917,
+          "top_in": 6.951,
+          "width_in": 3.0,
+          "height_in": 0.399
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 3",
+          "left_in": 4.417,
+          "top_in": 6.951,
+          "width_in": 4.5,
+          "height_in": 0.399
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 4",
+          "left_in": 9.417,
+          "top_in": 6.951,
+          "width_in": 3.0,
+          "height_in": 0.399
+        }
+      ],
+      "non_placeholder_shapes": [
+        {
+          "name": "Picture 5",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.0,
+          "top_in": 0.0,
+          "width_in": 13.333,
+          "height_in": 7.5
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "name": "5_Custom Layout",
+      "preview_png": "qa_renders/layouts/layout_1.png",
+      "placeholders": [
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 2",
+          "left_in": 0.917,
+          "top_in": 6.951,
+          "width_in": 3.0,
+          "height_in": 0.399
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 3",
+          "left_in": 4.417,
+          "top_in": 6.951,
+          "width_in": 4.5,
+          "height_in": 0.399
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 4",
+          "left_in": 9.417,
+          "top_in": 6.951,
+          "width_in": 3.0,
+          "height_in": 0.399
+        }
+      ],
+      "non_placeholder_shapes": [
+        {
+          "name": "Picture 5",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.0,
+          "top_in": 0.0,
+          "width_in": 13.333,
+          "height_in": 7.5
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "name": "13_Custom Layout",
+      "preview_png": "qa_renders/layouts/layout_2.png",
+      "placeholders": [
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 2",
+          "left_in": 0.917,
+          "top_in": 6.951,
+          "width_in": 3.0,
+          "height_in": 0.399
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 3",
+          "left_in": 4.417,
+          "top_in": 6.951,
+          "width_in": 4.5,
+          "height_in": 0.399
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 4",
+          "left_in": 9.417,
+          "top_in": 6.951,
+          "width_in": 3.0,
+          "height_in": 0.399
+        }
+      ],
+      "non_placeholder_shapes": [
+        {
+          "name": "Picture 5",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.0,
+          "top_in": 0.0,
+          "width_in": 13.333,
+          "height_in": 7.5
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "name": "12_Custom Layout",
+      "preview_png": "qa_renders/layouts/layout_3.png",
+      "placeholders": [
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 2",
+          "left_in": 0.917,
+          "top_in": 6.951,
+          "width_in": 3.0,
+          "height_in": 0.399
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 3",
+          "left_in": 4.417,
+          "top_in": 6.951,
+          "width_in": 4.5,
+          "height_in": 0.399
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 4",
+          "left_in": 9.417,
+          "top_in": 6.951,
+          "width_in": 3.0,
+          "height_in": 0.399
+        }
+      ],
+      "non_placeholder_shapes": [
+        {
+          "name": "Picture 5",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.0,
+          "top_in": 0.0,
+          "width_in": 13.333,
+          "height_in": 7.5
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "name": "8_Custom Layout",
+      "preview_png": "qa_renders/layouts/layout_4.png",
+      "placeholders": [
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 2",
+          "left_in": 0.917,
+          "top_in": 6.951,
+          "width_in": 3.0,
+          "height_in": 0.399
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 3",
+          "left_in": 4.417,
+          "top_in": 6.951,
+          "width_in": 4.5,
+          "height_in": 0.399
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 4",
+          "left_in": 9.417,
+          "top_in": 6.951,
+          "width_in": 3.0,
+          "height_in": 0.399
+        }
+      ],
+      "non_placeholder_shapes": [
+        {
+          "name": "Picture 5",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.0,
+          "top_in": 0.0,
+          "width_in": 13.333,
+          "height_in": 7.5
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "name": "4_Custom Layout",
+      "preview_png": "qa_renders/layouts/layout_5.png",
+      "placeholders": [],
+      "non_placeholder_shapes": [
+        {
+          "name": "Picture 1",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.0,
+          "top_in": 0.0,
+          "width_in": 13.333,
+          "height_in": 7.5
+        }
+      ]
+    }
+  ],
+  "brand_colors": {
+    "primary_blue": "#0973BA",
+    "primary_red": "#EC2027",
+    "dark_blue": "#004E89",
+    "secondary_blue": "#3B82C4",
+    "teal_accent": "#0F766E",
+    "amber_accent": "#D97706",
+    "dark_text": "#1E293B",
+    "muted_text": "#475569",
+    "border_gray": "#CBD5E1",
+    "soft_bg": "#F1F5F9",
+    "highlight_row": "#E6F2FA",
+    "danger_bg": "#FEE2E2",
+    "success_bg": "#DCFCE7",
+    "white": "#FFFFFF"
+  }
+}

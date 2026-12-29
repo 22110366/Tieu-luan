@@ -1,0 +1,162 @@
+{
+  "timestamp": "2026-12-23T20:38:31.665347",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "api_sources": {
+    "google_direct": 253,
+    "proxy_shopaikey": 0,
+    "errors": 0
+  },
+  "cut1": {
+    "cut": "Cut 1 (N=210 Tier-2 / 1.782 total)",
+    "n_tier2": 210,
+    "total_cut_questions": 1782,
+    "vi_yes_count": 198,
+    "vi_yes_pct": 94.29,
+    "vi_skip_count": 12,
+    "vi_skip_pct": 5.71,
+    "en_yes_count": 208,
+    "en_yes_pct": 99.05,
+    "en_skip_count": 2,
+    "en_skip_pct": 0.95,
+    "agreement_count": 200,
+    "agreement_pct": 95.24,
+    "both_yes": 198,
+    "both_no": 2,
+    "flip_vi_yes_to_en_no": 0,
+    "flip_vi_no_to_en_yes": 10,
+    "vi_skip_tn": 4,
+    "vi_skip_fn": 8,
+    "en_skip_tn": 0,
+    "en_skip_fn": 2,
+    "en_skip_unobserved_mirage": 0,
+    "avg_vi_gating_tokens": 345.2,
+    "avg_en_gating_tokens": 341.22,
+    "gating_token_reduction_pct": 1.15,
+    "avg_en_latency_ms": 2236.5,
+    "projected_delta_correct_on_cut": 4,
+    "projected_delta_acc_pct_on_cut": 0.22,
+    "flipped_cases_vi_yes_to_en_no": [],
+    "flipped_cases_vi_no_to_en_yes": [
+      {
+        "uid": "conv-41_qa_0126_cat4",
+        "category": 4,
+        "query": "What did John take away from visiting the veteran's hospital?",
+        "c5_vi_correct": false,
+        "c2_correct": true
+      },
+      {
+        "uid": "conv-41_qa_0181_cat5",
+        "category": 5,
+        "query": "What did John take away from visiting the orphanage?",
+        "c5_vi_correct": true,
+        "c2_correct": true
+      },
+      {
+        "uid": "conv-41_qa_0184_cat5",
+        "category": 5,
+        "query": "Why does Maria think it's important for younger generations to visit art galleries?",
+        "c5_vi_correct": true,
+        "c2_correct": true
+      },
+      {
+        "uid": "conv-41_qa_0187_cat5",
+        "category": 5,
+        "query": "Who did John work with to raise awareness and funds for animal welfare?",
+        "c5_vi_correct": true,
+        "c2_correct": true
+      },
+      {
+        "uid": "conv-43_qa_0029_cat1",
+        "category": 1,
+        "query": "What schools did John play basketball in and how many years was he with his team during high school?",
+        "c5_vi_correct": false,
+        "c2_correct": false
+      },
+      {
+        "uid": "conv-43_qa_0119_cat4",
+        "category": 4,
+        "query": "Where did Tim capture the photography of the sunset over the mountain range?",
+        "c5_vi_correct": false,
+        "c2_correct": true
+      },
+      {
+        "uid": "conv-43_qa_0171_cat4",
+        "category": 4,
+        "query": "What map does Tim show to his friend John?",
+        "c5_vi_correct": false,
+        "c2_correct": false
+      },
+      {
+        "uid": "conv-43_qa_0189_cat5",
+        "category": 5,
+        "query": "How did Tim get introduced to basketball?",
+        "c5_vi_correct": true,
+        "c2_correct": true
+      },
+      {
+        "uid": "conv-47_qa_0080_cat4",
+        "category": 4,
+        "query": "Why did James embody the appearance of the game character from the woman he saw during a walk?",
+        "c5_vi_correct": false,
+        "c2_correct": true
+      },
+      {
+        "uid": "conv-47_qa_0127_cat4",
+        "category": 4,
+        "query": "Where does James get his ideas from?",
+        "c5_vi_correct": false,
+        "c2_correct": true
+      }
+    ]
+  },
+  "cut2": {
+    "cut": "Cut 2 OOD (N=43 Tier-2 / 400 total)",
+    "n_tier2": 43,
+    "total_cut_questions": 400,
+    "vi_yes_count": 42,
+    "vi_yes_pct": 97.67,
+    "vi_skip_count": 1,
+    "vi_skip_pct": 2.33,
+    "en_yes_count": 42,
+    "en_yes_pct": 97.67,
+    "en_skip_count": 1,
+    "en_skip_pct": 2.33,
+    "agreement_count": 41,
+    "agreement_pct": 95.35,
+    "both_yes": 41,
+    "both_no": 0,
+    "flip_vi_yes_to_en_no": 1,
+    "flip_vi_no_to_en_yes": 1,
+    "vi_skip_tn": 0,
+    "vi_skip_fn": 1,
+    "en_skip_tn": 0,
+    "en_skip_fn": 1,
+    "en_skip_unobserved_mirage": 0,
+    "avg_vi_gating_tokens": 472.58,
+    "avg_en_gating_tokens": 343.72,
+    "gating_token_reduction_pct": 27.27,
+    "avg_en_latency_ms": 2129.0,
+    "projected_delta_correct_on_cut": 1,
+    "projected_delta_acc_pct_on_cut": 0.25,
+    "flipped_cases_vi_yes_to_en_no": [
+      {
+        "uid": "longmem_gpt4_d31cdae3",
+        "category": "factual_temporal-reasoning",
+        "query": "Which trip did the narrator take first, the solo trip to Europe or the family road trip across the American Southwest?",
+        "c5_vi_correct": false,
+        "c4_decision": "SKIP",
+        "c4_correct": false
+      }
+    ],
+    "flipped_cases_vi_no_to_en_yes": [
+      {
+        "uid": "longmem_e493bb7c",
+        "category": "factual_knowledge-update",
+        "query": "Where is the painting 'Ethereal Dreams' by Emma Taylor currently hanging?",
+        "c5_vi_correct": false,
+        "c2_correct": true
+      }
+    ]
+  }
+}
